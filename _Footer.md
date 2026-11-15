@@ -1,0 +1,1 @@
+This wiki describes mapwright 0.2.0 (unreleased, on the main branch) and was last updated on 2026-11-14. mapwright is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/mapwright/issues).
