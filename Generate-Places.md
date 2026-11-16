@@ -52,7 +52,7 @@ $ mpw.py path d3c2 --from 2,2 --to 30,20 --agent 2 --out o3
 path: cost 42.9706 steps, 38 steps, 195 cells expanded -> o3
 ```
 
-The same route fails on the default map (see [Paths and travel](Paths-and-Travel#agent-size-since-0200)). Over 100 seeds a 2-wide body reached every room on 0 maps at `--corridor 1` and on 100 at `--corridor 2`. Since 0.22.0 `cyclic` takes it too: each edge is an open gap N squares wide that keeps its lock or one-way flag on every gap square (a 2-wide body reaches every room on 100 of 100 seeds at `--corridor 2`). `cave` and `blocks` do not take it.
+The same route fails on the default map (see [Paths and travel](Paths-and-Travel#agent-size-since-0200)). Over 100 seeds a 2-wide body reached every room on 0 maps at `--corridor 1` and on 100 at `--corridor 2`. Since 0.22.0 `cyclic` takes it too: each edge is an open gap N squares wide that keeps its lock or one-way flag on every gap square (a 2-wide body reaches every room on 100 of 100 seeds at `--corridor 2`). Since 0.23.0 `blocks` takes it too: its halls and hub widen to N squares (a 2-wide body reaches every room on 97 of 100 seeds at `--corridor 2`, a 3-wide body on 84 of 100 at `--corridor 3`; from a real run, `gen dungeon --method blocks --seed 3 --w 40 --h 30 --corridor 2` writes 10 rooms, 0 doors and passes `check`). `cave` does not take it.
 
 Since 0.9.0 every dungeon has an entrance and a goal, drawn on the map and written to `grid.json` and `features.geojson`. `bsp` and `cave` put the goal on the floor square farthest from the entrance, and the path between them is at least the map width (a shorter map is re-rolled, at most 16 times; the count is stored).
 
