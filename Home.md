@@ -27,4 +27,4 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Version
 
-The wiki describes the v0.23.0 release (2026-11-16). See [Versions and upgrading](Versions-and-Upgrading).
+The wiki describes the v0.24.0 release (2026-11-16). See [Versions and upgrading](Versions-and-Upgrading).

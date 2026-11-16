@@ -532,6 +532,8 @@ serving http://127.0.0.1:8765/ (127.0.0.1 only; Ctrl+C stops)
 
 Optional. Repaints a world or region on your own ComfyUI server and keeps the geography: the model gets the map without text, then lakes, rivers, roads, symbols, labels, the legend, the scale bar and the north arrow are set in code on top, and the coast is measured against the recipe. The server comes from `--host` or `MAPWRIGHT_COMFYUI`; there is no default. `--denoise` defaults to 0.45, the measured ceiling. `--dry-run` writes the control picture and the workflow JSON and contacts nothing.
 
+Since 0.24.0 `--control canny` or `--control depth` adds a ControlNet hint drawn from the recipe itself (canny: the coast edge; depth: grey from the heights) through the Z-Image Fun ControlNet Union model, with `--strength` (default 0.9). Measured on a seed 3 world over two looks and two seeds, canny at 0.9 kept the coast inside the bar on every picture up to denoise 0.75 (land IoU 0.95 to 0.96) and on 3 of 4 at 0.9; without control only denoise 0.45 passed. The command warns above 0.75 with control on.
+
 ```sh
 python scripts/mpw.py aistyle --list
 ```
