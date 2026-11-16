@@ -210,4 +210,16 @@ The file's keys, and the length of each list:
 {'entrance': 2, 'goal': 2, 'portals': 46, 'rects': 45}
 ```
 
+### Agent size (since 0.19.0)
+
+`--agent N` exports the navigation for a body N squares wide: a square stays walkable only when the N x N block with its top-left corner there is all floor or door, then the rectangles and portals are built as before and the bars run on that eroded grid. The JSON gains `"agent": {"squares": N, "anchor": "top-left"}`. `--agent 1` (the default) gives the same file as no flag. From a real run on v0.19.0 (`gen dungeon --seed 3 --w 40 --h 30`):
+
+| `--agent` | walkable squares | rectangles | components |
+|---|---|---|---|
+| 1 | 508 | 23 | 1 |
+| 2 | 369 | 8 | 6 |
+| 3 | 261 | 7 | 7 |
+
+The components grow because one-square doors are too narrow for a wider body: the export tells you so honestly rather than squeezing through. Widen doors in the map if a large creature must pass.
+
 Not built: Tiled or Universal VTT for hex maps.

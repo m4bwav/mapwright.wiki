@@ -37,6 +37,21 @@ python scripts/mpw.py zoom isles.map --out isles-south.map
 wrote isles-south.map: 16002 cells, 8 rivers, 3 lakes, 21 settlements, 27 roads, 37 names in 1.44 s
 ```
 
+### Region chunks (since 0.18.0)
+
+`gen region --chunk COL,ROW` takes chunk COL,ROW of a grid of `--chunk-km` squares (default 250 km) as the window, instead of `--window`. Its detail seed comes from the world seed and the chunk (`place_seed(world_seed, "region", "col,row@km")`) and is recorded under `place`, so one chunk can be made again alone, byte-identical, and `check` regenerates it. Coast and rivers still come from the parent. From a real run on v0.19.0 (seed 7 world):
+
+```sh
+python scripts/mpw.py gen region --parent isles.map --chunk 1,2 --out chunk-1-2.map
+```
+
+<!-- outputs: skip (the timing at the end differs per run) -->
+```text
+wrote chunk-1-2.map: 16002 cells, 11 rivers, 17 lakes, 18 settlements, 23 roads, 51 names in 1.18 s
+```
+
+`recipe.json` then holds `"place": {"world_seed": 7, "chunk": [1, 2], "chunk_km": 250.0}`.
+
 ## check
 
 Runs the land bars and the label bars on a recipe folder and exits 1 on any failure. `--no-regen` skips the regeneration bars, `--no-labels` the label bars. Each bar is explained on [Proof bars](Proof-Bars).
