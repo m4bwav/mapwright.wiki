@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.13.0 | 2026-11-16 | `gen dungeon --method blocks` (exit-matched block grid, two new `check` bars); a settlement is a port only when it touches open sea, with a new `check` bar 14 ([Generate places](Generate-Places), [Proof bars](Proof-Bars)) |
 | 0.12.0 | 2026-11-16 | battle maps put the title above the grid and the legend below it, so no square is hidden; `legend` works on battle maps; `--branches` treasure always inside its room; all-land zoom windows get rivers ([Generate places](Generate-Places), [Generate worlds](Generate-Worlds)) |
 | 0.11.0 | 2026-11-16 | `path` honours locks and keys (`--ignore-locks`), `path --jps`, `export --nav`, `gen battle --density` and a legend of what is on the map, `gen dungeon --branches` ([Paths and travel](Paths-and-Travel), [Generate places](Generate-Places)) |
 | 0.10.3 | 2026-11-16 | `--version`, `doctor` and `tool_version` print the real version again |
@@ -24,6 +25,14 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 ## `--version` says 0.10.0
 
 Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.12.0 to 0.13.0
+
+Every example in this wiki printed the same on v0.13.0 apart from the version lines, timings and the world `check` output:
+
+- `check` on a world or region has a new bar 14, every port touches open sea, so the label bars move from 14, 15, 16 to 15, 16, 17 and `check` prints 17 bars. Scripts that read bars by number need the new numbers.
+- Ports: open sea is now the sea flooded in from the map border (a `zoom` window takes it from its parent). A town on a lake or an enclosed sea pocket is no longer a port. On seed 7 every other file is byte-identical to 0.12.0.
+- `gen dungeon --method blocks` is new; `bsp`, `cave` and `cyclic` output is unchanged.
 
 ## From 0.11.0 to 0.12.0
 

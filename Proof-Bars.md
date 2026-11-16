@@ -19,11 +19,12 @@ mapwright states its accuracy as numbers and tests them. There are three kinds: 
 | 11 | names are unique and every named feature has one |
 | 12 | the same seed gives byte-identical names.json and features.geojson |
 | 13 | a child keeps the parent's settlements and roads within 1 parent plus 1 child spacing |
-| 14 | no two labels overlap |
-| 15 | no label is cut by the map edge |
-| 16 | the labels read back by OCR |
+| 14 | every port touches open sea: sea flooded in from the map border, so a town on a lake or an enclosed sea pocket is never a port (since 0.13.0) |
+| 15 | no two labels overlap |
+| 16 | no label is cut by the map edge |
+| 17 | the labels read back by OCR |
 
-Bars 5, 6 and 13 apply to child maps only. Bar 16 needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips 14 to 16 and `--no-regen` skips the regeneration bars.
+Bars 5, 6 and 13 apply to child maps only. Bar 17 needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips 15 to 17 (14 to 16 before 0.13.0, when there was no port bar) and `--no-regen` skips the regeneration bars.
 
 From a real run:
 
@@ -45,9 +46,10 @@ bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cel
 bar 11 PASS: names unique and present for every named feature (37 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
 bar 12 PASS: same seed gives byte-identical names.json and features.geojson (identical)
 bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (8 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 141 parent road points, max 1.43 km; tolerance 9.91 km)
-bar 14 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
-bar 15 PASS: labels: none cut by the edge (0 cut)
-bar 16 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
+bar 14 PASS: every port touches open sea (a lakeshore town is never a port) (16 ports, 0 off open sea)
+bar 15 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
+bar 16 PASS: labels: none cut by the edge (0 cut)
+bar 17 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```
 
 ## Bars for the other kinds
@@ -57,7 +59,7 @@ bar 16 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 | Kind | Bars |
 |---|---|
 | city | every street reachable from the market; every block fronts a reached street; lots simple and inside their block; every built lot has street frontage; gates on the wall, streets cross it only at gates; byte-identical regeneration; the three label bars |
-| dungeon, square battle map | every floor square reachable from the entrance; every room reached, none overlap; goal at the farthest floor square and the path at least the map width (since 0.9.0); no isolated wall squares; doors join two floors; walls closed; grid on whole pixels; five Universal VTT round-trip bars; byte-identical regeneration; the label bars. Cyclic dungeons add cycle rank, key before lock, the lock as a gate and a return path |
+| dungeon, square battle map | every floor square reachable from the entrance; every room reached, none overlap; goal at the farthest floor square and the path at least the map width (since 0.9.0); no isolated wall squares; doors join two floors; walls closed; grid on whole pixels; five Universal VTT round-trip bars; byte-identical regeneration; the label bars. Cyclic dungeons add cycle rank, key before lock, the lock as a gate and a return path. `blocks` dungeons (since 0.13.0) add no unmatched exit inside the map (none off the edge, edge squares match the flags) and the block count at or above the bar |
 | sector | route graph connected (bridges listed, not failed); routes within the jump range or marked long; one world per hex inside the grid; the T5 file reads back; byte-identical; label bars |
 | system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; byte-identical; label bars on `map.svg` and again on `orbits.svg` |
 | planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |

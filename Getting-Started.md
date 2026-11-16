@@ -5,12 +5,12 @@ As a Claude Code plugin, add the repository as a marketplace or clone it and poi
 ```sh
 git clone https://github.com/m4bwav/mapwright
 cd mapwright
-git checkout v0.12.0
+git checkout v0.13.0
 python scripts/mpw.py --version
 ```
 
 ```text
-0.12.0
+0.13.0
 ```
 
 v0.10.1 and v0.10.2 printed 0.10.0 here; since v0.10.3 the number matches the tag ([Versions and upgrading](Versions-and-Upgrading)).
@@ -23,7 +23,7 @@ python scripts/mpw.py doctor
 
 <!-- outputs: skip (machine-specific: versions and paths differ per machine) -->
 ```text
-mapwright 0.12.0
+mapwright 0.13.0
 python        3.14.6 ok
 sqlite        3.50.4
 browser       C:\Program Files\Google\Chrome\Application\chrome.exe
@@ -60,7 +60,7 @@ python scripts/mpw.py zoom isles.map --out isles-south.map
 python scripts/mpw.py check isles-south.map
 ```
 
-`zoom` picks the coast-richest quarter and keeps the parent's coast, rivers, settlements, roads and names. `check` prints 16 bars and exits 1 if any fails ([Proof bars](Proof-Bars)).
+`zoom` picks the coast-richest quarter and keeps the parent's coast, rivers, settlements, roads and names. `check` prints 17 bars and exits 1 if any fails ([Proof bars](Proof-Bars)).
 
 ## Render it
 
