@@ -1,24 +1,30 @@
-mapwright is an agent plugin for maps of real places, fantasy worlds and science fiction settings. It reads, writes, finds and generates maps, and checks its own numbers against published values.
+mapwright is an agent plugin for maps of real places, fantasy worlds and science fiction settings. It reads, writes, finds and generates maps, exports them to game engines, tabletops and print, and checks its own numbers against published values.
 
-It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that needs nothing but Python 3.9 or later. numpy, shapely, pyproj, GDAL and geographiclib are optional; Chrome or Edge is needed only for PNG and PDF export.
+It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that needs nothing but Python 3.9 or later. numpy, shapely, pyproj, GDAL, geographiclib, Pillow and tesseract are optional; Chrome or Edge is needed only for PNG and PDF output; `aistyle` needs your own ComfyUI server.
 
 ## What it does
 
-- **Read**: what a GeoJSON, GPX, KML, KMZ, shapefile, dBASE, PNG heightmap, GeoPackage or MBTiles file holds.
+- **Read**: what a GeoJSON, GPX, KML, KMZ, shapefile, dBASE, PNG heightmap, GeoPackage or MBTiles file holds; what a map picture shows, and its georeference from control points; a picture traced back to GeoJSON.
 - **Write**: convert between GeoJSON, GPX and KML; measure geodesic distance, area and scale; project points in six projections.
-- **Generate**: invented worlds as recipe folders, with plates, erosion, rivers, lakes, climate, biomes, settlements, roads and names, and child maps that keep the parent's coast.
-- **Render**: a recipe folder to SVG, PNG or PDF in six looks, with labels that never overlap.
-- **Find**: not built yet. The skill names open sources and their licences instead.
+- **Find**: open maps and data for a place, time or subject, each with its licence and credit line, and one polite download at a time.
+- **Generate**: worlds and child regions; cities, dungeons and battle maps; star sectors, systems, planet textures and ship decks. Each is a recipe folder that regenerates byte for byte from its seed.
+- **Route**: cheapest paths, Dijkstra fields, travel times by Tobler's hiking function, chokepoints and fairness of starts.
+- **Export**: Unity, Unreal, Godot and Roblox heightmaps, Tiled maps, Universal VTT, a terrain mesh, print PDF and PNG with bleed, a planet sphere texture, a T5 sector file.
+- **Render**: a recipe to SVG, PNG or PDF in six looks, with labels that never overlap; optionally repainted by an AI model that keeps the coast.
 
 ## Pages
 
 - [Getting started](Getting-Started): install, the first world, the first render.
-- [Commands](Commands): every `mpw.py` command with real output.
-- [Recipe format](Recipe-Format): the files in a generated world's folder.
-- [Styles](Styles): the six looks.
-- [Proof bars](Proof-Bars): the 16 checks `check` runs, and the numeric bars the tests hold.
+- [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
+- [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space): the `gen` kinds.
+- [Export](Export): every export target with its read-back bars.
+- [Paths and travel](Paths-and-Travel): `path`, `travel`, `check --chokepoints`, `check --fair`.
+- [Recipe format](Recipe-Format): the files in a recipe folder.
+- [Styles](Styles): the six looks and the AI looks.
+- [Proof bars](Proof-Bars): what `check` and the exports prove, and the numeric bars the tests hold.
+- [Versions and upgrading](Versions-and-Upgrading): every release and what changed for you.
 - [FAQ](FAQ)
 
 ## Version
 
-The wiki describes 0.2.0, which is on the main branch and not yet released. 0.1.0 had inspect, convert, measure, project and explain; 0.2.0 adds gen, zoom, check, names, render, label, legend, style, serve and sheet.
+The wiki describes the v0.10.2 release (2026-11-16). Its `--version` prints 0.10.0; see [Versions and upgrading](Versions-and-Upgrading).

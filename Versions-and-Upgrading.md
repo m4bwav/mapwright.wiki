@@ -1,0 +1,67 @@
+mapwright is not on a package registry. Releases are tags and GitHub releases on [m4bwav/mapwright](https://github.com/m4bwav/mapwright/releases); to upgrade, pull the repository (or reinstall the plugin) and check out the tag. Details per release are in the [CHANGELOG](https://github.com/m4bwav/mapwright/blob/main/CHANGELOG.md).
+
+## Releases
+
+| Version | Tagged | Adds |
+|---|---|---|
+| 0.10.2 | 2026-11-16 | skill description and evals only; no script changes |
+| 0.10.1 | 2026-11-15 | `render --title` on city, dungeon and battle maps; the space byte-identical bar ignores extra files in the folder |
+| 0.10.0 | 2026-11-15 | `path`, `path --field`, `travel`, `check --chokepoints`, `check --fair` ([Paths and travel](Paths-and-Travel)) |
+| 0.9.0 | 2026-11-15 | dungeon entrance and goal, cave flags, `--method cyclic`, `check --range`; geoBoundaries licences per file |
+| 0.8.0 | 2026-11-15 | `aistyle` ([Commands](Commands#aistyle)) |
+| 0.7.0 | 2026-11-15 | `export` to engines, Tiled, mesh and print ([Export](Export)) |
+| 0.6.0 | 2026-11-15 | `gen sector`, `gen system`, `gen planet`, `gen deck` ([Generate space](Generate-Space)) |
+| 0.5.0 | 2026-11-15 | `gen city`, `gen dungeon`, `gen battle`, Universal VTT ([Generate places](Generate-Places)) |
+| 0.4.0 | 2026-11-15 | `find`, `fetch` |
+| 0.3.0 | not tagged | `read`, `trace` |
+| 0.2.0 | not tagged | `gen world`, `gen region`, `zoom`, `check`, `names`, `render`, `label`, `legend`, `style`, `serve`, `sheet` |
+| 0.1.0 | not tagged | `doctor`, `explain`, `inspect`, `convert`, `measure`, `project` |
+
+
+## `--version` says 0.10.0
+
+The v0.10.1 and v0.10.2 tags still print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.2.0 to 0.10.2
+
+Nothing a 0.2.0 user ran has changed its output. The wiki's 0.2.0 examples, run again on v0.10.2 on 2026-11-16 and compared with the output saved on 2026-11-14, differ only in:
+
+- the version line of `--version` and `doctor`;
+- four new `doctor` lines (`pillow`, `tesseract`, `export`, `aistyle`);
+- five new `explain` terms (`bleed`, `crop-marks`, `heightmap`, `tmj`, `uvtt`);
+- timings.
+
+`gen world --seed 7` still gives 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads and 162 names, and `check` on its zoomed child still prints the same 16 bars.
+
+## Dungeons made before 0.9.0
+
+0.9.0 gave every new dungeon an entrance-to-goal layout. Recipes without `params.goal` (0.7.0 and older) are rebuilt the old way, so they still regenerate byte for byte. The repository keeps two such recipes as fixtures; on v0.10.2 both pass `check`, including the byte-identical bar, and skip the goal bars:
+
+```sh
+python scripts/mpw.py check tests/fixtures/dungeon-070-bsp
+```
+
+```text
+bar 1 PASS: dungeon: every floor square reachable from the entrance (163 of 163 passable squares reached)
+bar 2 PASS: dungeon: every room reached, none overlap (2 rooms, 0 unreached, 0 overlapping pairs)
+bar 3 PASS: dungeon: every door reached and joins two floors (2 doors, 0 bad)
+bar 4 PASS: dungeon: walls closed (every wall end meets another) (12 wall runs, 0 loose ends)
+bar 5 PASS: dungeon: grid on whole pixels (map.png 192x128 = 24x16 squares x 8 px)
+bar 6 PASS: uvtt: loads, pixels_per_grid a whole number (ppg 8, 12 walls, 2 portals, 2 lights)
+bar 7 PASS: uvtt: walls inside the image (12 walls, 0 points outside 24x16)
+bar 8 PASS: uvtt: every door ends on a wall (0 door ends off a wall)
+bar 9 PASS: uvtt: image matches the grid (192x128 px for 24x16 squares at 8)
+bar 10 PASS: uvtt: colours alpha first, doors closed, no wall over a door (0 colours not ffRRGGBB, 0 portals not closed, 0 doors under a wall)
+bar 11 PASS: same seed gives byte-identical files (7 files identical)
+bar 12 PASS: labels: none overlap (2 labels, 0 overlapping pairs)
+bar 13 PASS: labels: none cut by the edge (0 cut)
+bar 14 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
+```
+
+## Space folders with renders in them
+
+Before 0.10.1 a render saved inside a sector, system, planet or deck folder failed that folder's byte-identical bar. Since 0.10.1 the bar compares only the files `gen` writes.
+
+## Child regions made before 0.2.0's relative paths
+
+A child stores its parent's path relative to itself. Absolute paths written by older versions still read.

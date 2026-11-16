@@ -1,4 +1,24 @@
-All commands are `python scripts/mpw.py <command>` from the repository root. Every output below was printed by mapwright 0.2.0 on 2026-11-14. `--json` on most commands prints the same facts as JSON.
+All commands are `python scripts/mpw.py <command>` from the repository root. Every output below was printed by the v0.10.2 release on 2026-11-16 (its `--version` still prints 0.10.0; see [Versions and upgrading](Versions-and-Upgrading)). `--json` on most commands prints the same facts as JSON.
+
+## The verbs
+
+| Verb | Does | Page |
+|---|---|---|
+| `doctor` | Python, browser and optional extras | here |
+| `explain` | a cartography term | here |
+| `inspect`, `convert` | read and convert map files | here |
+| `measure`, `project` | geodesic distance, area, scale; one point through a projection | here |
+| `read`, `trace` | what a map picture shows; picture to GeoJSON | here |
+| `gen world`, `gen region`, `zoom` | invented worlds and child regions | [Generate worlds](Generate-Worlds) |
+| `gen city`, `gen dungeon`, `gen battle` | towns, dungeons, battle maps | [Generate places](Generate-Places) |
+| `gen sector`, `gen system`, `gen planet`, `gen deck` | star maps, systems, planet textures, ship decks | [Generate space](Generate-Space) |
+| `check` | the proof bars, plus `--chokepoints`, `--fair` and `--range` | [Proof bars](Proof-Bars), [Paths and travel](Paths-and-Travel) |
+| `export` | engines, Tiled, Universal VTT, mesh, print, sphere, T5 | [Export](Export) |
+| `path`, `travel` | cheapest route, Dijkstra field, travel time | [Paths and travel](Paths-and-Travel) |
+| `find`, `fetch` | open sources with licence and credit; one polite download | here |
+| `names` | place names from a sound pattern | here |
+| `render`, `label`, `legend`, `style`, `sheet`, `serve` | drawing a recipe | here and [Styles](Styles) |
+| `aistyle` | optional AI repaint on your ComfyUI server | here |
 
 ## doctor
 
@@ -23,12 +43,15 @@ python scripts/mpw.py explain list
 
 ```text
 authalic-sphere
+bleed
 contour
+crop-marks
 equal-earth
 equirectangular
 geodesic
 geojson
 hachures
+heightmap
 hillshade
 laea
 mercator
@@ -38,7 +61,9 @@ rhumb-line
 robinson
 scale
 tissot
+tmj
 utm
+uvtt
 voronoi
 web-mercator
 world-file
@@ -256,67 +281,63 @@ lon=174.7819664  lat=-41.30844609
 
 Mollweide and the other R-unit projections print on the unit sphere unless `--radius` is given.
 
-## gen world
+## read
 
-A new world as a recipe folder. Options: `--seed N`, `--cells` (default 16000), `--style S` or `--pattern P` for the names, `--out DIR`.
+What a map picture shows: size, colour classes, dominant colours, text when tesseract is installed, and a georeference only from control points you give. Anything it cannot know is `"status": "not sure"` with the reason, never a guess. Options: `--gcp px,py,lon,lat` (three or more, pixel from the top-left corner), `--units deg|m`, `--world` (write a world file from the fit), `--prompt` (a checklist for an agent's own vision), `--answers FILE` (check those answers against the picture).
 
 ```sh
-python scripts/mpw.py gen world --seed 7 --style nordic --out isles.map
+python scripts/mpw.py read tests/fixtures/heights.png --gcp 0,0,500000,4200000 --gcp 16,0,500160,4200000 --gcp 0,12,500000,4199880 --units m
 ```
 
-<!-- outputs: skip (the timing at the end differs per run) -->
+The georeference part of the JSON it prints, with the coefficient list joined onto one line:
+
+<!-- outputs: skip (an excerpt of the JSON, coefficient list joined by hand; the full answer is in the verify output) -->
 ```text
-wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads, 162 names in 1.36 s
+ "georeference": {
+  "method": "affine",
+  "coefficients": [10.0, 0.0, 500000.0, 0.0, -10.0, 4200000.0],
+  "units": "m",
+  "gcps": 3,
+  "rms_m": 0.0,
+  "max_m": 0.0,
+  "note": "3 points fit an affine exactly: residuals are zero by construction and prove nothing. Add a 4th.",
+  "metres_per_pixel_at_centre": 10.0
+ },
 ```
 
-## gen region and zoom
+Without tesseract the text, printed scale, legend and names fields say so:
 
-A child map inside a window of the parent, in map km (0 to 1000, y south). `zoom DIR --out DIR` picks the coast-richest quarter for you. The child stores its parent's path relative to itself, so move the two folders together.
-
-```sh
-python scripts/mpw.py gen region --parent isles.map --window 100,100,400,350 --cells 8000 --out isles-west.map
-```
-
-<!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles-west.map: 8036 cells, 32 rivers, 21 lakes, 31 settlements, 33 roads, 88 names in 0.83 s
+  "reason": "tesseract is not on PATH, so no text was read; names, legend labels and printed scale are not sure. Install Tesseract, or use `read --prompt` and your own vision."
 ```
+
+## trace
+
+A colour class (`water`, `vegetation`, `relief`, `light`, `ink`, `grey`, `other`) or one colour (`--colour #rrggbb --tol N`) to GeoJSON polygons with holes, or centre lines with `--mode lines`, simplified by Douglas-Peucker (`--epsilon`, pixels). Coordinates are pixels unless `--gcp` or `--world auto` georeferences them. `--clean N` runs a majority filter first; `--fill-holes N` fills small holes such as label halos over the sea.
 
 ```sh
-python scripts/mpw.py zoom isles.map --out isles-south.map
-```
-
-<!-- outputs: skip (the timing at the end differs per run) -->
-```text
-wrote isles-south.map: 16002 cells, 8 rivers, 3 lakes, 21 settlements, 27 roads, 37 names in 1.44 s
-```
-
-## check
-
-Runs the land bars and the label bars on a recipe folder and exits 1 on any failure. `--no-regen` skips the regeneration bars, `--no-labels` the label bars. Each bar is explained on [Proof bars](Proof-Bars).
-
-```sh
-python scripts/mpw.py check isles-south.map
+python scripts/mpw.py render isles.map -o isles-atlas.png --style atlas
+python scripts/mpw.py trace isles-atlas.png --class water --min-area 50 -o water.geojson
 ```
 
 ```text
-bar 1 PASS: every river runs downhill to the sea or through a lake to it (42 river cells, 0 failures)
-bar 2 PASS: no river splits outside a marked delta (0 splits, 0 rivers that stop on land, 0 marked deltas)
-bar 3 PASS: each lake has at most one outlet (3 lakes, max outlets 1)
-bar 4 PASS: same recipe gives byte-identical files (all 8 files identical)
-bar 5 PASS: child coast within 1 parent spacing of the parent coast (875 child coast segments, max 0.679, mean 0.177 parent spacings)
-bar 6 PASS: parent rivers present in the child within 1 parent spacing (4 parent river points, max 0.128 parent spacings)
-bar 7 PASS: climate: temperature falls poleward; lee of mountains drier (sea-level temp by 10-deg band 25.9/22.7; windward 0 vs leeward 32 cm/yr (too few samples, shadow not judged))
-bar 8 PASS: every settlement on land and not in a lake (21 settlements, 0 in water)
-bar 9 PASS: all settlements of one landmass connected by roads (3 landmasses with settlements, 0 split)
-bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cell to cell (27 roads, 758 road cells, 0 in water, 0 jumps)
-bar 11 PASS: names unique and present for every named feature (37 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
-bar 12 PASS: same seed gives byte-identical names.json and features.geojson (identical)
-bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (8 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 141 parent road points, max 1.43 km; tolerance 9.91 km)
-bar 14 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
-bar 15 PASS: labels: none cut by the edge (0 cut)
-bar 16 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
+{"source": "isles-atlas.png", "width": 1000, "height": 1000, "mode": "polygons", "class": "water", "epsilon_px": 1.0, "coordinates": "pixel", "mask_share": 0.5341, "features": 37, "out": "water.geojson"}
 ```
+
+```sh
+python scripts/mpw.py inspect water.geojson
+```
+
+```text
+format          GeoJSON
+features        37
+geometry_types  {"Polygon": 37}
+extent          [1, 1, 999, 999]
+crs             WGS84 lon/lat (RFC 7946)
+properties      ["area_px", "class", "holes"]
+```
+
+`inspect` reports the RFC 7946 default for any GeoJSON; this file is in pixels, as `trace` said. Tracing an `ink-and-parchment` PNG for `water` finds nothing, since that look paints the sea in parchment tones: trace an `atlas` or `topographic` render.
 
 ## names
 
@@ -361,6 +382,36 @@ Kansiron
 Karto
 ```
 
+## find
+
+Maps and data for a place, a time or a subject from a catalogue of 25 open sources, each with its licence and credit line. Offline by default; `--online` also asks Nominatim, Wikimedia Commons and the Library of Congress (not run for this wiki). `--list` prints the catalogue.
+
+```sh
+python scripts/mpw.py find "Iceland elevation"
+```
+
+```text
+query: Iceland elevation  (kinds: subject, place)
+- [copernicus-dem] Copernicus DEM GLO-30/90
+    https://registry.opendata.aws/copernicus-dem/
+    licence: Copernicus WorldDEM licence (free, notice + no-liability)
+    credit: © DLR e.V. 2010-2014 and © Airbus 2014-2018, provided under COPERNICUS by the European Union and ESA
+- [lola] Moon LOLA
+    https://pds-geosciences.wustl.edu/missions/lro/lola.htm
+    licence: public domain
+    credit: NASA/GSFC/LOLA Science Team
+```
+
+The answer goes on with Mars MOLA, OpenTopography (`key: missing: set OPENTOPOGRAPHY_API_KEY`), SRTM, USGS 3DEP, geoBoundaries and GeoNames. The catalogue matches words, not places: "elevation" brings in the Moon and Mars too.
+
+## fetch
+
+Downloads one file politely: a generic `mapwright/<version>` User-Agent, a per-source rate limit kept on disk, a cache (`MAPWRIGHT_CACHE`, default `~/.cache/mapwright`), a 200 MB cap (`--max-mb`), and refusals for the never-scrape list and whole-planet sets. It writes `sources.json` and `CREDITS.txt` beside the file. A host not in the catalogue needs `--licence` and `--credit`. API keys come from the environment and never reach the cache name or the credit files. Not run for this wiki (it makes a request).
+
+```sh
+python scripts/mpw.py fetch URL -o data --licence "CC BY 4.0" --credit "Example credit"
+```
+
 ## style
 
 The six looks; see [Styles](Styles).
@@ -380,7 +431,7 @@ topographic        hypsometric tints, hillshade, depth-tinted sea
 
 ## render
 
-Recipe folder to `.svg`, `.png` or `.pdf`. Options: `--style`, `--title`, `--font F.ttf` (its widths measure the labels). PNG and PDF need Chrome or Edge.
+Recipe folder to `.svg`, `.png` or `.pdf`. Options: `--style`, `--title`, `--font F.ttf` (its widths measure the labels), `--view scale` for a system drawn to scale. PNG and PDF need Chrome or Edge. Every recipe kind renders: cities, dungeons and battle maps in `ink-and-parchment` or `blueprint`, space maps in their own drawing; see the generate pages.
 
 ```sh
 python scripts/mpw.py render isles.map -o isles.svg --style atlas
@@ -473,3 +524,28 @@ python scripts/mpw.py serve isles.map --port 8765
 ```text
 serving http://127.0.0.1:8765/ (127.0.0.1 only; Ctrl+C stops)
 ```
+
+## aistyle
+
+Optional. Repaints a world or region on your own ComfyUI server and keeps the geography: the model gets the map without text, then lakes, rivers, roads, symbols, labels, the legend, the scale bar and the north arrow are set in code on top, and the coast is measured against the recipe. The server comes from `--host` or `MAPWRIGHT_COMFYUI`; there is no default. `--denoise` defaults to 0.45, the measured ceiling. `--dry-run` writes the control picture and the workflow JSON and contacts nothing.
+
+```sh
+python scripts/mpw.py aistyle --list
+```
+
+```text
+ink-and-parchment  over ink-and-parchment  brown ink on aged parchment, hachures, shore lines
+painted-atlas      over atlas              gouache atlas plate: soft greens, painted relief, pale blue sea
+satellite          over satellite          natural-colour orbital picture: deep ocean, forest, bare ground, relief
+watercolour        over topographic        loose washes on cold-press paper
+```
+
+```sh
+python scripts/mpw.py aistyle isles.map --look painted-atlas --dry-run
+```
+
+```text
+dry run: wrote isles.map\aistyle-painted-atlas.control.png and isles.map\aistyle-painted-atlas.workflow.json (1024x1024, painted-atlas, seed 0, denoise 0.45 runs as 0.450); no server contacted
+```
+
+The path separator is the machine's (this run was on Windows). A real pass was not run for this wiki; `check` adds one bar per `*.aistyle.json` sidecar it finds in the folder.

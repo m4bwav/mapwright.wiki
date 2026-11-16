@@ -1,6 +1,6 @@
-`gen world`, `gen region` and `zoom` write a folder, the recipe. Every other command reads only these files, so a folder can be zipped, moved and rendered elsewhere. The same recipe gives byte-identical files on every run ([Proof bars](Proof-Bars), bar 4).
+Every `gen` command and `zoom` write a folder, the recipe. This page details worlds and regions; the other kinds are listed at the end. Every other command reads only these files, so a folder can be zipped, moved and rendered elsewhere. The same recipe gives byte-identical files on every run ([Proof bars](Proof-Bars), bar 4).
 
-## Files
+## World and region files
 
 | File | Holds |
 |---|---|
@@ -18,7 +18,7 @@ From `gen world --seed 7 --style nordic` (first keys):
 
 <!-- outputs: skip (first keys of recipe.json, cut by hand) -->
 ```json
-{"kind":"world","seed":7,"generator":"gen-1","tool":"mapwright","tool_version":"0.2.0","params":{"cells":16000,"cells_actual":15876,"spacing_km":7.936507936507937,"plates":12,"erosion_steps":15,"lat_top":60.0,"lat_bottom":0.0}}
+{"kind":"world","seed":7,"generator":"gen-1","tool":"mapwright","tool_version":"0.10.0","params":{"cells":16000,"cells_actual":15876,"spacing_km":7.936507936507937,"plates":12,"erosion_steps":15,"lat_top":60.0,"lat_bottom":0.0}}
 ```
 
 - Coordinates are local metres, x east and y north, over a 1000 km square (`extent_m` 0 to 1000000). Latitude is linear in y: 60 at the north edge, 0 at the south edge by default.
@@ -54,3 +54,20 @@ Seed 7 at 16000 cells has 94 roads, 81 settlements, 48 rivers, 22 lakes, 6 coast
 ```
 
 The last two lines are the centre of the top-left pixel, half a pixel in from the corner.
+
+## Other kinds
+
+From the runs on [Generate places](Generate-Places) and [Generate space](Generate-Space) (`ls` of each folder right after `gen`):
+
+| Kind | Files |
+|---|---|
+| city | `features.geojson`, `map.svg`, `names.json`, `recipe.json`, `sources.json` |
+| dungeon, battle | `features.geojson`, `grid.json`, `map.png`, `map.svg`, `names.json`, `recipe.json`, `sources.json` |
+| sector | `map.svg`, `names.json`, `recipe.json`, `sector.json`, `sector.tab`, `sources.json` |
+| system | `map.svg`, `names.json`, `orbits.svg`, `recipe.json`, `sources.json`, `system.json` |
+| planet | `map.svg`, `planet.json`, `recipe.json`, `sources.json`, `texture.png` |
+| deck | `deck.json`, `map.svg`, `names.json`, `recipe.json`, `sources.json` |
+
+`grid.json` holds the grid and, since 0.9.0, the entrance and goal; `deck.json` holds each deck as rows of characters (`#` wall, `.` floor, `+` door, `L` lift, `A` airlock, blank for outside). `path`, `travel`, `check --chokepoints` and `check --fair` add their own files to the folder (`path.json`, `path.geojson`, `path.svg`, `field.json`, `travel.json`, `chokepoints.json`, `fair.json`); `check --range` writes to a new folder such as `range-bsp`.
+
+`tool_version` in `recipe.json` is 0.10.0 for recipes made by v0.10.1 and v0.10.2 ([Versions and upgrading](Versions-and-Upgrading)).

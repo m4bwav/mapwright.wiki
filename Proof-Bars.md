@@ -1,6 +1,6 @@
-mapwright states its accuracy as numbers and tests them. There are two kinds: the bars `check` runs on a generated map, and the bars the test suite holds for the format and geodesy code.
+mapwright states its accuracy as numbers and tests them. There are three kinds: the bars `check` runs on a generated map, the bars each `export` runs on the file it just wrote, and the bars the test suite holds.
 
-## The bars `check` runs
+## The bars `check` runs on a world or region
 
 `python scripts/mpw.py check DIR` exits 1 if any bar fails. Run it before handing a map over.
 
@@ -50,9 +50,29 @@ bar 15 PASS: labels: none cut by the edge (0 cut)
 bar 16 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```
 
+## Bars for the other kinds
+
+`check` picks the bars by the recipe's kind; each run prints them numbered from 1. The full transcripts are on the generate pages.
+
+| Kind | Bars |
+|---|---|
+| city | every street reachable from the market; every block fronts a reached street; lots simple and inside their block; every built lot has street frontage; gates on the wall, streets cross it only at gates; byte-identical regeneration; the three label bars |
+| dungeon, square battle map | every floor square reachable from the entrance; every room reached, none overlap; goal at the farthest floor square and the path at least the map width (since 0.9.0); no isolated wall squares; doors join two floors; walls closed; grid on whole pixels; five Universal VTT round-trip bars; byte-identical regeneration; the label bars. Cyclic dungeons add cycle rank, key before lock, the lock as a gate and a return path |
+| sector | route graph connected (bridges listed, not failed); routes within the jump range or marked long; one world per hex inside the grid; the T5 file reads back; byte-identical; label bars |
+| system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; byte-identical; label bars on `map.svg` and again on `orbits.svg` |
+| planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |
+| deck | every room reached from the airlock; every floor square reached; doors join two floors; airlock with an inner door and an outer door to space; lifts line up; byte-identical; label bars |
+| any folder with `*.aistyle.json` | one bar per styled picture: the coast kept (`--no-aistyle` skips them) |
+
+Dungeons made before 0.9.0 have no goal and skip the goal bars ([Versions and upgrading](Versions-and-Upgrading)).
+
+## Bars on exported files
+
+Every `export` reads its file back before reporting it: Universal VTT (whole pixels per grid, walls inside the image, doors on walls, image size, colours alpha first, portals closed, one portal per door on decks), Tiled (layers, size, gids, floor count, objects inside), heightmaps (a size the engine takes, read back within one step), the Roblox colormap, the mesh (counts, valid faces, watertight), print (MediaBox and TrimBox within 0.5 pt), the planet (2:1, seam, poles) and T5 (rows read back). See [Export](Export).
+
 ## The bars the tests hold
 
-`python -m unittest discover -s tests` ran 61 tests on 2026-11-14, all passing.
+`python -m unittest discover -s tests` ran 222 tests on v0.10.2 on 2026-11-16: all passed, 2 skipped.
 
 - Format round trips (GeoJSON, GPX, KML) within 1e-7 degrees.
 - Projection forward then inverse within 1e-9 degrees on a 10-degree grid.

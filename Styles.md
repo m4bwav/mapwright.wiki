@@ -55,4 +55,5 @@ wrote pick.png: 3 maps
 - Same folder and style give byte-identical SVG.
 - `star-chart` is a palette and a star field; it draws no catalogue stars yet.
 - Labels use the style's font list. The widths come from a shipped table at least as wide as Georgia, Arial, Palatino and Times, or from a TTF passed with `--font`.
-- A painted look from an AI image model is outside mapwright; the README banner was made that way from an `atlas` render with the labels removed.
+- City, dungeon and battle maps take `ink-and-parchment` or `blueprint` only.
+- A painted look comes from `aistyle` (since 0.8.0) on your own ComfyUI server: four looks over a code style, with the labels and symbols set in code afterwards. See [Commands](Commands#aistyle).

@@ -5,12 +5,15 @@ As a Claude Code plugin, add the repository as a marketplace or clone it and poi
 ```sh
 git clone https://github.com/m4bwav/mapwright
 cd mapwright
+git checkout v0.10.2
 python scripts/mpw.py --version
 ```
 
 ```text
-0.2.0
+0.10.0
 ```
+
+The v0.10.2 tag prints 0.10.0: its version constant was not bumped ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## Check the machine
 
@@ -20,7 +23,7 @@ python scripts/mpw.py doctor
 
 <!-- outputs: skip (machine-specific: versions and paths differ per machine) -->
 ```text
-mapwright 0.2.0
+mapwright 0.10.0
 python        3.14.6 ok
 sqlite        3.50.4
 browser       C:\Program Files\Google\Chrome\Application\chrome.exe
@@ -29,9 +32,13 @@ shapely       2.1.2
 pyproj        absent (optional)
 gdal          absent (optional)
 geographiclib absent (optional)
+pillow        12.3.0
+tesseract     absent (optional)
+export        heightmaps, tiled, uvtt and mesh ready; print (PDF/PNG at a paper size) ready
+aistyle       no server set (optional: pass --host or set MAPWRIGHT_COMFYUI)
 ```
 
-Only Python is required. Without a browser, render to `.svg`.
+Only Python is required. Without a browser, render to `.svg`; `export` says when print is skipped. Without tesseract the OCR bars print SKIP, and `read` marks text as not sure.
 
 ## A first world
 
@@ -41,7 +48,7 @@ python scripts/mpw.py gen world --seed 7 --style nordic --out isles.map
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads, 162 names in 1.31 s
+wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads, 162 names in 1.22 s
 ```
 
 The same seed gives byte-identical files on every run. `isles.map` is a folder; see [Recipe format](Recipe-Format).
@@ -63,7 +70,17 @@ python scripts/mpw.py render isles.map -o isles.png --style ink-and-parchment
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.png: style ink-and-parchment, 83 labels (57 dropped), 10 legend entries, 0.68 s
+wrote isles.png: style ink-and-parchment, 83 labels (57 dropped), 10 legend entries, 0.63 s
 ```
 
-Labels that find no free spot are dropped, never squeezed in. Next: [Commands](Commands).
+Labels that find no free spot are dropped, never squeezed in.
+
+## Other kinds of map
+
+```sh
+python scripts/mpw.py gen dungeon --seed 3 --out crypt.map
+python scripts/mpw.py export crypt.map -o crypt.dd2vtt
+python scripts/mpw.py gen sector --seed 5 --out spin.map
+```
+
+Next: [Generate places](Generate-Places), [Generate space](Generate-Space), [Export](Export) and [Commands](Commands).
