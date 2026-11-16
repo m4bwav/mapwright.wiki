@@ -35,6 +35,18 @@ bar 19 PASS: period 1600: warnings (WARN Greenwich as prime meridian (1884))
 
 The second line came from `--uses mercator,greenwich`; Mercator (1569) is older than 1600, so it passes.
 
+Since 0.16.0 the ink-and-parchment style carries `period=1600`, so `check --style ink-and-parchment` runs the period lint without `--period`; the modern styles carry no year. From a real run on v0.17.0 (seed 7 world):
+
+```sh
+python scripts/mpw.py check w.map --style ink-and-parchment
+```
+
+```text
+bar 18 PASS: period 1600 (map): nothing younger than the year (2 conventions checked)
+```
+
+A Mollweide or Robinson recipe checked in that style now fails this bar.
+
 Bars 5, 6 and 13 apply to child maps only. Bar 17 needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips 15 to 17 (14 to 16 before 0.13.0, when there was no port bar) and `--no-regen` skips the regeneration bars.
 
 From a real run:

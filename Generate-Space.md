@@ -82,6 +82,23 @@ python scripts/mpw.py render sol2.map -o sol2-scale.svg --view scale
 wrote sol2-scale.svg
 ```
 
+### Per-place seeds (since 0.17.0)
+
+`gen sector --systems` also writes a full system for every world in `systems/<hex>/`, each seeded from the sector seed and its hex (`place_seed(seed, "system", hex)`, blake2b, 8 bytes). `gen system --sector-seed S --hex H` makes that same system on its own, byte-identical, so a sector and any one of its systems can be rebuilt separately. From a real run on v0.17.0:
+
+```sh
+python scripts/mpw.py gen sector --seed 5 --systems --out spin.map
+python scripts/mpw.py gen system --sector-seed 5 --hex 0102 --out one.map
+diff -r spin.map/systems/0102 one.map
+```
+
+```text
+wrote spin.map: Vovivio, 57 worlds, 90 routes (0 long) in 0.23 s
+wrote one.map: Saeha (M8 V), 7 planets, 10 moons in 0.02 s
+```
+
+`spin.map/systems/` holds 57 folders, one per world, and `diff` prints nothing. Without `--systems` the sector folder is unchanged from 0.16.0.
+
 ## gen planet
 
 An equirectangular texture of one of six kinds (`--kind rocky|ice|ocean|gas|moon|locked`), sampled from 3D noise on the sphere, so it has no seam and no pinch at the poles. `--width` is even and at least 512; the height is half.
