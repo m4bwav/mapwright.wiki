@@ -59,7 +59,7 @@ bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cel
 bar 11 PASS: names unique and present for every named feature (37 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
 bar 12 PASS: same seed gives byte-identical names.json and features.geojson (identical)
 bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (8 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 141 parent road points, max 1.43 km; tolerance 9.91 km)
-bar 14 PASS: every port touches open sea (a lakeshore town is never a port) (16 ports, 0 off open sea)
+bar 14 PASS: every port touches open sea (a lakeshore town is never a port), at most 25% of settlements (6 ports (cap 6), 0 off open sea)
 bar 15 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
 bar 16 PASS: labels: none cut by the edge (0 cut)
 bar 17 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
