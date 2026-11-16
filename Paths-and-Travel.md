@@ -96,7 +96,7 @@ $ mpw.py path d3 --from 2,2 --to 30,20 --agent 2 --out o3
 mpw: no route: the goal cannot be reached from the start
 ```
 
-The second route fails because this generator's doors are one square wide, so a 2-wide body cannot leave its room. The JSON output carries `"agent": {"squares": N, "anchor": "top-left"}`.
+The second route fails because this generator's doors are one square wide, so a 2-wide body cannot leave its room. Since 0.21.0, `gen dungeon --corridor 2` makes a map it can cross ([Generate places](Generate-Places#wide-corridors-since-0210)). The JSON output carries `"agent": {"squares": N, "anchor": "top-left"}`.
 
 ### Dijkstra field
 

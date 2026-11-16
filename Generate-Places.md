@@ -40,6 +40,20 @@ Four methods, all on a square grid at a whole number of pixels per square (`--w`
 - `cyclic`: a lock-and-key graph first (two paths from start to goal, nested cycles, one-way doors), raised to the same grid as `bsp`, so render, export and check work on it.
 - `blocks` (since 0.13.0): an exit-matched grid of 7x7-square blocks grown from a start slot, so every exit inside the map meets an exit on its neighbour; open edges merge into one-square halls, about 70 percent of blocks hold a room and the rest are hall junctions. It places no doors. The bar is 40 blocks on a 7x7 grid, scaled to the map's grid and rounded up (25 of 6x5 at 48x36); the map must be at least 21x21 squares. A grid under the bar, or a path shorter than the map width, is grown again, up to 32 restarts, counted in recipe.json `blocks.rerolls`. `check` adds two bars for it (see below).
 
+### Wide corridors (since 0.21.0)
+
+`--corridor N` (bsp only, 1 to 3) carves corridors N squares wide; above 1 the room openings are left as open gaps with no doors, so a body N squares wide can leave every room. It is stored in the recipe, so `check` regenerates the same map; `--corridor 1` (the default) gives the same files as before. From a real run on v0.21.0:
+
+<!-- outputs: skip (not in the verify script; run by hand on v0.21.0) -->
+```text
+$ mpw.py gen dungeon --seed 3 --w 40 --h 30 --corridor 2 --out d3c2
+wrote d3c2: Koda, 40x30 square squares at 70 px, 7 rooms, 0 doors, 52 wall runs, 7 lights in 0.06 s
+$ mpw.py path d3c2 --from 2,2 --to 30,20 --agent 2 --out o3
+path: cost 42.9706 steps, 38 steps, 195 cells expanded -> o3
+```
+
+The same route fails on the default map (see [Paths and travel](Paths-and-Travel#agent-size-since-0200)). Over 100 seeds a 2-wide body reached every room on 0 maps at `--corridor 1` and on 100 at `--corridor 2`. `cave`, `cyclic` and `blocks` do not take it yet.
+
 Since 0.9.0 every dungeon has an entrance and a goal, drawn on the map and written to `grid.json` and `features.geojson`. `bsp` and `cave` put the goal on the floor square farthest from the entrance, and the path between them is at least the map width (a shorter map is re-rolled, at most 16 times; the count is stored).
 
 `blocks` on seed 3 (checked by hand on v0.13.0; `check` prints 19 bars, all PASS apart from the OCR SKIP; the two blocks bars are shown):
