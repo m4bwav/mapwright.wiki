@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.20.0 | 2026-11-16 | `path --agent N`: routes for a body N squares wide ([Paths and travel](Paths-and-Travel#agent-size-since-0200)) |
 | 0.19.0 | 2026-11-16 | `export --nav --agent N`: walkable squares eroded for a body N squares wide ([Export](Export#agent-size-since-0190)) |
 | 0.18.0 | 2026-11-16 | `gen region --chunk COL,ROW [--chunk-km 250]`: one chunk of a world with its own stable seed ([Generate worlds](Generate-Worlds#region-chunks-since-0180)) |
 | 0.17.0 | 2026-11-16 | Per-place seeds: `gen sector --systems` writes `systems/<hex>/` per world; `gen system --sector-seed S --hex H` makes one alone, byte-identical ([Generate space](Generate-Space#per-place-seeds-since-0170)) |
@@ -31,6 +32,10 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 ## `--version` says 0.10.0
 
 Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.19.0 to 0.20.0
+
+Nothing changes unless you pass `path --agent N` with N above 1.
 
 ## From 0.18.0 to 0.19.0
 

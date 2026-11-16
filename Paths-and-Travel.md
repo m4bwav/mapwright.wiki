@@ -85,6 +85,19 @@ mpw: --jps needs a uniform-cost square grid (dungeon or square battle map); hex 
 
 Same cost and 58 steps as the A* run above, 96 cells expanded against 500.
 
+### Agent size (since 0.20.0)
+
+`--agent N` routes a body N squares wide on square dungeon and battle grids. It uses the same top-left anchored erosion as [`export --nav --agent N`](Export#agent-size-since-0190): a square is a legal position only when the N x N block with its top-left corner there is all floor or door, and `--from` and `--to` name that top-left square. Hex grids, decks and worlds are refused; `--agent 1` (the default) is the old search. From a real run on v0.20.0 (`gen dungeon --seed 3 --w 40 --h 30`):
+
+```
+$ mpw.py path d3 --from 2,2 --to 8,9 --agent 2 --out o2
+path: cost 9.4853 steps, 7 steps, 14 cells expanded -> o2
+$ mpw.py path d3 --from 2,2 --to 30,20 --agent 2 --out o3
+mpw: no route: the goal cannot be reached from the start
+```
+
+The second route fails because this generator's doors are one square wide, so a 2-wide body cannot leave its room. The JSON output carries `"agent": {"squares": N, "anchor": "top-left"}`.
+
 ### Dijkstra field
 
 `--field` gives the cost to the nearest goal from every cell, with a flow step per cell (repeat `--to` for several goals). It writes `field.json` and `field.svg`.
