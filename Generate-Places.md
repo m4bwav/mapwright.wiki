@@ -146,7 +146,7 @@ wrote sparse.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 48
 wrote dense.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 52 wall runs, 5 lights in 0.09 s
 ```
 
-Since 0.11.0 the legend in `map.svg` lists only the kinds of feature on the map. On these three maps all three kinds are there: rock or ruined wall (blocks), trees (block movement, cover), doorway or gap. The `legend` command is for worlds and regions; on a battle map it stops with a traceback (it looks for `mesh.json`).
+Since 0.11.0 the legend in `map.svg` lists only the kinds of feature on the map. On these three maps all three kinds are there: rock or ruined wall (blocks), trees (block movement, cover), doorway or gap. Since 0.12.0 the title sits in a band above the grid and the legend in a band below it, so neither hides a square. `legend` lists the same entries for a battle map (`rock`, `tree`, `door` on seed 3); on a city or dungeon map it says there is no legend.
 
 Hex maps export to PNG only: Universal VTT has no hex walls, and there is no Tiled export for hexes yet.
 

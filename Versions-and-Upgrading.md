@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.12.0 | 2026-11-16 | battle maps put the title above the grid and the legend below it, so no square is hidden; `legend` works on battle maps; `--branches` treasure always inside its room; all-land zoom windows get rivers ([Generate places](Generate-Places), [Generate worlds](Generate-Worlds)) |
 | 0.11.0 | 2026-11-16 | `path` honours locks and keys (`--ignore-locks`), `path --jps`, `export --nav`, `gen battle --density` and a legend of what is on the map, `gen dungeon --branches` ([Paths and travel](Paths-and-Travel), [Generate places](Generate-Places)) |
 | 0.10.3 | 2026-11-16 | `--version`, `doctor` and `tool_version` print the real version again |
 | 0.10.2 | 2026-11-16 | skill description and evals only; no script changes |
@@ -23,6 +24,13 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 ## `--version` says 0.10.0
 
 Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.11.0 to 0.12.0
+
+Every example in this wiki printed the same on v0.12.0 apart from the version lines and timings. Two outputs change on purpose:
+
+- A `zoom` window with no sea in it (an all-land grandchild) now drains to the border cells where the parent's rivers leave, so it gets rivers and passes bar 1. Worlds and windows that hold sea are byte-identical to 0.11.0 (seeds 1 to 8 checked).
+- Battle map pictures are taller: the title and legend moved out of the grid into bands above and below it. The recipe and the grid are unchanged.
 
 ## From 0.10.x to 0.11.0
 
