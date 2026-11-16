@@ -4,6 +4,8 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.11.0 | 2026-11-16 | `path` honours locks and keys (`--ignore-locks`), `path --jps`, `export --nav`, `gen battle --density` and a legend of what is on the map, `gen dungeon --branches` ([Paths and travel](Paths-and-Travel), [Generate places](Generate-Places)) |
+| 0.10.3 | 2026-11-16 | `--version`, `doctor` and `tool_version` print the real version again |
 | 0.10.2 | 2026-11-16 | skill description and evals only; no script changes |
 | 0.10.1 | 2026-11-15 | `render --title` on city, dungeon and battle maps; the space byte-identical bar ignores extra files in the folder |
 | 0.10.0 | 2026-11-15 | `path`, `path --field`, `travel`, `check --chokepoints`, `check --fair` ([Paths and travel](Paths-and-Travel)) |
@@ -20,7 +22,16 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 ## `--version` says 0.10.0
 
-The v0.10.1 and v0.10.2 tags still print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.10.x to 0.11.0
+
+Two defaults changed; everything else in the wiki's examples printed the same on v0.11.0 (only the version lines, three new `explain` terms and timings differ):
+
+- `path` on a cyclic dungeon now fetches each key before its lock, so the route can be much longer. On `keep.map` (seed 3) from the entrance 10,32 to the goal 17,17 it is 123 steps where 0.10 gave 21; `--ignore-locks` gives the old route.
+- `gen battle` defaults to `--density normal`, more features than before, so a seed's battle map differs from 0.10. `--density sparse` is the old map: `gen battle --seed 2 --grid square --density sparse` prints the same 48 wall runs as 0.10's default, where the new default prints 52.
+
+`gen dungeon --method cyclic` without `--branches` is byte-identical to 0.10.
 
 ## From 0.2.0 to 0.10.2
 

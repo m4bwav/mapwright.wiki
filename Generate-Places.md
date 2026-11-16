@@ -100,9 +100,29 @@ expressive range: gen dungeon --method bsp, 20 seeds, 48x36 -> range-bsp
 
 The last number is the total variation between the first half of the seeds and all of them; with 20 seeds it is large, which is the point of the default 500.
 
+### Side branches (since 0.11.0)
+
+`--branches N` (0 to 8) adds dead-end side rooms to a cyclic dungeon, with treasure and secret doors and never a key. Without the flag a seed gives the same dungeon as 0.10.
+
+```sh
+python scripts/mpw.py gen dungeon --seed 3 --method cyclic --branches 3 --out wings.map
+python scripts/mpw.py check wings.map
+```
+
+<!-- outputs: skip (the timing at the end differs per run) -->
+```text
+wrote wings.map: Koda, 48x36 square squares at 70 px, 24 rooms, 28 doors, 174 wall runs, 24 lights in 0.09 s
+```
+
+```text
+bar 7 PASS: cyclic: every key reached before its lock, every room reached, the lock is a real gate (1 locks, keys taken in order k1, 24 of 24 rooms reached, goal not reached without the key)
+```
+
+`check` prints 12 bars on this map, all PASS; the key bar is shown. Bar 3 reports the shortest entrance-to-goal path as 134 steps, fetching the key first.
+
 ## gen battle
 
-A square or hex battle map (`--grid square|hex`), `--w` and `--h` in squares or hexes, `--pps` pixels per square (for hex, the hex width, even).
+A square or hex battle map (`--grid square|hex`), `--w` and `--h` in squares or hexes, `--pps` pixels per square (for hex, the hex width, even). `--density sparse|normal|dense` (since 0.11.0) sets the share of cells holding a feature: `normal` is the default, `sparse` is the map 0.10 and older made.
 
 ```sh
 python scripts/mpw.py gen battle --seed 2 --grid square --out field.map
@@ -111,9 +131,22 @@ python scripts/mpw.py gen battle --seed 2 --grid hex --out hexes.map
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote field.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 48 wall runs, 5 lights in 0.06 s
+wrote field.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 52 wall runs, 5 lights in 0.08 s
 wrote hexes.map: Ninbuqaa, 30x20 hex squares at 100 px, 0 rooms, 0 doors, 0 wall runs, 0 lights in 0.03 s
 ```
+
+```sh
+python scripts/mpw.py gen battle --seed 2 --grid square --density sparse --out sparse.map
+python scripts/mpw.py gen battle --seed 2 --grid square --density dense --out dense.map
+```
+
+<!-- outputs: skip (the timing at the end differs per run) -->
+```text
+wrote sparse.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 48 wall runs, 5 lights in 0.20 s
+wrote dense.map: Ninbuqaa, 30x20 square squares at 100 px, 0 rooms, 3 doors, 52 wall runs, 5 lights in 0.09 s
+```
+
+Since 0.11.0 the legend in `map.svg` lists only the kinds of feature on the map. On these three maps all three kinds are there: rock or ruined wall (blocks), trees (block movement, cover), doorway or gap. The `legend` command is for worlds and regions; on a battle map it stops with a traceback (it looks for `mesh.json`).
 
 Hex maps export to PNG only: Universal VTT has no hex walls, and there is no Tiled export for hexes yet.
 

@@ -40,7 +40,7 @@ No. Code maps are evergreen-map's job and data-driven maps such as choropleths a
 
 ## `--version` prints 0.10.0 but I checked out v0.10.2. Which is it?
 
-v0.10.2. The version constant was not bumped for 0.10.1 or 0.10.2; `plugin.json` has the right number. See [Versions and upgrading](Versions-and-Upgrading).
+v0.10.2. The version constant was not bumped for 0.10.1 or 0.10.2; `plugin.json` has the right number. Fixed in 0.10.3: v0.10.3 and later print their own version. See [Versions and upgrading](Versions-and-Upgrading).
 
 ## Which engine heightmap orientation does Unity expect?
 

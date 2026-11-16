@@ -2,7 +2,7 @@ Routes and reach on a recipe (since 0.10.0). `path` and `travel` write their fil
 
 ## path
 
-The cheapest route by A* from `--from` to `--to`, on dungeons, battle maps (square and hex), deck plans, worlds and regions. It writes `path.json`, `path.geojson` and `path.svg`. Coordinates are squares or hexes as `X,Y`, `DECK,X,Y` on decks (decks from 1), and map km on worlds and regions.
+The cheapest route by A* (or jump point search with `--jps`) from `--from` to `--to`, on dungeons, battle maps (square and hex), deck plans, worlds and regions. It writes `path.json`, `path.geojson` and `path.svg`. Coordinates are squares or hexes as `X,Y`, `DECK,X,Y` on decks (decks from 1), and map km on worlds and regions.
 
 ```sh
 python scripts/mpw.py path crypt.map --from 2,2 --to 30,20
@@ -44,7 +44,46 @@ python scripts/mpw.py path isles.map --from 200,200 --to 400,300
 path: cost 471.8830 road cost (km x slope x terrain), 39 steps, 927 cells expanded -> isles.map
 ```
 
-Cyclic dungeons keep their one-way doors and treat locks as open; `path.json` says how many locks the route opened.
+Cyclic dungeons keep their one-way doors. Since 0.11.0 `path` fetches each key before its lock (0.10 treated locks as open); `path.json` lists the locks and where each key was picked up. `--ignore-locks` gives the old search.
+
+```sh
+python scripts/mpw.py path keep.map --from 10,32 --to 17,17
+python scripts/mpw.py path keep.map --from 10,32 --to 17,17 --ignore-locks
+```
+
+```text
+path: cost 127.5563 steps, 123 steps, 636 cells expanded -> keep.map
+```
+
+```text
+path: cost 21.4142 steps, 21 steps, 62 cells expanded -> keep.map
+```
+
+From the first run, `path.json` holds:
+
+```text
+locks 1 keys [{'cell': [24.5, 17.5], 'key': 'k1', 'step': 52}]
+```
+
+### Jump point search
+
+`--jps` (since 0.11.0) finds a route of the same cost as A* on square dungeon and battle grids, expanding fewer cells. In pure Python it is slower than A* all the same, so it is not the default. It refuses hex maps, decks, worlds and `--moves 4`.
+
+```sh
+python scripts/mpw.py path crypt.map --from 2,2 --to 30,20 --jps
+python scripts/mpw.py path hexes.map --from 1,1 --to 10,8 --jps
+```
+
+```text
+path: cost 62.1421 steps, 58 steps, 96 cells expanded -> crypt.map
+```
+
+```text
+mpw: --jps needs a uniform-cost square grid (dungeon or square battle map); hex graphs have six neighbours per cell
+[exit 2]
+```
+
+Same cost and 58 steps as the A* run above, 96 cells expanded against 500.
 
 ### Dijkstra field
 
@@ -106,4 +145,4 @@ python scripts/mpw.py check crypt.map --fair
 fair: areas [424, 430] (ratio 1.014151), tied 0, unreached 0 of 854; resources reached first [8, 6]
 ```
 
-Not built in this release: jump point search (`path --jps`) and navigation mesh export.
+Navigation export for an engine is `export --nav` ([Export](Export#navigation-rectangles)).

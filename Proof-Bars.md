@@ -72,7 +72,7 @@ Every `export` reads its file back before reporting it: Universal VTT (whole pix
 
 ## The bars the tests hold
 
-`python -m unittest discover -s tests` ran 222 tests on v0.10.2 on 2026-11-16: all passed, 2 skipped.
+`python -m unittest discover -s tests` ran 235 tests on v0.11.0 on 2026-11-16: all passed, 2 skipped.
 
 - Format round trips (GeoJSON, GPX, KML) within 1e-7 degrees.
 - Projection forward then inverse within 1e-9 degrees on a 10-degree grid.

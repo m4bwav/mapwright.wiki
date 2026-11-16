@@ -18,7 +18,7 @@ From `gen world --seed 7 --style nordic` (first keys):
 
 <!-- outputs: skip (first keys of recipe.json, cut by hand) -->
 ```json
-{"kind":"world","seed":7,"generator":"gen-1","tool":"mapwright","tool_version":"0.10.0","params":{"cells":16000,"cells_actual":15876,"spacing_km":7.936507936507937,"plates":12,"erosion_steps":15,"lat_top":60.0,"lat_bottom":0.0}}
+{"kind":"world","seed":7,"generator":"gen-1","tool":"mapwright","tool_version":"0.11.0","params":{"cells":16000,"cells_actual":15876,"spacing_km":7.936507936507937,"plates":12,"erosion_steps":15,"lat_top":60.0,"lat_bottom":0.0}}
 ```
 
 - Coordinates are local metres, x east and y north, over a 1000 km square (`extent_m` 0 to 1000000). Latitude is linear in y: 60 at the north edge, 0 at the south edge by default.
@@ -70,4 +70,4 @@ From the runs on [Generate places](Generate-Places) and [Generate space](Generat
 
 `grid.json` holds the grid and, since 0.9.0, the entrance and goal; `deck.json` holds each deck as rows of characters (`#` wall, `.` floor, `+` door, `L` lift, `A` airlock, blank for outside). `path`, `travel`, `check --chokepoints` and `check --fair` add their own files to the folder (`path.json`, `path.geojson`, `path.svg`, `field.json`, `travel.json`, `chokepoints.json`, `fair.json`); `check --range` writes to a new folder such as `range-bsp`.
 
-`tool_version` in `recipe.json` is 0.10.0 for recipes made by v0.10.1 and v0.10.2 ([Versions and upgrading](Versions-and-Upgrading)).
+`tool_version` in `recipe.json` is 0.10.0 for recipes made by v0.10.1 and v0.10.2; from v0.10.3 it matches the tag ([Versions and upgrading](Versions-and-Upgrading)).

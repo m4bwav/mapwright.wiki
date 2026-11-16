@@ -5,15 +5,15 @@ As a Claude Code plugin, add the repository as a marketplace or clone it and poi
 ```sh
 git clone https://github.com/m4bwav/mapwright
 cd mapwright
-git checkout v0.10.2
+git checkout v0.11.0
 python scripts/mpw.py --version
 ```
 
 ```text
-0.10.0
+0.11.0
 ```
 
-The v0.10.2 tag prints 0.10.0: its version constant was not bumped ([Versions and upgrading](Versions-and-Upgrading)).
+v0.10.1 and v0.10.2 printed 0.10.0 here; since v0.10.3 the number matches the tag ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## Check the machine
 
@@ -23,7 +23,7 @@ python scripts/mpw.py doctor
 
 <!-- outputs: skip (machine-specific: versions and paths differ per machine) -->
 ```text
-mapwright 0.10.0
+mapwright 0.11.0
 python        3.14.6 ok
 sqlite        3.50.4
 browser       C:\Program Files\Google\Chrome\Application\chrome.exe

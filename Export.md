@@ -5,6 +5,7 @@
 | `uvtt` | dungeon, square battle map, deck plan | Universal VTT (`.dd2vtt`) for Foundry and other tabletops; one file per deck |
 | `tiled` | dungeon, square battle map, deck plan | a Tiled map (`.tmj`) and its tile image |
 | `png` | hex battle map | a PNG at the SVG's size |
+| `nav` | dungeon, square battle map | walkable rectangles and portals as JSON (since 0.11.0) |
 | `unity` | world, region | 16-bit RAW heightmap, 2^n + 1 square |
 | `unreal` | world, region | 16-bit PNG heightmap (1009 and kin) |
 | `godot` | world, region | `.r16` (preferred) or 16-bit PNG |
@@ -187,4 +188,26 @@ PASS: T5 tab: reads back by header (57 of 57 worlds)
 wrote spin.tab
 ```
 
-Not built: navigation meshes (`export --nav`) and Tiled or Universal VTT for hex maps.
+## Navigation rectangles
+
+`export --nav` (or `--to nav`, since 0.11.0) merges the walkable squares of a dungeon or square battle map into rectangles with a list of portals between them, as JSON for a game engine. It checks its own output before writing.
+
+```sh
+python scripts/mpw.py export crypt.map --nav -o crypt-nav.json
+```
+
+```text
+PASS: nav: rectangles cover every walkable square exactly once (45 rectangles over 854 squares, 0 covered 0 or 2+ times)
+PASS: nav: no rectangle covers a wall (0 wall squares covered)
+PASS: nav: portal graph has the same connected components as the square grid (1 square components, 1 rectangle components)
+wrote crypt-nav.json
+```
+
+The file's keys, and the length of each list:
+
+```text
+['entrance', 'format', 'format_version', 'generator', 'goal', 'h', 'kind', 'moves', 'origin', 'portals', 'rects', 'seed', 'units', 'w']
+{'entrance': 2, 'goal': 2, 'portals': 46, 'rects': 45}
+```
+
+Not built: Tiled or Universal VTT for hex maps.

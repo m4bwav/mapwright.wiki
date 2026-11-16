@@ -64,6 +64,6 @@ bar 15 PASS: labels: none cut by the edge (0 cut)
 bar 16 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```
 
-Same seed, same files: two runs of `gen world --seed 7` give byte-identical `features.geojson` (`cmp` prints nothing), and the 0.2.0 counts above are unchanged in 0.10.2.
+Same seed, same files: two runs of `gen world --seed 7` give byte-identical `features.geojson` (`cmp` prints nothing), and the 0.2.0 counts above are unchanged in 0.11.0.
 
 Next: [render](Commands#render) the folder, [export](Export) it to an engine or a print, or route across it with [path and travel](Paths-and-Travel).

@@ -1,4 +1,4 @@
-All commands are `python scripts/mpw.py <command>` from the repository root. Every output below was printed by the v0.10.2 release on 2026-11-16 (its `--version` still prints 0.10.0; see [Versions and upgrading](Versions-and-Upgrading)). `--json` on most commands prints the same facts as JSON.
+All commands are `python scripts/mpw.py <command>` from the repository root. Every output below was printed by the v0.11.0 release on 2026-11-16. `--json` on most commands prints the same facts as JSON.
 
 ## The verbs
 
@@ -53,9 +53,12 @@ geojson
 hachures
 heightmap
 hillshade
+jump-point-search
+keys-and-locks
 laea
 mercator
 mollweide
+nav-export
 priority-flood
 rhumb-line
 robinson
