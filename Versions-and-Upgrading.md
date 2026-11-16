@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.15.0 | 2026-11-16 | `check --period YEAR` with `--period-kind` and `--uses`: a period lint that fails conventions younger than the year ([Proof bars](Proof-Bars#period-lint-since-0150)) |
 | 0.14.0 | 2026-11-16 | ports ranked by harbour quality (shelter, depth, river mouth, size); at most a quarter of settlements become ports, and `check` bar 14 also fails over that cap ([Proof bars](Proof-Bars)) |
 | 0.13.0 | 2026-11-16 | `gen dungeon --method blocks` (exit-matched block grid, two new `check` bars); a settlement is a port only when it touches open sea, with a new `check` bar 14 ([Generate places](Generate-Places), [Proof bars](Proof-Bars)) |
 | 0.12.0 | 2026-11-16 | battle maps put the title above the grid and the legend below it, so no square is hidden; `legend` works on battle maps; `--branches` treasure always inside its room; all-land zoom windows get rivers ([Generate places](Generate-Places), [Generate worlds](Generate-Worlds)) |
@@ -26,6 +27,10 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 ## `--version` says 0.10.0
 
 Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.14.0 to 0.15.0
+
+Nothing changes unless you pass `--period`: every example in this wiki printed the same on v0.15.0 apart from the version lines and timings.
 
 ## From 0.13.0 to 0.14.0
 

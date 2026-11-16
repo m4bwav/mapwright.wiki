@@ -24,6 +24,17 @@ mapwright states its accuracy as numbers and tests them. There are three kinds: 
 | 16 | no label is cut by the map edge |
 | 17 | the labels read back by OCR |
 
+## Period lint (since 0.15.0)
+
+`check --period YEAR` adds bars that fail every convention on the map first used after YEAR, from the first-use tables in the references (bar scale 1275, Mercator 1569, contours 1791, elevation by tint 1804, Robinson 1963 and the rest). `--period-kind map|chart|mappa` picks the land map, sea chart or mappa mundi rules, and `--uses` names conventions the recipe does not record (for example `mercator,land-contours,dot-map,greenwich`). A style may carry a `period` year. Some conventions only warn (a separate PASS bar listing WARN lines). From a real run on a seed 7 world:
+
+```text
+bar 18 FAIL: period 1600 (map): nothing younger than the year (elevation by tone or tint (1804))
+bar 19 PASS: period 1600: warnings (WARN Greenwich as prime meridian (1884))
+```
+
+The second line came from `--uses mercator,greenwich`; Mercator (1569) is older than 1600, so it passes.
+
 Bars 5, 6 and 13 apply to child maps only. Bar 17 needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips 15 to 17 (14 to 16 before 0.13.0, when there was no port bar) and `--no-regen` skips the regeneration bars.
 
 From a real run:
