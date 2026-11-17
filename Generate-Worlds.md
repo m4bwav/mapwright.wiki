@@ -12,7 +12,7 @@ python scripts/mpw.py gen world --seed 7 --style nordic --out isles.map
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads, 162 names in 1.36 s
+wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 92 roads, 162 names in 1.26 s
 ```
 
 ## gen region and zoom
@@ -25,7 +25,7 @@ python scripts/mpw.py gen region --parent isles.map --window 100,100,400,350 --c
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles-west.map: 8036 cells, 32 rivers, 21 lakes, 31 settlements, 33 roads, 88 names in 0.83 s
+wrote isles-west.map: 8036 cells, 32 rivers, 21 lakes, 36 settlements, 40 roads, 93 names in 0.77 s
 ```
 
 ```sh
@@ -34,7 +34,7 @@ python scripts/mpw.py zoom isles.map --out isles-south.map
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles-south.map: 16002 cells, 8 rivers, 3 lakes, 21 settlements, 27 roads, 37 names in 1.44 s
+wrote isles-south.map: 16002 cells, 8 rivers, 3 lakes, 19 settlements, 22 roads, 35 names in 0.99 s
 ```
 
 ### Region chunks (since 0.18.0)
@@ -52,6 +52,12 @@ wrote chunk-1-2.map: 16002 cells, 11 rivers, 17 lakes, 18 settlements, 23 roads,
 
 `recipe.json` then holds `"place": {"world_seed": 7, "chunk": [1, 2], "chunk_km": 250.0}`.
 
+## Climate model 2 (since 0.25.0)
+
+New worlds and regions use climate model 2: ocean currents (east coasts warmer and wetter at 15 to 35 degrees), marine west coasts (Cfb rather than ET or Dfc at 45 to 60 degrees), continentality (the yearly range grows inland), a snowline by latitude and Koppen classes after Peel (2007). `--hadley` and `--ferrel` set the circulation cell edges (defaults 30 and 60 degrees); `gen region --upwind sea|land|parent` says what lies upwind of the window edge. The recipe records it as `"climate": {"model": 2, "hadley": 30.0, "ferrel": 60.0, "upwind": "sea"}`, and `check` adds four climate bars ([Proof bars](Proof-Bars)).
+
+`--climate-model 1` keeps the old sweep: on v0.25.0, `gen world --seed 7 --climate-model 1` wrote the same files as `gen world --seed 7` on v0.24.0 apart from `tool_version` in `recipe.json` (checked with `diff -r`). Recipes made before 0.25.0 carry no climate block, so they regenerate and check as before.
+
 ## check
 
 Runs the land bars and the label bars on a recipe folder and exits 1 on any failure. `--no-regen` skips the regeneration bars, `--no-labels` the label bars. Each bar is explained on [Proof bars](Proof-Bars).
@@ -68,18 +74,22 @@ bar 4 PASS: same recipe gives byte-identical files (all 8 files identical)
 bar 5 PASS: child coast within 1 parent spacing of the parent coast (875 child coast segments, max 0.679, mean 0.177 parent spacings)
 bar 6 PASS: parent rivers present in the child within 1 parent spacing (4 parent river points, max 0.128 parent spacings)
 bar 7 PASS: climate: temperature falls poleward; lee of mountains drier (sea-level temp by 10-deg band 25.9/22.7; windward 0 vs leeward 32 cm/yr (too few samples, shadow not judged))
-bar 8 PASS: every settlement on land and not in a lake (21 settlements, 0 in water)
+bar 8 PASS: every settlement on land and not in a lake (19 settlements, 0 in water)
 bar 9 PASS: all settlements of one landmass connected by roads (3 landmasses with settlements, 0 split)
-bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cell to cell (27 roads, 758 road cells, 0 in water, 0 jumps)
-bar 11 PASS: names unique and present for every named feature (37 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
+bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cell to cell (22 roads, 515 road cells, 0 in water, 0 jumps)
+bar 11 PASS: names unique and present for every named feature (35 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
 bar 12 PASS: same seed gives byte-identical names.json and features.geojson (identical)
-bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (8 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 141 parent road points, max 1.43 km; tolerance 9.91 km)
-bar 14 PASS: every port touches open sea (a lakeshore town is never a port), at most 25% of settlements (6 ports (cap 6), 0 off open sea)
-bar 15 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
-bar 16 PASS: labels: none cut by the edge (0 cut)
-bar 17 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
+bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (6 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 95 parent road points, max 1.38 km; tolerance 9.91 km)
+bar 14 PASS: every port touches open sea (a lakeshore town is never a port), at most 25% of settlements (5 ports (cap 5), 0 off open sea)
+bar 15 PASS: currents: lowland east coast 15-35 deg warmer than the west coast, band by band (n/a (0 west, 0 east lowland coastal cells in shared 5-deg bands))
+bar 16 PASS: continentality: annual range 1500+ km inland at least 2x the windward coast's (n/a (no land 1500 km from the sea))
+bar 17 PASS: snowline: no alpine cell more than 300 m below snowline(lat) (0 alpine cells below it)
+bar 18 PASS: Koppen (Peel 2007): every land cell one class (Af 1169, BSh 1116, BWh 957, BSk 366, Aw 204, BWk 203; Cfb 61, Dfc 0)
+bar 19 PASS: labels: none overlap (21 labels, 0 overlapping pairs)
+bar 20 PASS: labels: none cut by the edge (0 cut)
+bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```
 
-Same seed, same files: two runs of `gen world --seed 7` give byte-identical `features.geojson` (`cmp` prints nothing), and the 0.2.0 counts above are unchanged in 0.11.0.
+Same seed, same files: two runs of `gen world --seed 7` give byte-identical `features.geojson` (`cmp` prints nothing), and the counts above are from v0.25.0. New worlds use climate model 2 since 0.25.0, which moves biomes, settlements and roads (seed 7 had 94 roads before, 92 now); `--climate-model 1` gives the 0.24.0 files.
 
 Next: [render](Commands#render) the folder, [export](Export) it to an engine or a print, or route across it with [path and travel](Paths-and-Travel).

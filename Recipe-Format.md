@@ -24,6 +24,7 @@ From `gen world --seed 7 --style nordic` (first keys):
 - Coordinates are local metres, x east and y north, over a 1000 km square (`extent_m` 0 to 1000000). Latitude is linear in y: 60 at the north edge, 0 at the south edge by default.
 - Heights in `heights.png` are metres plus 10000.
 - A child's `parent` is a path relative to the child folder, so move parent and child together. Absolute paths written by older versions still read.
+- Since 0.25.0 `params` ends with `"climate": {"model": 2, "hadley": 30.0, "ferrel": 60.0, "upwind": "sea"}`; a recipe without it is climate model 1 ([Generate worlds](Generate-Worlds#climate-model-2-since-0250)).
 - `language` holds the sound pattern (C, V, F, S, N) used for the names; see `names` on [Commands](Commands).
 
 ## features.geojson kinds
@@ -37,7 +38,7 @@ From `gen world --seed 7 --style nordic` (first keys):
 | `road` | LineString | id, rank (major, minor), cells, from, to |
 | `ocean`, `sea`, `land`, `range` | Point (label anchor) | id, name, cells, anchor |
 
-Seed 7 at 16000 cells has 94 roads, 81 settlements, 48 rivers, 22 lakes, 6 coast lines, 5 ranges, 3 seas, 2 landmasses and 1 ocean.
+Seed 7 at 16000 cells has 92 roads (94 before 0.25.0, or with `--climate-model 1`), 81 settlements, 48 rivers, 22 lakes, 6 coast lines, 5 ranges, 3 seas, 2 landmasses and 1 ocean.
 
 ## world file
 

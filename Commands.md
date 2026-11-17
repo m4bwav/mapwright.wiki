@@ -19,6 +19,7 @@ All commands are `python scripts/mpw.py <command>` from the repository root. Eve
 | `names` | place names from a sound pattern | here |
 | `render`, `label`, `legend`, `style`, `sheet`, `serve` | drawing a recipe | here and [Styles](Styles) |
 | `aistyle` | optional AI repaint on your ComfyUI server | here |
+| `sky` | a star chart from a CSV of real stars (since 0.25.0) | [Generate space](Generate-Space#sky) |
 
 ## doctor
 
@@ -324,7 +325,7 @@ python scripts/mpw.py trace isles-atlas.png --class water --min-area 50 -o water
 ```
 
 ```text
-{"source": "isles-atlas.png", "width": 1000, "height": 1000, "mode": "polygons", "class": "water", "epsilon_px": 1.0, "coordinates": "pixel", "mask_share": 0.5341, "features": 37, "out": "water.geojson"}
+{"source": "isles-atlas.png", "width": 1000, "height": 1000, "mode": "polygons", "class": "water", "epsilon_px": 1.0, "coordinates": "pixel", "mask_share": 0.5373, "features": 34, "out": "water.geojson"}
 ```
 
 ```sh
@@ -333,8 +334,8 @@ python scripts/mpw.py inspect water.geojson
 
 ```text
 format          GeoJSON
-features        37
-geometry_types  {"Polygon": 37}
+features        34
+geometry_types  {"Polygon": 34}
 extent          [1, 1, 999, 999]
 crs             WGS84 lon/lat (RFC 7946)
 properties      ["area_px", "class", "holes"]
@@ -428,7 +429,7 @@ atlas              biome colours, soft hillshade, flat sea, serif labels
 blueprint          white line work on blueprint blue, monospace
 ink-and-parchment  parchment land, ink lines, old serif
 satellite          dark natural colour with strong relief, white labels
-star-chart         night palette with a star field (palette only for now)
+star-chart         night palette with a decorative star field (real stars: mpw.py sky)
 topographic        hypsometric tints, hillshade, depth-tinted sea
 ```
 
@@ -442,7 +443,7 @@ python scripts/mpw.py render isles.map -o isles.svg --style atlas
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.svg: style atlas, 78 labels (62 dropped), 21 legend entries, 0.60 s
+wrote isles.svg: style atlas, 80 labels (60 dropped), 20 legend entries, 0.63 s
 ```
 
 ```sh
@@ -451,7 +452,7 @@ python scripts/mpw.py render isles.map -o isles.pdf --style blueprint --title "T
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.pdf: style blueprint, 83 labels (57 dropped), 10 legend entries, 0.64 s
+wrote isles.pdf: style blueprint, 84 labels (56 dropped), 10 legend entries, 0.61 s
 ```
 
 ## label
@@ -463,8 +464,8 @@ python scripts/mpw.py label isles.map
 ```
 
 ```text
-82 labels placed, 58 dropped (no free spot)
-PASS: labels: none overlap (82 labels, 0 overlapping pairs)
+84 labels placed, 56 dropped (no free spot)
+PASS: labels: none overlap (84 labels, 0 overlapping pairs)
 PASS: labels: none cut by the edge (0 cut)
 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```

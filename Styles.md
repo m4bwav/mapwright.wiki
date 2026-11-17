@@ -9,7 +9,7 @@ atlas              biome colours, soft hillshade, flat sea, serif labels
 blueprint          white line work on blueprint blue, monospace
 ink-and-parchment  parchment land, ink lines, old serif
 satellite          dark natural colour with strong relief, white labels
-star-chart         night palette with a star field (palette only for now)
+star-chart         night palette with a decorative star field (real stars: mpw.py sky)
 topographic        hypsometric tints, hillshade, depth-tinted sea
 ```
 

@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.25.0 | 2026-11-16 | climate model 2 for new worlds (currents, marine west coasts, continentality, snowline, Koppen; four new `check` bars) ([Generate worlds](Generate-Worlds#climate-model-2-since-0250)); `sky` star charts from real stars; `gen system` years, days, tilt, lock, temperatures and eccentricity with `--lock physics`, `--companion`, `--tab` ([Generate space](Generate-Space#sky)) |
 | 0.24.0 | 2026-11-16 | `aistyle --control canny|depth --strength S` ([Commands](Commands#aistyle)) |
 | 0.23.0 | 2026-11-16 | `gen dungeon --method blocks --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
 | 0.22.0 | 2026-11-16 | `gen dungeon --method cyclic --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
@@ -36,6 +37,16 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 ## `--version` says 0.10.0
 
 Fixed in 0.10.3. The v0.10.1 and v0.10.2 tags print 0.10.0 from `--version` and `doctor`, and write 0.10.0 as `tool_version` in new recipes: the `VERSION` constant in `scripts/mpw.py` was not bumped. `plugin.json` says 0.10.2. Use the tag, not `--version`, to tell those three apart.
+
+## From 0.24.0 to 0.25.0
+
+New world and region recipes use climate model 2, so the same seed gives different output from 0.24.0. On seed 7, `gen world` now writes 92 roads (94 before), and its zoomed child has 19 settlements, 22 roads and 35 names (21, 27 and 37 before). Renders, traces, exports and paths made from such a world change with it.
+
+- `check` on a model 2 world or region prints 21 bars: four climate bars at 15 to 18, the label bars move from 15 to 17 to 19 to 21, and period lint bars from 18 and 19 to 22 and 23. Scripts that read bars by number need the new numbers.
+- Recipes made before 0.25.0 have no climate block in `params` and regenerate exactly as before, with the old 17 bars.
+- To keep 0.24.0 output for a new world, pass `--climate-model 1`: on seed 7 it gave the same files as 0.24.0 apart from `tool_version`.
+- `gen system` adds fields to `system.json` and two bars (no crossing orbits, Kepler's third law), so system `check` prints 13 bars instead of 11; the planets and their orbits are unchanged for a seed.
+- `style --list` describes `star-chart` as a decorative star field; real star charts are the new `sky` command.
 
 ## From 0.23.0 to 0.24.0
 

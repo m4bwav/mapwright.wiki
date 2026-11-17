@@ -122,7 +122,7 @@ python scripts/mpw.py export isles.map --to roblox -o isles-roblox.png
 ```text
 PASS: roblox heightmap: size the engine accepts (512 x 512, 8 bit)
 PASS: roblox heightmap: reads back within one step (worst 16.64706 m, step 33.35294 m, range -2400.0 to 6105.0 m)
-PASS: roblox colormap: every colour is a material, same size (8 materials used, 512 x 512)
+PASS: roblox colormap: every colour is a material, same size (7 materials used, 512 x 512)
 wrote isles-roblox.png, isles-roblox.colormap.png, isles-roblox.import.json
 ```
 
@@ -144,7 +144,7 @@ python scripts/mpw.py export isles-west.map -o west.obj --print-mm 150
 ```text
 PASS: mesh: vertex and face counts match the grid (56196 vertices, 112388 faces for 257 x 215 samples with base)
 PASS: mesh: every face index is valid (0 bad faces)
-PASS: mesh: watertight (every edge shared by exactly two faces) (168582 edges, 0 open, 0 shared by more than two, 0 same-way, volume 59778.6 mm3)
+PASS: mesh: watertight (every edge shared by exactly two faces) (168582 edges, 0 open, 0 shared by more than two, 0 same-way, volume 59778.5 mm3)
 wrote west.obj, west.manifest.json
 ```
 

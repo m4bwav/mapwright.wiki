@@ -20,34 +20,40 @@ mapwright states its accuracy as numbers and tests them. There are three kinds: 
 | 12 | the same seed gives byte-identical names.json and features.geojson |
 | 13 | a child keeps the parent's settlements and roads within 1 parent plus 1 child spacing |
 | 14 | every port touches open sea: sea flooded in from the map border, so a town on a lake or an enclosed sea pocket is never a port (since 0.13.0); and ports are at most a quarter of settlements, rounded up (since 0.14.0) |
-| 15 | no two labels overlap |
-| 16 | no label is cut by the map edge |
-| 17 | the labels read back by OCR |
+| 15 | currents: lowland east coasts at 15 to 35 degrees warmer than west coasts, band by band (climate model 2; n/a when no band has both) |
+| 16 | continentality: the yearly range 1500 km or more inland is at least twice the windward coast's (model 2; n/a without such land) |
+| 17 | snowline: no alpine cell more than 300 m below the snowline for its latitude (model 2) |
+| 18 | Koppen (Peel 2007): every land cell has one class (model 2) |
+| 19 | no two labels overlap |
+| 20 | no label is cut by the map edge |
+| 21 | the labels read back by OCR |
+
+Bars 15 to 18 came in 0.25.0 and run on climate model 2 recipes only; a recipe made before 0.25.0, or with `--climate-model 1`, prints the old 17 bars with the labels at 15 to 17.
 
 ## Period lint (since 0.15.0)
 
-`check --period YEAR` adds bars that fail every convention on the map first used after YEAR, from the first-use tables in the references (bar scale 1275, Mercator 1569, contours 1791, elevation by tint 1804, Robinson 1963 and the rest). `--period-kind map|chart|mappa` picks the land map, sea chart or mappa mundi rules, and `--uses` names conventions the recipe does not record (for example `mercator,land-contours,dot-map,greenwich`). A style may carry a `period` year. Some conventions only warn (a separate PASS bar listing WARN lines). From a real run on a seed 7 world:
+`check --period YEAR` adds bars that fail every convention on the map first used after YEAR, from the first-use tables in the references (bar scale 1275, Mercator 1569, contours 1791, elevation by tint 1804, Robinson 1963 and the rest). `--period-kind map|chart|mappa|sky` picks the land map, sea chart, mappa mundi or (since 0.25.0) sky chart rules, and `--uses` names conventions the recipe does not record (for example `mercator,land-contours,dot-map,greenwich`). A style may carry a `period` year. Some conventions only warn (a separate PASS bar listing WARN lines). From a real run on v0.25.0 (`check w.map --period 1600 --uses mercator,greenwich` on a seed 7 world):
 
 ```text
-bar 18 FAIL: period 1600 (map): nothing younger than the year (elevation by tone or tint (1804))
-bar 19 PASS: period 1600: warnings (WARN Greenwich as prime meridian (1884))
+bar 22 FAIL: period 1600 (map): nothing younger than the year (elevation by tone or tint (1804))
+bar 23 PASS: period 1600: warnings (WARN Greenwich as prime meridian (1884))
 ```
 
 The second line came from `--uses mercator,greenwich`; Mercator (1569) is older than 1600, so it passes.
 
-Since 0.16.0 the ink-and-parchment style carries `period=1600`, so `check --style ink-and-parchment` runs the period lint without `--period`; the modern styles carry no year. From a real run on v0.17.0 (seed 7 world):
+Since 0.16.0 the ink-and-parchment style carries `period=1600`, so `check --style ink-and-parchment` runs the period lint without `--period`; the modern styles carry no year. From a real run on v0.25.0 (seed 7 world):
 
 ```sh
 python scripts/mpw.py check w.map --style ink-and-parchment
 ```
 
 ```text
-bar 18 PASS: period 1600 (map): nothing younger than the year (2 conventions checked)
+bar 22 PASS: period 1600 (map): nothing younger than the year (2 conventions checked)
 ```
 
 A Mollweide or Robinson recipe checked in that style now fails this bar.
 
-Bars 5, 6 and 13 apply to child maps only. Bar 17 needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips 15 to 17 (14 to 16 before 0.13.0, when there was no port bar) and `--no-regen` skips the regeneration bars.
+Bars 5, 6 and 13 apply to child maps only. Bar 21 (17 on an old recipe) needs tesseract; without it the bar prints SKIP with the reason, which is not a pass. `--no-labels` skips the three label bars (19 to 21 on a model 2 recipe, 15 to 17 on an older one, 14 to 16 before 0.13.0) and `--no-regen` skips the regeneration bars.
 
 From a real run:
 
@@ -63,16 +69,20 @@ bar 4 PASS: same recipe gives byte-identical files (all 8 files identical)
 bar 5 PASS: child coast within 1 parent spacing of the parent coast (875 child coast segments, max 0.679, mean 0.177 parent spacings)
 bar 6 PASS: parent rivers present in the child within 1 parent spacing (4 parent river points, max 0.128 parent spacings)
 bar 7 PASS: climate: temperature falls poleward; lee of mountains drier (sea-level temp by 10-deg band 25.9/22.7; windward 0 vs leeward 32 cm/yr (too few samples, shadow not judged))
-bar 8 PASS: every settlement on land and not in a lake (21 settlements, 0 in water)
+bar 8 PASS: every settlement on land and not in a lake (19 settlements, 0 in water)
 bar 9 PASS: all settlements of one landmass connected by roads (3 landmasses with settlements, 0 split)
-bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cell to cell (27 roads, 758 road cells, 0 in water, 0 jumps)
-bar 11 PASS: names unique and present for every named feature (37 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
+bar 10 PASS: roads never run through sea or lake cells (no ferries) and step cell to cell (22 roads, 515 road cells, 0 in water, 0 jumps)
+bar 11 PASS: names unique and present for every named feature (35 names, 0 duplicates, 0 features unnamed, 0 feature names missing from names.json)
 bar 12 PASS: same seed gives byte-identical names.json and features.geojson (identical)
-bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (8 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 141 parent road points, max 1.43 km; tolerance 9.91 km)
-bar 14 PASS: every port touches open sea (a lakeshore town is never a port), at most 25% of settlements (6 ports (cap 6), 0 off open sea)
-bar 15 PASS: labels: none overlap (23 labels, 0 overlapping pairs)
-bar 16 PASS: labels: none cut by the edge (0 cut)
-bar 17 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
+bar 13 PASS: child keeps parent settlements and roads within 1 parent + 1 child spacing (6 parent settlements in window, 0 missing or renamed, max shift 1.42 km; 95 parent road points, max 1.38 km; tolerance 9.91 km)
+bar 14 PASS: every port touches open sea (a lakeshore town is never a port), at most 25% of settlements (5 ports (cap 5), 0 off open sea)
+bar 15 PASS: currents: lowland east coast 15-35 deg warmer than the west coast, band by band (n/a (0 west, 0 east lowland coastal cells in shared 5-deg bands))
+bar 16 PASS: continentality: annual range 1500+ km inland at least 2x the windward coast's (n/a (no land 1500 km from the sea))
+bar 17 PASS: snowline: no alpine cell more than 300 m below snowline(lat) (0 alpine cells below it)
+bar 18 PASS: Koppen (Peel 2007): every land cell one class (Af 1169, BSh 1116, BWh 957, BSk 366, Aw 204, BWk 203; Cfb 61, Dfc 0)
+bar 19 PASS: labels: none overlap (21 labels, 0 overlapping pairs)
+bar 20 PASS: labels: none cut by the edge (0 cut)
+bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it to run this bar))
 ```
 
 ## Bars for the other kinds
@@ -84,7 +94,7 @@ bar 17 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 | city | every street reachable from the market; every block fronts a reached street; lots simple and inside their block; every built lot has street frontage; gates on the wall, streets cross it only at gates; byte-identical regeneration; the three label bars |
 | dungeon, square battle map | every floor square reachable from the entrance; every room reached, none overlap; goal at the farthest floor square and the path at least the map width (since 0.9.0); no isolated wall squares; doors join two floors; walls closed; grid on whole pixels; five Universal VTT round-trip bars; byte-identical regeneration; the label bars. Cyclic dungeons add cycle rank, key before lock, the lock as a gate and a return path. `blocks` dungeons (since 0.13.0) add no unmatched exit inside the map (none off the edge, edge squares match the flags) and the block count at or above the bar |
 | sector | route graph connected (bridges listed, not failed); routes within the jump range or marked long; one world per hex inside the grid; the T5 file reads back; byte-identical; label bars |
-| system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; byte-identical; label bars on `map.svg` and again on `orbits.svg` |
+| system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; no orbit crosses its neighbour and years follow Kepler's third law (both since 0.25.0); byte-identical; label bars on `map.svg` and again on `orbits.svg` |
 | planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |
 | deck | every room reached from the airlock; every floor square reached; doors join two floors; airlock with an inner door and an outer door to space; lifts line up; byte-identical; label bars |
 | any folder with `*.aistyle.json` | one bar per styled picture: the coast kept (`--no-aistyle` skips them) |

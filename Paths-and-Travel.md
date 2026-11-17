@@ -41,7 +41,7 @@ python scripts/mpw.py path isles.map --from 200,200 --to 400,300
 ```
 
 ```text
-path: cost 471.8830 road cost (km x slope x terrain), 39 steps, 927 cells expanded -> isles.map
+path: cost 442.0898 road cost (km x slope x terrain), 39 steps, 898 cells expanded -> isles.map
 ```
 
 Cyclic dungeons keep their one-way doors. Since 0.11.0 `path` fetches each key before its lock (0.10 treated locks as open); `path.json` lists the locks and where each key was picked up. `--ignore-locks` gives the old search.

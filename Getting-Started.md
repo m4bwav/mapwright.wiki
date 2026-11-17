@@ -5,12 +5,12 @@ As a Claude Code plugin, add the repository as a marketplace or clone it and poi
 ```sh
 git clone https://github.com/m4bwav/mapwright
 cd mapwright
-git checkout v0.24.0
+git checkout v0.25.0
 python scripts/mpw.py --version
 ```
 
 ```text
-0.24.0
+0.25.0
 ```
 
 v0.10.1 and v0.10.2 printed 0.10.0 here; since v0.10.3 the number matches the tag ([Versions and upgrading](Versions-and-Upgrading)).
@@ -23,7 +23,7 @@ python scripts/mpw.py doctor
 
 <!-- outputs: skip (machine-specific: versions and paths differ per machine) -->
 ```text
-mapwright 0.24.0
+mapwright 0.25.0
 python        3.14.6 ok
 sqlite        3.50.4
 browser       C:\Program Files\Google\Chrome\Application\chrome.exe
@@ -48,7 +48,7 @@ python scripts/mpw.py gen world --seed 7 --style nordic --out isles.map
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 94 roads, 162 names in 1.22 s
+wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 92 roads, 162 names in 1.26 s
 ```
 
 The same seed gives byte-identical files on every run. `isles.map` is a folder; see [Recipe format](Recipe-Format).
@@ -60,7 +60,7 @@ python scripts/mpw.py zoom isles.map --out isles-south.map
 python scripts/mpw.py check isles-south.map
 ```
 
-`zoom` picks the coast-richest quarter and keeps the parent's coast, rivers, settlements, roads and names. `check` prints 17 bars and exits 1 if any fails ([Proof bars](Proof-Bars)).
+`zoom` picks the coast-richest quarter and keeps the parent's coast, rivers, settlements, roads and names. `check` prints 21 bars (17 on a recipe made before 0.25.0) and exits 1 if any fails ([Proof bars](Proof-Bars)).
 
 ## Render it
 
@@ -70,7 +70,7 @@ python scripts/mpw.py render isles.map -o isles.png --style ink-and-parchment
 
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
-wrote isles.png: style ink-and-parchment, 83 labels (57 dropped), 10 legend entries, 0.63 s
+wrote isles.png: style ink-and-parchment, 84 labels (56 dropped), 10 legend entries, 0.61 s
 ```
 
 Labels that find no free spot are dropped, never squeezed in.
