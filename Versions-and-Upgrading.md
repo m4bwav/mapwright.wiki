@@ -4,6 +4,16 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.35.0 | 2026-11-26 | `lint` families `hostile`, `doom`, `questions`, `omens`, `portals` and `cue`: hostile bases, doom tracks, open questions, omens, one-way portals and threat cues (questions are report lines, not warnings) |
+| 0.34.0 | 2026-11-26 | `lint` family `locks`: softlocks, one key room, tolls, wandering keys, decoys |
+| 0.33.0 | 2026-11-26 | `lint` families `layers`, `terrain` and `lair`: plane layers, special terrain trade-offs, lairs |
+| 0.32.0 | 2026-11-26 | `lint` family `supply`: supply lines over weighted hexes, nested hex scales |
+| 0.31.0 | 2026-11-26 | `lint` warns on routes with no trade-off, hub links with no cue, district neighbours |
+| 0.30.0 | 2026-11-26 | `lint` warns on a dead-end climax, flat levels, hookless empty rooms, faction ecology |
+| 0.29.0 | 2026-11-26 | `lint` command for room plans (layout, five-room roles, tavern, landmarks, escape) |
+| 0.28.0 | 2026-11-21 | battle biomes with noise-band ground and scatter rules |
+| 0.27.0 | 2026-11-17 | site-word names, current arrows, index grid, player dungeon, sector hazards |
+| 0.26.0 | 2026-11-17 | measure compact, WFC failure notes, tactile selection rules |
 | 0.25.0 | 2026-11-16 | climate model 2 for new worlds (currents, marine west coasts, continentality, snowline, Koppen; four new `check` bars) ([Generate worlds](Generate-Worlds#climate-model-2-since-0250)); `sky` star charts from real stars; `gen system` years, days, tilt, lock, temperatures and eccentricity with `--lock physics`, `--companion`, `--tab` ([Generate space](Generate-Space#sky)) |
 | 0.24.0 | 2026-11-16 | `aistyle --control canny|depth --strength S` ([Commands](Commands#aistyle)) |
 | 0.23.0 | 2026-11-16 | `gen dungeon --method blocks --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
