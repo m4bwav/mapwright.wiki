@@ -4,6 +4,11 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 0.40.0 | 2026-11-28 | `gen dungeon --deck`: 20 room cards laid door to door into a map, with wander checks and a walk that must end at the start |
+| 0.39.0 | 2026-11-28 | `lint` families `forks` and `lair-charge`; `gen world --hook` and `--survey-report`; `gen region --prospects` |
+| 0.38.0 | 2026-11-27 | `grow --stronghold` (with `--facade-only`); `lint` families `traps` and `base`; lair home hazards; `gen hexcrawl --anchors-only --risk-rings` |
+| 0.37.0 | 2026-11-27 | `gen dungeon --method cave --cave-type` with geography flags; `lint` family `signal`; new `grow` command; city districts gain `people`, `quarter` and `shops` |
+| 0.36.0 | 2026-11-26 | `gen hexcrawl`: a wilderness hex sandbox with a `sandbox.json` kit that `lint` checks |
 | 0.35.0 | 2026-11-26 | `lint` families `hostile`, `doom`, `questions`, `omens`, `portals` and `cue`: hostile bases, doom tracks, open questions, omens, one-way portals and threat cues (questions are report lines, not warnings) |
 | 0.34.0 | 2026-11-26 | `lint` family `locks`: softlocks, one key room, tolls, wandering keys, decoys |
 | 0.33.0 | 2026-11-26 | `lint` families `layers`, `terrain` and `lair`: plane layers, special terrain trade-offs, lairs |
