@@ -1,6 +1,4 @@
-# Gallery
-
-Every map here came out of `mpw.py` (0.43.0) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are in [gallery/places](gallery/places). Invented maps are seeded, so the same commands give the same map.
+Every map here came out of `mpw.py` (0.43.0) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are CSV files in the wiki repository's `gallery/places` folder, such as [alps.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/alps.csv). Invented maps are seeded, so the same commands give the same map.
 
 PNGs were exported with `MAPWRIGHT_PNG_SCALE=2` and saved as JPEG for this page.
 
