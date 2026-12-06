@@ -18,6 +18,7 @@ All commands are `python scripts/mpw.py <command>` from the repository root. Eve
 | `find`, `fetch` | open sources with licence and credit; one polite download | here |
 | `names` | place names from a sound pattern | here |
 | `render`, `label`, `legend`, `style`, `sheet`, `serve` | drawing a recipe | here and [Styles](Styles) |
+| `relief` | a shaded relief map of a real place | here and [Gallery](Gallery) |
 | `aistyle` | optional AI repaint on your ComfyUI server | here |
 | `sky` | a star chart from a CSV of real stars (since 0.25.0) | [Generate space](Generate-Space#sky) |
 
@@ -432,6 +433,18 @@ satellite          dark natural colour with strong relief, white labels
 star-chart         night palette with a decorative star field (real stars: mpw.py sky)
 topographic        hypsometric tints, hillshade, depth-tinted sea
 ```
+
+## relief
+
+Since 0.42.0. A shaded relief map of a real place from open elevation tiles (Terrain Tiles on AWS Open Data), cached in `--cache`.
+
+```
+python scripts/mpw.py relief --bbox=5.9,45.0,8.4,46.95 --look relief --places alps.csv --title "The Western Alps" -o alps.png
+```
+
+`--bbox` is W,S,E,N in degrees. Looks: `relief`, `desert`, `swiss`, `contour`, `antique`, `night`. `--places` is a CSV of `name,lat,lon,kind` with kind city, town, peak, water or region. Lakes are found as dead-flat areas (`--no-lakes` turns that off). The scale bar is true at the centre latitude (Web Mercator). The credit line is drawn on the map; keep it. Examples with their commands: [Gallery](Gallery).
+
+Set `MAPWRIGHT_PNG_SCALE=2` before any PNG export for twice the pixels.
 
 ## render
 

@@ -14,6 +14,7 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Pages
 
+- [Gallery](Gallery): 26 maps made with mapwright, each with its command.
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
 - [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space): the `gen` kinds.
