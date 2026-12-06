@@ -1,3 +1,10 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python). Nothing else is needed.
+2. The plugin, as in [Install](#install) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 As a Claude Code plugin, add the repository as a marketplace or clone it and point your agent at `skills/mapwright/SKILL.md`. The script runs on its own too:
