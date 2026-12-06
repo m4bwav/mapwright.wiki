@@ -57,3 +57,14 @@ wrote pick.png: 3 maps
 - Labels use the style's font list. The widths come from a shipped table at least as wide as Georgia, Arial, Palatino and Times, or from a TTF passed with `--font`.
 - City, dungeon and battle maps take `ink-and-parchment` or `blueprint` only.
 - A painted look comes from `aistyle` (since 0.8.0) on your own ComfyUI server: four looks over a code style, with the labels and symbols set in code afterwards. See [Commands](Commands#aistyle).
+
+
+## Showpiece looks (0.43.0)
+
+- `fantasy`: worlds, regions and cities. Drawn peaks and foothills sized by map scale, forest clumps, shore ripples, parchment, compass rose, chequered border; cities get roofs, wall towers, bridges and docks.
+- `old-school` (dungeon default) and `vellum`: hatched rock along the walls, cartouche, compass and scale. Caves get smooth walls, chambers (`gen dungeon --method cave --cave-type T --chambers N`), ledges, and a glow for lava.
+- `battlemat` (battle default): textured ground, trees with shadows, boulders, ruined walls, torchlight; `gen battle --road`, `--biome swamp`.
+- Space: `render SYSTEM --view schematic|scale|log`, `render PLANET --view globe` (`gen planet --clouds`); sectors and deck plans have a new chart look by default.
+- Real places: `relief --frame --graticule DEG` with Natural Earth rivers, lakes and coast.
+
+See them all in the [Gallery](Gallery).
