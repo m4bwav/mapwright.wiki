@@ -4,6 +4,11 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.0.0 | 2026-12-07 | First stable release: no new commands; command names, flags, recipe formats and proof bars are settled for 1.x |
+| 0.44.0 | 2026-12-06 | `site`: parcels or any polygons over aerial photos (Esri or USGS) and topo sheets with contours and an elevation key |
+| 0.43.0 | 2026-12-06 | Showpiece looks: `fantasy` style for worlds, regions and cities; `old-school`, `vellum` and `battlemat`; cave chambers and lava glow; system, sector, deck and globe redesigns ([Styles](Styles), [Gallery](Gallery)) |
+| 0.42.0 | 2026-12-06 | `relief --bbox W,S,E,N`: hillshaded maps of real places from open elevation tiles; `MAPWRIGHT_PNG_SCALE` |
+| 0.41.0 | 2026-12-03 | Tiled draw bars and tile-name order bars; `check DIR --tmj X.tmj` ([Export](Export)) |
 | 0.40.0 | 2026-11-28 | `gen dungeon --deck`: 20 room cards laid door to door into a map, with wander checks and a walk that must end at the start |
 | 0.39.0 | 2026-11-28 | `lint` families `forks` and `lair-charge`; `gen world --hook` and `--survey-report`; `gen region --prospects` |
 | 0.38.0 | 2026-11-27 | `grow --stronghold` (with `--facade-only`); `lint` families `traps` and `base`; lair home hazards; `gen hexcrawl --anchors-only --risk-rings` |
@@ -48,6 +53,10 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 | 0.2.0 | not tagged | `gen world`, `gen region`, `zoom`, `check`, `names`, `render`, `label`, `legend`, `style`, `serve`, `sheet` |
 | 0.1.0 | not tagged | `doctor`, `explain`, `inspect`, `convert`, `measure`, `project` |
 
+
+## From 0.44.0 to 1.0.0
+
+Nothing changes apart from the version line of `--version` and `doctor` and `tool_version` in new recipes. From 1.0.0 on, a change to a command name, a flag or a recipe format in a 1.x release gets its own section on this page.
 
 ## `--version` says 0.10.0
 
