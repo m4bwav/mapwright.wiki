@@ -14,10 +14,11 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Pages
 
-- [Gallery](Gallery): 34 maps made with mapwright, each with its command.
+- [Gallery](Gallery): 40 maps made with mapwright, each with its command.
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
 - [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space): the `gen` kinds.
+- [Site maps](Site-Maps): aerial, topo and contour sheets of a piece of land from your own lot outlines.
 - [Export](Export): every export target with its read-back bars.
 - [Paths and travel](Paths-and-Travel): `path`, `travel`, `check --chokepoints`, `check --fair`.
 - [Recipe format](Recipe-Format): the files in a recipe folder.

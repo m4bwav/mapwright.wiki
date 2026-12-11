@@ -13,6 +13,7 @@ Using it
 - [Generate worlds](Generate-Worlds)
 - [Generate places](Generate-Places)
 - [Generate space](Generate-Space)
+- [Site maps](Site-Maps)
 - [Export](Export)
 - [Paths and travel](Paths-and-Travel)
 - [Recipe format](Recipe-Format)

@@ -1,4 +1,4 @@
-Every map here came out of `mpw.py` (0.43.0) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are CSV files in the wiki repository's `gallery/places` folder, such as [alps.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/alps.csv). Invented maps are seeded, so the same commands give the same map.
+Every map here came out of `mpw.py` (0.43.0; the site maps 1.1.0) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are CSV files in the wiki repository's `gallery/places` folder, such as [alps.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/alps.csv). Invented maps are seeded, so the same commands give the same map.
 
 PNGs were exported with `MAPWRIGHT_PNG_SCALE=2` and saved as JPEG for this page.
 
@@ -106,6 +106,62 @@ mpw.py relief --bbox=21.0,34.7,28.8,41.0 --look relief --places aegean.csv --tit
 
 ```
 mpw.py relief --bbox=36.55,-3.5,37.7,-2.55 --look desert --places kilimanjaro.csv --title "Kilimanjaro and Meru" --frame --graticule 0.5 -o real-kilimanjaro.png
+```
+
+## Site maps for land and real estate
+
+Outlines over an aerial photo or a topographic sheet, at lot scale. The lots here are invented; they are not real property lines. The photos are public-domain USGS imagery, which is soft at this scale. How to make your own: [Site maps](Site-Maps).
+
+### Aerial
+
+![Aerial site map](gallery/site-aerial.jpg)
+
+What is on the ground now. One run with `--views all` made this sheet and the next two on the same frame.
+
+```
+mpw.py site --geojson scripts/data/site-sample.geojson -o site.png --views all --imagery usgs --title "Example site" --subtitle "Invented lots" --outlines "invented lots"
+```
+
+### Topo
+
+![Topographic site map](gallery/site-topo.jpg)
+
+Elevation tint, hillshade, contours labelled in feet and an elevation key.
+
+### Aerial with contours
+
+![Aerial site map with contours](gallery/site-aerial-contours.jpg)
+
+The photo with the contour lines on it: slope read against what is on the ground.
+
+### Assemblage
+
+![Assemblage map](gallery/site-assemblage.jpg)
+
+Several lots, a colour each, from a `color` property on every feature. The file is [site-colours.geojson](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/site-colours.geojson).
+
+```
+mpw.py site --geojson site-colours.geojson -o site-assemblage.png --base aerial --imagery usgs --title "Assemblage" --subtitle "Invented lots, a colour per owner" --outlines "invented lots"
+```
+
+### Neighbourhood
+
+![Neighbourhood map](gallery/site-neighbourhood.jpg)
+
+The same lots in a wider frame, neighbours in thin lines.
+
+```
+mpw.py site --geojson scripts/data/site-sample.geojson -o site-neighbourhood.png --base aerial --imagery usgs --bbox=-105.2181,39.7726,-105.1979,39.7886 --title "Neighbourhood" --subtitle "Invented lots" --outlines "invented lots"
+```
+
+### Setting
+
+![Setting map](gallery/site-setting.jpg)
+
+Where the site sits: shaded relief of the wider area with named places, from [site-places.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/site-places.csv).
+
+```
+mpw.py relief --bbox=-105.302,39.708,-105.114,39.853 --look relief --places site-places.csv --title "Setting" -o site-setting.png
 ```
 
 ## Invented worlds

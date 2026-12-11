@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "name": "site-colours: invented lots, a colour per owner, not real property lines",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Lot 1",
+    "role": "subject",
+    "color": "#ffd400"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.21,
+       39.779
+      ],
+      [
+       -105.208,
+       39.779
+      ],
+      [
+       -105.208,
+       39.7805
+      ],
+      [
+       -105.21,
+       39.7805
+      ],
+      [
+       -105.21,
+       39.779
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Lot 2",
+    "role": "subject",
+    "color": "#00c2ff"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.208,
+       39.779
+      ],
+      [
+       -105.206,
+       39.779
+      ],
+      [
+       -105.206,
+       39.7805
+      ],
+      [
+       -105.208,
+       39.7805
+      ],
+      [
+       -105.208,
+       39.779
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "label": "Lot 3",
+    "role": "subject",
+    "color": "#ff5fa2"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.21,
+       39.7805
+      ],
+      [
+       -105.206,
+       39.7805
+      ],
+      [
+       -105.206,
+       39.7815
+      ],
+      [
+       -105.2085,
+       39.7815
+      ],
+      [
+       -105.2085,
+       39.7822
+      ],
+      [
+       -105.21,
+       39.7822
+      ],
+      [
+       -105.21,
+       39.7805
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "role": "context"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.206,
+       39.779
+      ],
+      [
+       -105.204,
+       39.779
+      ],
+      [
+       -105.204,
+       39.7815
+      ],
+      [
+       -105.206,
+       39.7815
+      ],
+      [
+       -105.206,
+       39.779
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "role": "context"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.212,
+       39.779
+      ],
+      [
+       -105.21,
+       39.779
+      ],
+      [
+       -105.21,
+       39.7822
+      ],
+      [
+       -105.212,
+       39.7822
+      ],
+      [
+       -105.212,
+       39.779
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
