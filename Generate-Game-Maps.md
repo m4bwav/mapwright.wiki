@@ -1,4 +1,4 @@
-New in 1.3.0. Eight generators for game layouts and diagrams. Each writes `recipe.json`, a data file and `map.svg`; `mpw.py check DIR` runs its proof bars and regenerates it byte for byte. Rules, measured numbers and sources: [references/more-map-types.md](https://github.com/m4bwav/mapwright/blob/main/references/more-map-types.md).
+New in 1.3.0, with `gen metroidvania` since 1.4.0. Nine generators for game layouts and diagrams. Each writes `recipe.json`, a data file and `map.svg`; `mpw.py check DIR` runs its proof bars and regenerates it byte for byte. Rules, measured numbers and sources: [references/more-map-types.md](https://github.com/m4bwav/mapwright/blob/main/references/more-map-types.md).
 
 ## Run node map
 
@@ -58,7 +58,9 @@ lines at 45-degree angles, bends of 45 degrees at most, interchanges, named stat
 mpw.py gen metro --seed 4 --lines 5 --out metro
 ```
 
-![Metro diagram](gallery/more-metro.png)
+![Metro diagram](gallery/game-metro.png)
+
+Since 1.4.0 station labels are placed greedily, busiest stations first, trying 8 spots at 6 distances and 4 font sizes; bar 1 fails on any overlap, any label off the canvas or any unnamed station. Over 120 maps and 9837 stations: 0 overlaps.
 
 ## Maze
 
@@ -79,3 +81,14 @@ mpw.py gen realms --parent world --count 6 --out realms
 ```
 
 ![Political realms](gallery/more-realms.png)
+
+## Metroidvania world map
+
+Since 1.4.0. A grid of areas grown in stages, each zone behind the ability found in the one before it (dash, double jump, swim, grapple, bomb, key), with loops, shortcuts and one-way drops. Bars: completable from the start, no softlock (the start is reachable from every room with the abilities held on arrival), every ability gates something, one ability per room, byte-identical regeneration. 450 seeds pass. Flags: `--cols 10 --rows 7 --abilities 4 --loops 0.4`.
+
+```
+mpw.py gen metroidvania --seed 3 --out mv
+mpw.py render mv -o metroidvania.png
+```
+
+![Metroidvania world map](gallery/game-metroidvania.png)

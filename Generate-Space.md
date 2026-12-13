@@ -89,7 +89,8 @@ Three new options:
 
 - `--lock distance|physics`: the tidal lock rule. `distance` (default) is the old distance rule; `physics` compares the Gladman despin time with the system's age. `system.json` records it as `lock_rule`.
 - `--companion` adds a second star, `random` or `q,a_au,e` (mass ratio, separation in AU, eccentricity). Planets orbit the primary only and stay inside the Holman and Wiegert (1999) stable limit.
-- `--tab FILE` with `--sector-seed` and `--hex` reads that hex's row of a T5 tab file and pins the star's class letter and the gas-giant count from its `Stars` and `PBG` columns.
+- `--tab FILE` with `--sector-seed` and `--hex` reads that hex's row of a T5 tab file and pins the full star (class, subtype, luminosity) and the gas-giant count from its `Stars` and `PBG` columns.
+- Since 1.4.0 `--sector-seed` with `--hex` keeps the star the sector rolled for that hex even without `--tab`. A sector made with `--size sector` or a non-default `--density` needs the same values as `--sector-size` and `--sector-density`.
 
 ```sh
 python scripts/mpw.py gen system --seed 5 --star G --lock physics --companion 1,30,0.1 --out bin.map
@@ -110,10 +111,24 @@ python scripts/mpw.py gen system --sector-seed 5 --hex 0102 --tab spin.map/secto
 <!-- outputs: skip (the timing at the end differs per run) -->
 ```text
 wrote spin.map: Vovivio, 57 worlds, 90 routes (0 long) in 0.23 s
-wrote pin.map: Saeha (G5 V), 8 planets, 14 moons in 0.02 s
+wrote pin.map: Saeha (G8 V), 8 planets, 14 moons in 0.05 s
 ```
 
-Hex 0102 of that sector reads `G8 V` and PBG `512` in `sector.tab`. Without `--tab` the same command made an M8 V star with one gas giant; with it the star is class G with two gas giants. Only the class letter is pinned, so the subtype (G5, not G8) still comes from the seed.
+Hex 0102 of that sector reads `G8 V` and PBG `512` in `sector.tab`, and the system matches it: G8 V. Before 1.4.0 only the class letter was pinned (G5 V), and without `--tab` the star came out M8 V. Now `gen system --sector-seed 5 --hex 0102 --out one.map` also gives `Saeha (G8 V)`.
+
+A full-size, sparser sector:
+
+```sh
+python scripts/mpw.py gen sector --seed 5 --size sector --density 0.3 --out big.map
+python scripts/mpw.py gen system --sector-seed 5 --sector-size sector --sector-density 0.3 --hex 0104 --out k5.map
+```
+
+<!-- outputs: skip (the timing at the end differs per run) -->
+```text
+wrote k5.map: Hiare (K5 V), 5 planets, 4 moons in 0.08 s
+```
+
+Hex 0104 of `big.map/sector.tab` reads `K5 V`.
 
 ## sky
 

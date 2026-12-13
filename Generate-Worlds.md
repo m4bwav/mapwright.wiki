@@ -56,6 +56,15 @@ wrote chunk-1-2.map: 16002 cells, 11 rivers, 17 lakes, 18 settlements, 23 roads,
 
 New worlds and regions use climate model 2: ocean currents (east coasts warmer and wetter at 15 to 35 degrees), marine west coasts (Cfb rather than ET or Dfc at 45 to 60 degrees), continentality (the yearly range grows inland), a snowline by latitude and Koppen classes after Peel (2007). `--hadley` and `--ferrel` set the circulation cell edges (defaults 30 and 60 degrees); `gen region --upwind sea|land|parent` says what lies upwind of the window edge. The recipe records it as `"climate": {"model": 2, "hadley": 30.0, "ferrel": 60.0, "upwind": "sea"}`, and `check` adds four climate bars ([Proof bars](Proof-Bars)).
 
+Since 1.4.0 model 2 splits each year's rain by month: the rain belt follows the sun, the subtropical high dries west coasts in summer, and east coasts get a summer monsoon. Yearly totals and the world itself are unchanged; only the Koppen classes move, so worlds now get Am, Aw, Cs, Cw and Dw. Seed 7 at 3000 cells: Cfb 88, Dfc 130 in bar 19. Over seeds 1 to 12: Am 56, Aw 36, Cwa 115, Cwb 168, Csb 9. Cs stays rare (one or two cells a world). Draw the classes with `render --style koppen` ([Styles](Styles)):
+
+```sh
+python scripts/mpw.py gen world --seed 7 --cells 3000 --out w7
+python scripts/mpw.py render w7 --style koppen --title "Koppen climates" -o koppen.png
+```
+
+![Koppen climates](gallery/fic-koppen.jpg)
+
 `--climate-model 1` keeps the old sweep: on v0.25.0, `gen world --seed 7 --climate-model 1` wrote the same files as `gen world --seed 7` on v0.24.0 apart from `tool_version` in `recipe.json` (checked with `diff -r`). Recipes made before 0.25.0 carry no climate block, so they regenerate and check as before.
 
 ## check

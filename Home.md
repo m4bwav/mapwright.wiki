@@ -7,17 +7,17 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 - **Read**: what a GeoJSON, GPX, KML, KMZ, shapefile, dBASE, PNG heightmap, GeoPackage or MBTiles file holds; what a map picture shows, and its georeference from control points; a picture traced back to GeoJSON.
 - **Write**: convert between GeoJSON, GPX and KML; measure geodesic distance, area and scale; project points in six projections.
 - **Find**: open maps and data for a place, time or subject, each with its licence and credit line, and one polite download at a time.
-- **Generate**: worlds and child regions; cities, dungeons and battle maps; star sectors, systems, planet textures and ship decks. Each is a recipe folder that regenerates byte for byte from its seed.
+- **Generate**: worlds and child regions; cities, dungeons and battle maps; star sectors, systems, planet textures and ship decks; game maps (run maps, room-grid floors, platformer levels, WFC tiles, skirmish arenas, metro diagrams, mazes, realms, Metroidvania worlds). Each is a recipe folder that regenerates byte for byte from its seed.
 - **Route**: cheapest paths, Dijkstra fields, travel times by Tobler's hiking function, chokepoints and fairness of starts.
 - **Export**: Unity, Unreal, Godot and Roblox heightmaps, Tiled maps, Universal VTT, a terrain mesh, print PDF and PNG with bleed, a planet sphere texture, a T5 sector file.
-- **Render**: a recipe to SVG, PNG or PDF in six looks, with labels that never overlap; optionally repainted by an AI model that keeps the coast.
+- **Render**: a recipe to SVG, PNG or PDF in nine looks (Koppen climate among them), with labels that never overlap; optionally repainted by an AI model that keeps the coast.
 
 ## Pages
 
-- [Gallery](Gallery): 40 maps made with mapwright, each with its command.
+- [Gallery](Gallery): 47 maps made with mapwright, each with its command.
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
-- [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space): the `gen` kinds.
+- [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space), [Generate game maps](Generate-Game-Maps): the `gen` kinds.
 - [Site maps](Site-Maps): aerial, topo and contour sheets of a piece of land from your own lot outlines.
 - [Export](Export): every export target with its read-back bars.
 - [Paths and travel](Paths-and-Travel): `path`, `travel`, `check --chokepoints`, `check --fair`.
@@ -29,4 +29,4 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Version
 
-The wiki describes the v1.0.0 release (2026-12-07), the first stable release. Releases 0.26.0 to 1.0.0 are listed in Versions and upgrading; the pages for individual commands were last checked against 0.25.0. See [Versions and upgrading](Versions-and-Upgrading).
+The wiki describes the v1.4.0 release (2026-12-13). 1.0.0 (2026-12-07) was the first stable release. Releases since 0.26.0 are listed in Versions and upgrading; the pages for individual commands were last checked against 0.25.0. See [Versions and upgrading](Versions-and-Upgrading).

@@ -1,6 +1,6 @@
-Every map here came out of `mpw.py` (0.43.0; the site maps 1.2.1) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are CSV files in the wiki repository's `gallery/places` folder, such as [alps.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/alps.csv). Invented maps are seeded, so the same commands give the same map.
+Every map here came out of `mpw.py` (0.43.0; the site maps 1.2.1; game maps and Koppen 1.4.0) with the commands under it. Nothing was painted over, and no AI image model was used. Real maps use open elevation data (Terrain Tiles on AWS Open Data) and Natural Earth rivers and coasts; the place lists are CSV files in the wiki repository's `gallery/places` folder, such as [alps.csv](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/places/alps.csv). Invented maps are seeded, so the same commands give the same map.
 
-PNGs were exported with `MAPWRIGHT_PNG_SCALE=2` and saved as JPEG for this page.
+PNGs were exported with `MAPWRIGHT_PNG_SCALE=2` and saved as JPEG for this page (flat-colour game maps as 64-colour PNG).
 
 ## Real places
 
@@ -393,4 +393,85 @@ A world in the star-chart look, for a sci-fi colony.
 ```
 mpw.py gen world --seed 31 --cells 30000 --style latinate --out alien
 mpw.py render alien --style star-chart --title "Survey Chart: Kepler-c Colony" -o fic-survey.png
+```
+
+## Game maps and climate
+
+More generators and the rest of the commands: [Generate game maps](Generate-Game-Maps).
+
+### Metroidvania world
+
+![Metroidvania world](gallery/game-metroidvania.png)
+
+Areas behind ability gates; the legend says where each ability is found and what it opens.
+
+```
+mpw.py gen metroidvania --seed 3 --out mv
+mpw.py render mv -o game-metroidvania.png
+```
+
+### Metro diagram
+
+![Metro diagram](gallery/game-metro.png)
+
+Five lines on 45-degree angles; every station label placed clear of the others and of the canvas edge.
+
+```
+mpw.py gen metro --seed 4 --lines 5 --out metro
+mpw.py render metro -o game-metro.png
+```
+
+### Koppen climates
+
+![Koppen climates](gallery/fic-koppen.jpg)
+
+A climate model 2 world coloured by Koppen-Geiger class, with monsoon, savanna and dry-winter climates from the seasonal rain.
+
+```
+mpw.py gen world --seed 7 --cells 3000 --out w7
+mpw.py render w7 --style koppen --title "Koppen climates" -o fic-koppen.png
+```
+
+### Political realms
+
+![Political realms](gallery/game-realms.png)
+
+Six realms grown from the cities of that world by travel cost.
+
+```
+mpw.py gen realms --parent w7 --count 6 --out realms
+mpw.py render realms -o game-realms.png
+```
+
+### Run node map
+
+![Run node map](gallery/game-nodemap.png)
+
+Floors of rooms on non-crossing paths to a boss.
+
+```
+mpw.py gen nodemap --seed 4 --out run
+mpw.py render run -o game-nodemap.png
+```
+
+### Skirmish arena
+
+![Skirmish arena](gallery/game-skirmish.png)
+
+A two-player map with fair starts and resources.
+
+```
+mpw.py gen skirmish --seed 4 --players 2 --out arena
+mpw.py render arena -o game-skirmish.png
+```
+
+### Maze
+
+![Maze](gallery/game-maze.png)
+
+Recursive backtracker, with the solution drawn.
+
+```
+mpw.py gen maze --seed 4 --algo backtracker --out maze
+mpw.py render maze -o game-maze.png
 ```

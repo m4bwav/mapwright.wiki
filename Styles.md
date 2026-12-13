@@ -7,7 +7,10 @@ python scripts/mpw.py style --list
 ```text
 atlas              biome colours, soft hillshade, flat sea, serif labels
 blueprint          white line work on blueprint blue, monospace
+fantasy            hand-drawn fantasy map: drawn peaks, hills and trees, shore ripples, aged parchment, compass rose
 ink-and-parchment  parchment land, ink lines, old serif
+koppen             land by Koppen-Geiger climate class (climate model 2 worlds)
+limned             fantasy map with limned colour: a green wash only along the coasts, fading inland, as on hand-coloured atlases
 satellite          dark natural colour with strong relief, white labels
 star-chart         night palette with a decorative star field (real stars: mpw.py sky)
 topographic        hypsometric tints, hillshade, depth-tinted sea
@@ -53,6 +56,7 @@ wrote pick.png: 3 maps
 ## Notes
 
 - Same folder and style give byte-identical SVG.
+- `koppen` (since 1.4.0) colours land by Koppen-Geiger class in the Peel et al. (2007) colours with a legend of the classes on the map. It needs a climate model 2 world or region; see [Generate worlds](Generate-Worlds#climate-model-2-since-0250).
 - `star-chart` is a palette and a star field; it draws no catalogue stars yet.
 - Labels use the style's font list. The widths come from a shipped table at least as wide as Georgia, Arial, Palatino and Times, or from a TTF passed with `--font`.
 - City, dungeon and battle maps take `ink-and-parchment` or `blueprint` only.

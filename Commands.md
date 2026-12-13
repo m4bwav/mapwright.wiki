@@ -12,6 +12,7 @@ All commands are `python scripts/mpw.py <command>` from the repository root. Eve
 | `gen world`, `gen region`, `zoom` | invented worlds and child regions | [Generate worlds](Generate-Worlds) |
 | `gen city`, `gen dungeon`, `gen battle` | towns, dungeons, battle maps | [Generate places](Generate-Places) |
 | `gen sector`, `gen system`, `gen planet`, `gen deck` | star maps, systems, planet textures, ship decks | [Generate space](Generate-Space) |
+| `gen nodemap`, `roomgrid`, `platformer`, `wfc`, `skirmish`, `metro`, `maze`, `realms`, `metroidvania` | game layouts and diagrams | [Generate game maps](Generate-Game-Maps) |
 | `check` | the proof bars, plus `--chokepoints`, `--fair` and `--range` | [Proof bars](Proof-Bars), [Paths and travel](Paths-and-Travel) |
 | `export` | engines, Tiled, Universal VTT, mesh, print, sphere, T5 | [Export](Export) |
 | `path`, `travel` | cheapest route, Dijkstra field, travel time | [Paths and travel](Paths-and-Travel) |
@@ -428,7 +429,10 @@ python scripts/mpw.py style --list
 ```text
 atlas              biome colours, soft hillshade, flat sea, serif labels
 blueprint          white line work on blueprint blue, monospace
+fantasy            hand-drawn fantasy map: drawn peaks, hills and trees, shore ripples, aged parchment, compass rose
 ink-and-parchment  parchment land, ink lines, old serif
+koppen             land by Koppen-Geiger climate class (climate model 2 worlds)
+limned             fantasy map with limned colour: a green wash only along the coasts, fading inland, as on hand-coloured atlases
 satellite          dark natural colour with strong relief, white labels
 star-chart         night palette with a decorative star field (real stars: mpw.py sky)
 topographic        hypsometric tints, hillshade, depth-tinted sea
