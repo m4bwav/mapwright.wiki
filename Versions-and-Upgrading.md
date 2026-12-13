@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.3.0 | 2026-12-13 | Eight map types: `gen nodemap`, `roomgrid`, `platformer`, `wfc`, `skirmish`, `metro`, `maze`, `realms` ([Generate game maps](Generate-Game-Maps)) |
 | 1.2.1 | 2026-12-11 | `site`: a lot with its own `color` keeps that colour on every edge, also on an edge it shares |
 | 1.2.0 | 2026-12-11 | `site --views all`: aerial, topo and aerial-with-contours sheets from one run; `site --outlines`; `--style limned`; fantasy map details (fields, tree species, poplar avenues, arced region names, peak outlines) ([Site maps](Site-Maps)) |
 | 1.0.0 | 2026-12-07 | First stable release: no new commands; command names, flags, recipe formats and proof bars are settled for 1.x |
