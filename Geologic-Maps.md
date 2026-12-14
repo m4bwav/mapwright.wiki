@@ -1,5 +1,3 @@
-# Geologic maps
-
 Added in 1.5.0. Two commands make five views.
 
 | Command | Files | Shows |
