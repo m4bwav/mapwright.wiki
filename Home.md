@@ -14,7 +14,8 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Pages
 
-- [Gallery](Gallery): 47 maps made with mapwright, each with its command.
+- [Gallery](Gallery): 50 maps made with mapwright, each with its command.
+- [Geologic maps](Geologic-Maps): bedrock maps, cross-sections, block diagrams and plate tectonic maps (1.5.0).
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
 - [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space), [Generate game maps](Generate-Game-Maps): the `gen` kinds.

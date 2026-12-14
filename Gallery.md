@@ -475,3 +475,41 @@ Recursive backtracker, with the solution drawn.
 mpw.py gen maze --seed 4 --algo backtracker --out maze
 mpw.py render maze -o game-maze.png
 ```
+
+## Geologic maps
+
+How they are made and what the symbols mean: [Geologic maps](Geologic-Maps).
+
+### Bedrock geologic map
+
+![Geologic map with cross-section](gallery/geo-map.png)
+
+Folded, faulted layers cut by the land surface: contacts bend across the valley, the fault offsets them, a granite pluton cuts them and alluvium fills the valley floor. Strike and dip, the section A-A' and the stratigraphic column come from the same model.
+
+```
+mpw.py gen geology --seed 3 --out geo
+mpw.py render geo -o geo-map.png
+```
+
+### Block diagram
+
+![Geologic block diagram](gallery/geo-block.png)
+
+The same ground as a block with two cut faces. `block.obj` holds it as a vertex-coloured mesh for polywright.
+
+```
+mpw.py gen geology --seed 3 --out geo
+(open geo/block.svg, or geo/block.obj in a 3D tool)
+```
+
+### Plate tectonic map
+
+![Plate tectonic map](gallery/geo-tectonic.png)
+
+The plates under a generated world: convergent boundaries with subduction teeth, divergent and transform boundaries, arc volcanoes and plate motion.
+
+```
+mpw.py gen world --seed 7 --out w
+mpw.py gen tectonic --seed 1 --parent w --out tect
+mpw.py render tect -o geo-tectonic.png
+```

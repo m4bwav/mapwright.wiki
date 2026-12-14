@@ -13,6 +13,7 @@ All commands are `python scripts/mpw.py <command>` from the repository root. Eve
 | `gen city`, `gen dungeon`, `gen battle` | towns, dungeons, battle maps | [Generate places](Generate-Places) |
 | `gen sector`, `gen system`, `gen planet`, `gen deck` | star maps, systems, planet textures, ship decks | [Generate space](Generate-Space) |
 | `gen nodemap`, `roomgrid`, `platformer`, `wfc`, `skirmish`, `metro`, `maze`, `realms`, `metroidvania` | game layouts and diagrams | [Generate game maps](Generate-Game-Maps) |
+| `gen geology`, `gen tectonic` | bedrock maps, sections, block diagrams, plate tectonic maps | [Geologic maps](Geologic-Maps) |
 | `check` | the proof bars, plus `--chokepoints`, `--fair` and `--range` | [Proof bars](Proof-Bars), [Paths and travel](Paths-and-Travel) |
 | `export` | engines, Tiled, Universal VTT, mesh, print, sphere, T5 | [Export](Export) |
 | `path`, `travel` | cheapest route, Dijkstra field, travel time | [Paths and travel](Paths-and-Travel) |

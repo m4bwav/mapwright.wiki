@@ -14,6 +14,7 @@ Using it
 - [Generate places](Generate-Places)
 - [Generate space](Generate-Space)
 - [Generate game maps](Generate-Game-Maps)
+- [Geologic maps](Geologic-Maps)
 - [Site maps](Site-Maps)
 - [Export](Export)
 - [Paths and travel](Paths-and-Travel)
