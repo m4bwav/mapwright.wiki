@@ -513,3 +513,36 @@ mpw.py gen world --seed 7 --out w
 mpw.py gen tectonic --seed 1 --parent w --out tect
 mpw.py render tect -o geo-tectonic.png
 ```
+
+## 3D maps
+
+Five 3D looks from one seeded world and one city, as the recipes in [3d-map-types.md](https://github.com/m4bwav/mapwright/blob/main/references/3d-map-types.md) describe. mapwright wrote the heightmaps and the city; [render3d.py](https://raw.githubusercontent.com/wiki/m4bwav/mapwright/gallery/tools/render3d.py) (numpy, Pillow, matplotlib, about a minute for all five) drew them. Building heights in the city picture are invented by the script (taller toward the centre); gen city writes footprints, not heights.
+
+```
+mpw.py gen world --seed 7 --out w
+mpw.py export w --to godot -o h257.png --size 257
+mpw.py export w --to godot -o h65.png --size 65
+mpw.py export w --to godot -o h49.png --size 49
+mpw.py gen city --seed 7 --out c
+python render3d.py . c out
+```
+
+### Raytraced terrain
+
+![Raytraced terrain](gallery/3d-raytraced-terrain.jpg)
+
+### Stylized city
+
+![Stylized city](gallery/3d-stylized-city.jpg)
+
+### Extruded hexbin
+
+![Extruded hexbin](gallery/3d-extruded-hexbin.jpg)
+
+### Voxel
+
+![Voxel](gallery/3d-voxel.jpg)
+
+### Low-poly
+
+![Low-poly](gallery/3d-low-poly.jpg)
