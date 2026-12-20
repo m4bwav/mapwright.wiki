@@ -3,6 +3,12 @@
 Setup
 
 - [Gallery](Gallery)
+  - [Real places](Gallery-Real-Places)
+  - [Site maps for land and real estate](Gallery-Site-Maps)
+  - [Invented worlds](Gallery-Invented-Worlds)
+  - [Game maps and climate](Gallery-Game-Maps)
+  - [Geologic maps](Gallery-Geologic)
+  - [3D maps](Gallery-3D)
 - [Getting started](Getting-Started)
 - [Install Python](Install-Python)
 - [Troubleshooting](Troubleshooting)

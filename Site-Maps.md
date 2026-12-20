@@ -1,4 +1,4 @@
-`mpw.py` means `python scripts/mpw.py` from the plugin root. Examples of every kind are in the [Gallery](Gallery#site-maps-for-land-and-real-estate).
+`mpw.py` means `python scripts/mpw.py` from the plugin root. Examples of every kind are in the [Gallery](Gallery-Site-Maps).
 
 ![Aerial](gallery/site-aerial.jpg)
 ![Topo](gallery/site-topo.jpg)
