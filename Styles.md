@@ -60,7 +60,7 @@ wrote pick.png: 3 maps
 - `star-chart` is a palette and a star field; it draws no catalogue stars yet.
 - Labels use the style's font list. The widths come from a shipped table at least as wide as Georgia, Arial, Palatino and Times, or from a TTF passed with `--font`.
 - City, dungeon and battle maps take `ink-and-parchment` or `blueprint` only.
-- A painted look comes from `aistyle` (since 0.8.0) on your own ComfyUI server: four looks over a code style, with the labels and symbols set in code afterwards. See [Commands](Commands#aistyle).
+- A painted look comes from `aistyle` (since 0.8.0) on your own ComfyUI server: four looks over a code style, with the labels and symbols set in code afterwards. See [Commands](Commands-Drawing#aistyle).
 
 
 ## Showpiece looks (0.43.0)

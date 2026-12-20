@@ -29,7 +29,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 | 0.27.0 | 2026-11-17 | site-word names, current arrows, index grid, player dungeon, sector hazards |
 | 0.26.0 | 2026-11-17 | measure compact, WFC failure notes, tactile selection rules |
 | 0.25.0 | 2026-11-16 | climate model 2 for new worlds (currents, marine west coasts, continentality, snowline, Koppen; four new `check` bars) ([Generate worlds](Generate-Worlds#climate-model-2-since-0250)); `sky` star charts from real stars; `gen system` years, days, tilt, lock, temperatures and eccentricity with `--lock physics`, `--companion`, `--tab` ([Generate space](Generate-Space#sky)) |
-| 0.24.0 | 2026-11-16 | `aistyle --control canny|depth --strength S` ([Commands](Commands#aistyle)) |
+| 0.24.0 | 2026-11-16 | `aistyle --control canny|depth --strength S` ([Commands](Commands-Drawing#aistyle)) |
 | 0.23.0 | 2026-11-16 | `gen dungeon --method blocks --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
 | 0.22.0 | 2026-11-16 | `gen dungeon --method cyclic --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
 | 0.21.0 | 2026-11-16 | `gen dungeon --corridor N`: corridors N squares wide for wide bodies ([Generate places](Generate-Places#wide-corridors-since-0210)) |
@@ -48,7 +48,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 | 0.10.1 | 2026-11-15 | `render --title` on city, dungeon and battle maps; the space byte-identical bar ignores extra files in the folder |
 | 0.10.0 | 2026-11-15 | `path`, `path --field`, `travel`, `check --chokepoints`, `check --fair` ([Paths and travel](Paths-and-Travel)) |
 | 0.9.0 | 2026-11-15 | dungeon entrance and goal, cave flags, `--method cyclic`, `check --range`; geoBoundaries licences per file |
-| 0.8.0 | 2026-11-15 | `aistyle` ([Commands](Commands#aistyle)) |
+| 0.8.0 | 2026-11-15 | `aistyle` ([Commands](Commands-Drawing#aistyle)) |
 | 0.7.0 | 2026-11-15 | `export` to engines, Tiled, mesh and print ([Export](Export)) |
 | 0.6.0 | 2026-11-15 | `gen sector`, `gen system`, `gen planet`, `gen deck` ([Generate space](Generate-Space)) |
 | 0.5.0 | 2026-11-15 | `gen city`, `gen dungeon`, `gen battle`, Universal VTT ([Generate places](Generate-Places)) |

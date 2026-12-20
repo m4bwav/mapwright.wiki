@@ -6,6 +6,9 @@ Setup
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)
   - [Invented worlds](Gallery-Invented-Worlds)
+    - [Lands](Gallery-Invented-Worlds-Lands)
+    - [Places](Gallery-Invented-Worlds-Places)
+    - [Space](Gallery-Invented-Worlds-Space)
   - [Game maps and climate](Gallery-Game-Maps)
   - [Geologic maps](Gallery-Geologic)
   - [3D maps](Gallery-3D)
@@ -16,6 +19,9 @@ Setup
 Using it
 
 - [Commands](Commands)
+  - [Files and measuring](Commands-Files-and-measuring)
+  - [Reading and sources](Commands-Reading-and-sources)
+  - [Drawing](Commands-Drawing)
 - [Generate worlds](Generate-Worlds)
 - [Generate places](Generate-Places)
 - [Generate space](Generate-Space)

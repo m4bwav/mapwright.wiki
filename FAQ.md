@@ -32,7 +32,7 @@ It binds to 127.0.0.1 only and serves the rendered page of one folder.
 
 ## Can it fetch real data, like OpenStreetMap?
 
-Since 0.4.0, yes: `find` names open sources with their licence and credit line, and `fetch` downloads one file politely and writes `sources.json` and `CREDITS.txt` beside it. It refuses the never-scrape list and whole-planet sets. See [Commands](Commands#find).
+Since 0.4.0, yes: `find` names open sources with their licence and credit line, and `fetch` downloads one file politely and writes `sources.json` and `CREDITS.txt` beside it. It refuses the never-scrape list and whole-planet sets. See [Commands](Commands-Reading-and-sources#find).
 
 ## Can it map my codebase or draw a choropleth?
 

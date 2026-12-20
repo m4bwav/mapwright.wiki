@@ -101,4 +101,4 @@ bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 
 Same seed, same files: two runs of `gen world --seed 7` give byte-identical `features.geojson` (`cmp` prints nothing), and the counts above are from v0.25.0. New worlds use climate model 2 since 0.25.0, which moves biomes, settlements and roads (seed 7 had 94 roads before, 92 now); `--climate-model 1` gives the 0.24.0 files.
 
-Next: [render](Commands#render) the folder, [export](Export) it to an engine or a print, or route across it with [path and travel](Paths-and-Travel).
+Next: [render](Commands-Drawing#render) the folder, [export](Export) it to an engine or a print, or route across it with [path and travel](Paths-and-Travel).
