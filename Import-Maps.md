@@ -1,4 +1,4 @@
-Added in 1.6.0; `--ignore` in 1.6.1. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
+Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
 
 ## An example from start to end
 
@@ -64,6 +64,44 @@ mpw.py import dem.png rivers.geojson --sea-value 1000 --high-m 4200 --out mine
 ```
 
 Newer Azgaar saves may hold no drawn rivers. Export the rivers as GeoJSON from the generator and add that file, as in the first line.
+
+## Watabou dungeons and cities
+
+The JSON export of [One Page Dungeon](https://watabou.itch.io/one-page-dungeon) becomes a dungeon folder, and that of [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator) a city folder. Both generators let you use their maps freely.
+
+**A coastal city.** Buildings, roads, walls, sea, piers, fields and named districts come from the export. Gates are worked out where a road meets the wall.
+
+![Imported city, fantasy style](gallery/import-city.jpg)
+
+Open [this city](https://watabou.github.io/city-generator/?size=15&seed=12345), choose Menu, Export as, JSON, then:
+
+```sh
+python scripts/mpw.py import brightwood.json --out city
+python scripts/mpw.py render city --style fantasy -o import-city.png
+```
+
+**A dungeon.** Rooms, doors, secret doors, notes, columns and water are kept. The numbers are the note numbers of the export; the note texts are in `features.geojson`.
+
+![Imported dungeon](gallery/import-dungeon.jpg)
+
+The file is [crypt_of_keverr.json](https://github.com/rendall/one-page-dungeon-navigator/blob/main/static/dungeons/crypt_of_keverr.json) from a public sample set.
+
+```sh
+python scripts/mpw.py import crypt_of_keverr.json --out crypt
+python scripts/mpw.py render crypt -o import-dungeon.png
+python scripts/mpw.py export crypt -o crypt.dd2vtt
+```
+
+The last line writes a Universal VTT file with walls and doors.
+
+**The same dungeon for players.** Secret doors are walled up, and what lies behind them and the note texts are gone.
+
+![Player copy without the secrets](gallery/import-dungeon-players.jpg)
+
+```sh
+python scripts/mpw.py export crypt --to player -o crypt-players
+python scripts/mpw.py render crypt-players -o import-dungeon-players.png
+```
 
 ## What to know
 

@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.7.0 | 2026-12-21 | `import` reads One Page Dungeon and Medieval Fantasy City Generator exports ([Import a map](Import-Maps)) |
 | 1.6.1 | 2026-12-21 | `import --ignore`: skip a legend, title or scale box on a picture |
 | 1.6.0 | 2026-12-21 | `import`: a picture, heightmap, GeoJSON or Azgaar `.map` as a world folder ([Import a map](Import-Maps)); `trace --mode lines` keeps slanting lines in one piece |
 | 1.5.0 | 2026-12-14 | `gen geology` and `gen tectonic` ([Geologic maps](Geologic-Maps)) |
