@@ -78,7 +78,7 @@ Regions and kingdoms grow on it the same way: `zoom mine --out part` and `gen re
 On an ink map the sea has the colour of the land. Add `--outline` (1.36.0): the sea is then what can be reached from the edge of the picture without crossing a line.
 
 ```sh
-python scripts/mpw.py import drawn.png --outline --ignore 0,0,265,70 --ignore 905,5,997,97 --ignore 0,768,132,1000 --ignore 860,945,1000,1000 --km 1000 --out inked
+python scripts/mpw.py import drawn.png --outline --river-colour "#46607a" --ignore 0,0,265,70 --ignore 905,5,997,97 --ignore 0,768,132,1000 --ignore 860,945,1000,1000 --km 1000 --out inked
 ```
 
 [See the map before and after](Gallery-Your-Own-Maps-Imports#a-map-drawn-in-ink).
@@ -86,10 +86,10 @@ python scripts/mpw.py import drawn.png --outline --ignore 0,0,265,70 --ignore 90
 - Draw each box around the border of a legend or title, not inside it.
 - Small gaps in the coast are closed. If land is missing, raise `--gap PX`. If two islands grew together, lower it.
 - If land runs off the picture, or a lake should be water, name a pixel in every sea and lake: `--sea-at 40,500 --sea-at 310,220`. Once you name one, only the named waters are water.
-- Rivers drawn as lines are not read. New ones are computed from the estimated heights.
+- `--river-colour` (1.37.0) is the colour the rivers are drawn in. Lines of that colour become rivers, and a closed one becomes a lake. It also helps on coloured maps whose rivers are thin or not blue. Leave it out when rivers have the same ink as roads: new rivers are then computed from the estimated heights.
 - Very small islands are dropped, because the inside of a letter looks like one. Lower `--min-px` to keep them.
 
-On the marking page, tick "The coast is a drawn line" and click the waters with the Water tool.
+On the marking page, tick "The coast is a drawn line" and click the waters with the Water tool. The Rivers tool picks the colour of the rivers.
 
 On twelve test pictures 1000 pixels wide, land and sea came out right on 97 to 99.7 percent of cells.
 
@@ -293,7 +293,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--outline`, `--sea-at`, `--gap`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--shaded-relief`, `--biome-colours`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--outline`, `--sea-at`, `--gap`, `--river-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--shaded-relief`, `--biome-colours`, `--river-px`, `--min-px` |
 | List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
