@@ -75,3 +75,15 @@ One recipe in every world style.
 ```
 mpw.py sheet elf --cols 3 -o fic-styles.png
 ```
+
+## Six realms
+
+Realms grown from the towns of a world, drawn on its fantasy map.
+
+![Six realms on a fantasy map](gallery/fic-realms.jpg)
+
+```
+mpw.py gen world --seed 7 --out w7
+mpw.py gen realms --parent w7 --count 6 --out realms
+mpw.py render w7 --style fantasy --realms realms -o fic-realms.png
+```

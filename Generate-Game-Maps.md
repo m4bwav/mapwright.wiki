@@ -83,6 +83,12 @@ mpw.py gen realms --parent world --capitals "First Town;Second Town" --out two
 
 ![Political realms](gallery/more-realms.png)
 
+Draw them on the map of the world itself, in any style, or on a region cut from it (1.21.0):
+
+```
+mpw.py render world --style fantasy --realms realms -o world-realms.png
+```
+
 ## Metroidvania world map
 
 Since 1.4.0. A grid of areas grown in stages, each zone behind the ability found in the one before it (dash, double jump, swim, grapple, bomb, key), with loops, shortcuts and one-way drops. Bars: completable from the start, no softlock (the start is reachable from every room with the abilities held on arrival), every ability gates something, one ability per room, byte-identical regeneration. 450 seeds pass. Flags: `--cols 10 --rows 7 --abilities 4 --loops 0.4`.

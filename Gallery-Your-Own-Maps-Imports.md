@@ -92,6 +92,14 @@ python scripts/mpw.py gen realms --parent lands --out kept
 python scripts/mpw.py render kept -o kept.png
 ```
 
+**On the drawn map.** The same borders and names in the fantasy style (1.21.0).
+
+![The four countries on the fantasy map](gallery/import-realms-fantasy.jpg)
+
+```sh
+python scripts/mpw.py render lands --style fantasy --realms kept -o lands-realms.png
+```
+
 ## Drawn peaks become high ground
 
 **The picture.** A flat map with drawn peaks. It holds no heights.
