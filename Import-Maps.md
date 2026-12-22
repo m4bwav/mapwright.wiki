@@ -1,4 +1,4 @@
-Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
+Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0; `--km` in 1.8.0; estimated heights in 1.9.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
 
 ## An example from start to end
 
@@ -11,23 +11,25 @@ python scripts/mpw.py gen world --seed 7 --out old
 python scripts/mpw.py render old -o drawn.png
 ```
 
-Import it. Each `--ignore` is a box in pixels around the title, the north arrow, the legend and the scale bar; without them those boxes come in as land.
+Import it. Each `--ignore` is a box in pixels around the title, the north arrow, the legend and the scale bar; without them those boxes come in as land. Each `--mountain-box` is a box around mountains.
 
 ```sh
-python scripts/mpw.py import drawn.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,720,143,1000 --ignore 862,947,1000,1000 --title "The Seven Reaches" --out mine
+python scripts/mpw.py import drawn.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,720,143,1000 --ignore 862,947,1000,1000 --mountain-box 590,125,685,300 --mountain-box 545,300,670,430 --mountain-box 520,430,600,545 --mountain-box 330,700,395,800 --mountain-box 225,800,370,935 --title "The Seven Reaches" --out mine
 ```
 
 ```text
-wrote mine: 16129 cells, 44% land, 59 rivers, 17 lakes, 88 settlements, 100 roads in 3.9 s
-imported:  coast, lakes, rivers
+wrote mine: 16129 cells, 44% land, 56 rivers, 18 lakes, 86 settlements, 95 roads in 3.8 s
+scale:     1,000 km across (assumed; --km states the real width)
+imported:  coast, lakes, rivers, mountains
 computed:  names, settlements, climate, biomes, roads
-filled in: heights, latitude, plates
-drawn rivers: 194 cells; 22 gaps bridged, 10 carried on to water; bed lowered in 65 cells, at most 168.3 m
-note: heights are a placeholder (higher away from the coast), so relief and climate are too
+estimated: heights
+filled in: latitude, plates, scale
+drawn rivers: 194 cells; 22 gaps bridged, 10 carried on to water; bed lowered in 0 cells, at most 0 m
+note: heights are an estimate from the coast, the rivers and the mountain marks, not a reading of the map; relief and climate follow it
 note: 2141 specks under 50 pixels dropped (--min-px)
 ```
 
-The coast, lakes and rivers come from the picture. Names and towns are new, because lettering is not read. The heights are a placeholder: land rises away from the coast, and the mountains drawn on the picture are not read. Against the world the picture was made from, land and sea agree on 96 percent of cells.
+The coast, lakes and rivers come from the picture. Names and towns are new, because lettering is not read. The heights are an estimate, explained below. Against the world the picture was made from, land and sea agree on 96 percent of cells.
 
 **The imported map in the fantasy style.** Same coast and lakes, redrawn.
 
@@ -37,7 +39,7 @@ The coast, lakes and rivers come from the picture. Names and towns are new, beca
 python scripts/mpw.py render mine -o mine-fantasy.png --style fantasy
 ```
 
-**Climate on the imported map.** Koppen classes computed from the coast, the latitude band and the placeholder heights.
+**Climate on the imported map.** Koppen classes computed from the coast, the latitude band and the estimated heights.
 
 ![Koppen climates of the imported map](gallery/import-koppen.jpg)
 
@@ -47,13 +49,63 @@ python scripts/mpw.py render mine -o mine-koppen.png --style koppen
 
 Regions and kingdoms grow on it the same way: `zoom mine --out part` and `gen realms --parent mine --seed 1 --out realms`.
 
+## Heights from a flat drawing
+
+A drawing without heights gets estimated ones. Every piece of land drains to a drawn river or the coast, and the ground climbs upstream, so every drawn river runs downhill. The coast and rivers do not say how high the land is, so point at the mountains when you can.
+
+**Coast and rivers only.** An even upland with valleys where the rivers run.
+
+![Estimated heights without mountain marks](gallery/import-heights-plain.jpg)
+
+```sh
+python scripts/mpw.py import drawn.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,720,143,1000 --ignore 862,947,1000,1000 --title "The Seven Reaches" --out plain
+python scripts/mpw.py render plain -o plain.png
+```
+
+**With the mountains boxed.** The same picture and five boxes, as in the example above. The ranges stand where the drawing has them.
+
+![Estimated heights with mountain boxes](gallery/import-heights-marked.jpg)
+
+```sh
+python scripts/mpw.py render mine -o mine.png
+```
+
+Three ways to mark mountains:
+
+- `--mountain-colour #rrggbb` on a picture that draws them in one colour.
+- `--mountain-box x0,y0,x1,y1` in pixels, as often as needed.
+- GeoJSON polygons, lines or points with `kind` set to `mountains`, `range`, `ridge`, `peak` or `volcano`.
+
+Mountain symbols are not recognised by shape.
+
+## The real size of the map
+
+`--km WIDTH` states how wide the map is. Travel times, town spacing, climate distances and the scale bar follow it. An Azgaar save, a GeoJSON in degrees or `--units m` brings its own size. Without any of these the longer side is taken as 1000 km.
+
+```
+mpw.py import coast.geojson --km 2500 --out mine
+mpw.py travel mine --from 540,210 --to 740,380
+```
+
+## How far to trust it
+
+Four generated worlds were exported, imported again and compared with the originals. The [test notes](https://github.com/m4bwav/mapwright/blob/main/TESTS.md) hold the full tables (T-20261221-4 and T-20261221-5).
+
+| Input | Mean land height, % of the original | Koppen group the same |
+|---|---|---|
+| with heights | taken from the input | 88 to 91 % |
+| flat, mountains marked exactly | 96 to 104 % | 71 to 81 % |
+| flat, no marks | 59 to 83 % | 59 to 73 % |
+
+Boxes are rougher than exact marks, so expect something between the last two rows. Ocean currents need only the coast and the latitude.
+
 ## What you can give it
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--river-px`, `--min-px` |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
-| GeoJSON | land and lake polygons, closed coast lines, rivers, named towns | `--bbox W,S,E,N`, `--polygons water` |
+| GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns | `--bbox W,S,E,N`, `--polygons water` |
 | Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers when the save holds them | none |
 
 Give more than one file to combine them. The first sets the frame and later ones add what it lacks:
@@ -105,11 +157,11 @@ python scripts/mpw.py render crypt-players -o import-dungeon-players.png
 
 ## What to know
 
-- The longer side becomes 1000 map units, read as km by `travel` and by the spacing of computed towns. Distances are only right when your map is about 1000 km across.
-- Latitude drives the climate. Set it with `--lat-top` and `--lat-bottom`; the default is 60 to 0.
+- The longer side becomes 1000 map units. Windows, `--from` and `--to` use those units, whatever the size in km.
+- Latitude drives the climate. Set it with `--lat-top` and `--lat-bottom`; the default follows the known size, centred on 40 north, or else is 60 to 0.
 - Drawn rivers win over the heights: the bed is lowered until it runs downhill, and the command prints how much.
 - `gen tectonic` runs on an import, but its plates come from the seed and are not fitted to your land.
 - The licence of the source map still applies.
-- `check mine` rebuilds the folder from its own `import.json`, so you do not need the original file again.
+- `check mine` rebuilds the folder from its own `import.json`, so you do not need the original file again. Folders imported before 1.9.0 keep their old placeholder heights; import again to get the estimate.
 
 All options: `python scripts/mpw.py import --help`. Method, measurements and sources: [references/importing-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/importing-maps.md).
