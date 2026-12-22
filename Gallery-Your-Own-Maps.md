@@ -9,7 +9,10 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[In another projection](Gallery-Your-Own-Maps-Projections)**: a world picture and a region map moved to other projections, 4 maps.
 
 <a href="Gallery-Your-Own-Maps-Imports"><img src="gallery/import-fantasy.jpg" alt="Imported maps" width="240"></a>  
-**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures and Watabou exports that became mapwright folders, with climates, borders and fitted plates, 15 maps.
+**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures and Watabou exports that became mapwright folders, with climates and fitted plates, 12 maps.
+
+<a href="Gallery-Your-Own-Maps-Borders"><img src="gallery/borders-picture-read.jpg" alt="Borders" width="240"></a>  
+**[Borders that stay](Gallery-Your-Own-Maps-Borders)**: kingdoms read off a picture and countries from a GeoJSON file, 5 maps.
 
 <a href="Gallery-Your-Own-Maps-Edits"><img src="gallery/edit-import-after.jpg" alt="Edited worlds" width="240"></a>
 **[Edited worlds](Gallery-Your-Own-Maps-Edits)**: a generated and an imported map before and after `edit`, 4 maps.

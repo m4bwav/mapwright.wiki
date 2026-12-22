@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.22.0 | 2026-12-22 | `import PICTURE --border-colour` reads realm borders off a picture ([Import a map](Import-Maps#borders-and-capitals)) |
 | 1.21.0 | 2026-12-22 | `render WORLD --realms DIR` draws realm borders and names on the map ([Generate game maps](Generate-Game-Maps)) |
 | 1.20.0 | 2026-12-22 | Countries in GeoJSON and states in an Azgaar save keep their borders and capitals; `gen realms --capitals` ([Import a map](Import-Maps)) |
 | 1.19.0 | 2026-12-22 | `import` finds drawn mountain peaks on a picture by their shape and raises the land under them ([Import a map](Import-Maps)) |

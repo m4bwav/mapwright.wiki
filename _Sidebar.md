@@ -7,6 +7,7 @@ Setup
     - [Drawn on your map](Gallery-Your-Own-Maps-Drawing)
     - [In another projection](Gallery-Your-Own-Maps-Projections)
     - [Imported maps](Gallery-Your-Own-Maps-Imports)
+    - [Borders that stay](Gallery-Your-Own-Maps-Borders)
     - [Edited worlds](Gallery-Your-Own-Maps-Edits)
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)

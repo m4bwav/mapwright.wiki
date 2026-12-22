@@ -69,7 +69,15 @@ A map without borders gets grown ones. They start from its marked capitals, then
 python scripts/mpw.py gen realms --parent mine --capitals "Harrow;Midford" --out two
 ```
 
-[See an example](Gallery-Your-Own-Maps-Imports#borders-that-stay). Borders drawn on a picture are not read.
+On a picture, name the colour of the border lines (1.22.0). They may be solid or dashed:
+
+```sh
+python scripts/mpw.py import map.png --border-colour "#7b2d62" --ignore 0,640,225,1000 --out mine
+```
+
+The areas between the lines become realms. They are numbered, since the names on a picture are not read. Give an `--ignore` box for the legend and the title, and raise `--tol` above 40 when a thin line is only partly picked up. Look at the result before you use it: on 12 test maps 86 percent of the land fell in the right realm on average, and 58 percent on the worst. The lines need a colour of their own, unlike the roads and the lettering.
+
+[See examples](Gallery-Your-Own-Maps-Borders).
 
 ## Heights from a flat drawing
 
@@ -127,7 +135,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--river-px`, `--min-px` |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
 | Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers and states when the save holds them | none |
