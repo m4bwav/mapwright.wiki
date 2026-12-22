@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.40.0 | 2026-12-22 | draw plate boundaries yourself: `serve WORLD --plates`, or `gen tectonic --boundary` and `--lines` ([Draw the plates yourself](Geologic-Maps#draw-the-plates-yourself)) |
 | 1.39.0 | 2026-12-22 | `read PICTURE --towns` finds the dots of towns and draws close-ups to read their names from; a "Find the towns" button on the marking page; towns in a list may have no name ([Names from a picture](Import-Maps#names-from-a-picture)) |
 | 1.38.1 | 2026-12-22 | a shorter skill description, so every agent loads it |
 | 1.38.0 | 2026-12-22 | `import` finds hills drawn as arcs and shapes the land by them; `--outline` no longer loses part of the sea behind a boxed legend ([Heights from a flat drawing](Import-Maps#heights-from-a-flat-drawing)) |

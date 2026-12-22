@@ -49,6 +49,29 @@ python scripts/mpw.py render mine-plates -o import-plates.png
 
 How far to trust it: on 12 generated worlds whose true plates were hidden, the closing boundaries matched at 0.60 (F1, within 7 percent of the map width). Plates of another world matched at 0.34. A map without heights and without marked mountains gives little better than a guess, so mark the mountains first with `--mountain-colour` or `--mountain-box`. The map is taken as flat, and nothing is said about how the plates moved in the past.
 
+## Draw the plates yourself
+
+Added in 1.40.0. Works on any world, generated or imported:
+
+```sh
+python scripts/mpw.py serve w --plates --out w-plates --open
+```
+
+Drag along the edges of your plates and say of each line whether the plates close, part or slide there. The plates change with every line. The world itself stays as it is.
+
+- A loose end is joined to the nearest line or carried on to the next one, and the page shows where.
+- **Let the land say** leaves the kind open: ranges nearby close, open sea parts.
+- **Fit** starts you off with plates that suit the land. Remove a line and draw a better one.
+- A red number marks a line that is not the kind you chose. A plate moves one way only, so some wishes do not go together. Often one more line helps, so that the far side becomes a plate of its own.
+
+The same without the page, in map units:
+
+```sh
+python scripts/mpw.py gen tectonic --parent w --out w-plates --boundary "closing:640,40 650,200 530,560" --boundary "parting:30,480 490,600"
+```
+
+`--lines plates.geojson` reads the lines from a file. Plates shift here and do not turn, and the motions are one answer of several. [See an example](Gallery-Your-Own-Maps-Browser#plates-drawn-by-hand).
+
 ## 3D maps with polywright
 
 `block.obj` is in metres (x east, y up, z south) with the vertical exaggeration applied and a colour per vertex. Hand it, or a world's `export -o t.obj`, to [polywright](https://github.com/m4bwav/polywright): its Blender skill renders it, its print skill makes it printable, its finish skill makes a game asset.

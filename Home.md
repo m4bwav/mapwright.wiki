@@ -14,11 +14,11 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Pages
 
-- [Gallery](Gallery): 109 maps made with mapwright, each with its command.
+- [Gallery](Gallery): 111 maps made with mapwright, each with its command.
 - [Import a map](Import-Maps): turn a picture, heightmap, GeoJSON or Azgaar map into a world folder, or a Watabou export into a dungeon or city.
 - [Draw on your map](Draw-On-Your-Map): mountains, hills and trees over a map picture, and numbered hexes at a real scale over any map (1.11.0), and one hex opened into small ones (1.12.0).
 - [Edit a world](Edit-A-World): move a coast, raise a range or turn a river, and keep the rest (1.15.0).
-- [Geologic maps](Geologic-Maps): bedrock maps, cross-sections, block diagrams and plate tectonic maps (1.5.0); plates fitted to an imported map (1.14.0).
+- [Geologic maps](Geologic-Maps): bedrock maps, cross-sections, block diagrams and plate tectonic maps (1.5.0); plates fitted to an imported map (1.14.0) or drawn by hand (1.40.0).
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
 - [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space), [Generate game maps](Generate-Game-Maps): the `gen` kinds.

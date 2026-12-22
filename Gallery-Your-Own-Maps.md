@@ -3,7 +3,7 @@
 Maps that began as a finished picture or as the export of another tool. How it works: [Import a map](Import-Maps) and [Draw on your map](Draw-On-Your-Map).
 
 <a href="Gallery-Your-Own-Maps-Browser"><img src="gallery/marks-page.jpg" alt="In the browser" width="240"></a>  
-**[In the browser](Gallery-Your-Own-Maps-Browser)**: a picture marked and imported, and a range drawn on a map, 4 pictures.
+**[In the browser](Gallery-Your-Own-Maps-Browser)**: a picture marked and imported, a range drawn on a map, and plates drawn by hand, 6 pictures.
 
 <a href="Gallery-Your-Own-Maps-Drawing"><img src="gallery/picture-symbols.jpg" alt="Drawn on your map" width="240"></a>  
 **[Drawn on your map](Gallery-Your-Own-Maps-Drawing)**: mountains, forests, numbered hexes and one hex opened into small ones, 8 maps.
