@@ -225,6 +225,7 @@ there and back (smooth): 51.1 percent of the pixels change, by 0.82 of 255 on av
 - **Where the picture lies**: `--bounds W,S,E,N` in degrees, three or more `--gcp px,py,lon,lat`, or a world file. Without these it is taken as the whole world.
 - **Settings**: write them after the name, as in `eqdc:lon0=15,lat0=50,lat1=40,lat2=60`. What you leave out is chosen from the area and printed.
 - **Nothing lost**: the new picture is large enough that every source pixel keeps a pixel of its own. `--width 2000` makes it smaller, and the command prints the share kept. With `--sample nearest` the way back returns every pixel unchanged.
+- **Heightmaps**: a 16-bit grey PNG keeps its 16 bits (1.16.0). `--sample nearest` gives every height back, `smooth` avoids steps. Outside the map it is transparent.
 - **Recentre**: `--center 90,0`.
 - **Back again**: `project conic.png --back -o flat-again.png` returns to the first projection and size, also after you have drawn on it. Keep `conic.png.proj.json` beside the picture.
 - **Vector files** move point by point, exactly. Shapes across the edge of the new map are cut there. `--step 1` adds points along long straight sides, which bend in the new map.

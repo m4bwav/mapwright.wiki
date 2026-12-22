@@ -24,7 +24,7 @@ Nothing guesses where a forest should be. On a shaded map, give two or three sha
 
 What helps:
 
-- Lettering, coast lines, rivers and lakes stay clear. A road in another colour does not. `--cover` draws over everything, which a dark map needs.
+- Lettering, coast lines, rivers and lakes stay clear. A road in another colour does with `--avoid "#8a5a3a"` (1.16.0). `--cover` draws over everything, which a dark map needs.
 - `--ignore X0,Y0,X1,Y1` keeps a legend or title free.
 - `--symbol-size 1.5` makes the symbols larger, `--seed 2` rearranges them, `--ink "#1a3050"` changes the pen.
 - `--layer` writes only the symbols on a clear ground.
