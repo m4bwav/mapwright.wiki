@@ -53,7 +53,7 @@ note: heights are an estimate from the coast, the rivers and the mountain marks,
 note: 2141 specks under 50 pixels dropped (--min-px)
 ```
 
-The coast, lakes and rivers come from the picture. Names and towns are new, because lettering is not read. The heights are an estimate, explained below. Against the world the picture was made from, land and sea agree on 96 percent of cells.
+The coast, lakes and rivers come from the picture. Names and towns are new, because lettering is not read. The heights are an estimate, explained below. Against the world the picture was made from, land and sea agree on 98 percent of cells.
 
 **The imported map in the fantasy style.** Same coast and lakes, redrawn.
 
@@ -327,6 +327,8 @@ python scripts/mpw.py render crypt-players -o import-dungeon-players.png
 ```
 
 ## What to know
+
+- Names and page margins are not taken for land (1.34.0). Lettering with a white rim is left out, and so is a frame or a margin of one colour. Where a word lies across the coast, the coast under it is a guess. If a large coloured word still turns into islands, box it with `--ignore` or raise `--min-px`.
 
 - The longer side becomes 1000 map units. Windows, `--from` and `--to` use those units, whatever the size in km.
 - Latitude drives the climate. Set it with `--lat-top` and `--lat-bottom`; the default follows the known size, centred on 40 north, or else is 60 to 0.

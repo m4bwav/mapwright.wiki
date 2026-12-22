@@ -14,7 +14,7 @@ python scripts/mpw.py gen realms --seed 1 --parent w17 --count 6 --out r17
 python scripts/mpw.py render w17 --style atlas --realms r17 -o kingdoms.png
 ```
 
-**Read back and redrawn** (1.22.0). The coast and the borders come from the picture. Its lettering is not read, so the kingdoms are numbered and the towns are new. This is a good case: 99 percent of the land fell in the right kingdom, against 86 percent on average over 12 maps.
+**Read back and redrawn** (1.22.0). The coast and the borders come from the picture. Its lettering is not read, so the kingdoms are numbered and the towns are new. This is a good case: 98 percent of the land fell in the right kingdom, against 86 percent on average over 12 maps.
 
 ![The same six kingdoms in the fantasy style](gallery/borders-picture-read.jpg)
 

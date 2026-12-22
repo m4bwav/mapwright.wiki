@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.34.0 | 2026-12-22 | `import` no longer reads lettering, frames and page margins as land. Import a picture again for a cleaner coast; older folders stay as they are ([Import a map](Import-Maps#what-to-know)) |
 | 1.33.0 | 2026-12-22 | `serve PICTURE --out NEW` opens a page to mark a picture and import it ([Import a map](Import-Maps#mark-the-picture-in-your-browser)) |
 | 1.32.0 | 2026-12-22 | `serve WORLD --edit` opens a page to draw changes on ([Edit a world](Edit-A-World#draw-on-the-map)) |
 | 1.31.0 | 2026-12-22 | `render PICTURE --symbols-from DIR` places mountains, hills and trees by an imported map ([Draw on your map](Draw-On-Your-Map#without-pointing)) |
