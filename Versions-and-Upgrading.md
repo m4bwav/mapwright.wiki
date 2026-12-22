@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.32.0 | 2026-12-22 | `serve WORLD --edit` opens a page to draw changes on ([Edit a world](Edit-A-World#draw-on-the-map)) |
 | 1.31.0 | 2026-12-22 | `render PICTURE --symbols-from DIR` places mountains, hills and trees by an imported map ([Draw on your map](Draw-On-Your-Map#without-pointing)) |
 | 1.30.0 | 2026-12-22 | `import PICTURE --shaded-relief` estimates heights from light and shadow ([Import a map](Import-Maps#heights-from-shaded-relief)) |
 | 1.29.0 | 2026-12-22 | mountains drawn as round humps are found on import, and `render --peaks` picks the outline ([Import a map](Import-Maps)) |

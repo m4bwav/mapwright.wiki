@@ -2,6 +2,26 @@
 
 Worlds changed with `edit`, before and after. How it works: [Edit a world](Edit-A-World).
 
+## Drawn in the browser
+
+**The page** (1.32.0). A range is drawn over the map and not yet applied. The pale band is its reach.
+
+![The drawing page with a range on it](gallery/edit-page.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 11 --cells 6000 --out flat
+python scripts/mpw.py serve flat --edit --out drawn --open
+```
+
+**After Apply.** The new range got a name, Tei. Three rivers changed, one is new, and a small lake is gone. The second command does the same without the page.
+
+![The map with the new range](gallery/edit-page-after.jpg)
+
+```sh
+python scripts/mpw.py edit flat raise 350,340 372,295 385,245 418,200 432,150 --by 1500 --reach 60 --out drawn
+python scripts/mpw.py render drawn -o drawn.png
+```
+
 ## A generated world
 
 **Before.**

@@ -28,7 +28,7 @@ Not yet. There are no ferries, so each landmass gets its own roads, and `path` o
 
 ## Is `serve` safe to run?
 
-It binds to 127.0.0.1 only and serves the rendered page of one folder.
+It binds to 127.0.0.1 only and serves the rendered page of one folder. With `--edit` it also writes to the one folder you named. It takes changes only from its own page: a request from another site is refused.
 
 ## Can it fetch real data, like OpenStreetMap?
 

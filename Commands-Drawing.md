@@ -122,6 +122,8 @@ wrote seeds.svg: 4 maps
 
 ## serve
 
+With `--edit --out NEW` (1.32.0) this is a page to [draw changes on](Edit-A-World#draw-on-the-map).
+
 A pan and zoom page of the rendered map, bound to 127.0.0.1 only. Ctrl+C stops it.
 
 ```sh
