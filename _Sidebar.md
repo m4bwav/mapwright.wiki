@@ -7,6 +7,7 @@ Setup
     - [Drawn on your map](Gallery-Your-Own-Maps-Drawing)
     - [In another projection](Gallery-Your-Own-Maps-Projections)
     - [Imported maps](Gallery-Your-Own-Maps-Imports)
+    - [Read from the colours](Gallery-Your-Own-Maps-Colours)
     - [Borders that stay](Gallery-Your-Own-Maps-Borders)
     - [Edited worlds](Gallery-Your-Own-Maps-Edits)
   - [Real places](Gallery-Real-Places)

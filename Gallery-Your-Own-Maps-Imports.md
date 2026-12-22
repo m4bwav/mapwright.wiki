@@ -86,26 +86,6 @@ python scripts/mpw.py import symbols.png --ignore 0,0,175,52 --ignore 947,5,997,
 python scripts/mpw.py render on --style topographic -o on.png
 ```
 
-## Heights read from the colours
-
-**The picture.** A map in height tints with a hillshade. It stands in for a map from another tool.
-
-![A map in height tints](gallery/tints-picture.jpg)
-
-```sh
-python scripts/mpw.py gen world --seed 7 --out w7
-python scripts/mpw.py render w7 --style topographic -o tinted.png
-```
-
-**Redrawn by hand, as it were** (1.25.0). The colours of the legend were given with their heights, so both ranges stand where the tints put them. The towns and names are new.
-
-![The same land in the fantasy style](gallery/tints-read.jpg)
-
-```sh
-python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#b5d38f=200,#e3e2a0=500,#d9b77a=1000,#b88a5a=2000,#a07860=3000,#f2f0ee=4500" --ignore 0,0,180,52 --ignore 947,5,997,77 --ignore 0,640,225,1000 --ignore 862,947,1000,1000 --cells 8000 --out heights
-python scripts/mpw.py render heights --style fantasy -o heights.png
-```
-
 ## Exports of Watabou's generators
 
 **A coastal city** from [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator). [This city](https://watabou.github.io/city-generator/?size=15&seed=12345), exported as JSON.

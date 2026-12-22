@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.26.0 | 2026-12-22 | `import PICTURE --biome-colours` keeps painted biomes ([Import a map](Import-Maps#biomes-from-a-painted-map)) |
 | 1.25.0 | 2026-12-22 | `import PICTURE --height-colours` reads heights from a map in height tints ([Import a map](Import-Maps#heights-from-a-tinted-map)) |
 | 1.24.0 | 2026-12-22 | `render WORLD --gyres` draws ocean gyres from the winds and the coast ([Generate worlds](Generate-Worlds)) |
 | 1.23.0 | 2026-12-22 | `import map.png places.csv` keeps the towns, realms and names a picture shows ([Import a map](Import-Maps#names-from-a-picture)) |

@@ -116,7 +116,23 @@ python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#e3e2a0=500,
 - Ground above the top colour cannot be read.
 - Biome and political colours are not heights. Do not use this on them.
 
-On eight test maps the result followed the true heights closely (correlation 0.95, mean error about 200 m). The estimate without colours gave 0.25 and 735 m. [See an example](Gallery-Your-Own-Maps-Imports#heights-read-from-the-colours).
+On eight test maps the result followed the true heights closely (correlation 0.95, mean error about 200 m). The estimate without colours gave 0.25 and 735 m. [See an example](Gallery-Your-Own-Maps-Colours#heights-read-from-the-colours).
+
+## Biomes from a painted map
+
+Added in 1.26.0. A map that paints forest, desert and grassland keeps them when you name its colours:
+
+```sh
+python scripts/mpw.py import painted.png --biome-colours "#5f7f5a=taiga,#7fa26a=forest,#e6d29a=desert,#b9b2a6=rock" --out mine
+```
+
+- Short names: `forest`, `desert`, `grassland`, `steppe`, `jungle`, `taiga`, `snow`, `rock`, `mountains`. The full list is the one in the legend of a generated world.
+- Several colours may name one biome.
+- `rock` and `mountains` also raise the ground in the height estimate.
+- Regions cut from the map and later edits keep the painted biomes. Temperature and rain are still computed.
+- Two colours that are nearly the same are mixed up.
+
+On eight test maps 77 percent of the land kept its biome, against 46 percent when the biomes are computed. [See an example](Gallery-Your-Own-Maps-Colours#biomes-read-from-the-colours).
 
 ## Heights from a flat drawing
 
@@ -174,7 +190,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--biome-colours`, `--river-px`, `--min-px` |
 | List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
