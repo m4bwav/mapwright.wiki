@@ -16,6 +16,7 @@ The verbs are documented on three sub-pages: [Files and measuring](Commands-File
 | `gen sector`, `gen system`, `gen planet`, `gen deck` | star maps, systems, planet textures, ship decks | [Generate space](Generate-Space) |
 | `gen nodemap`, `roomgrid`, `platformer`, `wfc`, `skirmish`, `metro`, `maze`, `realms`, `metroidvania` | game layouts and diagrams | [Generate game maps](Generate-Game-Maps) |
 | `edit`, `remake` | change the ground, the coast or a river of a world and keep the rest; make the maps cut from it follow | [Edit a world](Edit-A-World) |
+| `gen drift` | a world made by its plates moving, or a map some million years on, with the story of its ranges | [Run the plates forward](Geologic-Maps#run-the-plates-forward) |
 | `gen geology`, `gen tectonic` | bedrock maps, sections, block diagrams, plate tectonic maps, plates fitted to an imported map or drawn by hand | [Geologic maps](Geologic-Maps) |
 | `check` | the proof bars, plus `--chokepoints`, `--fair` and `--range` | [Proof bars](Proof-Bars), [Paths and travel](Paths-and-Travel) |
 | `export` | engines, Tiled, Universal VTT, mesh, print, sphere, T5 | [Export](Export) |

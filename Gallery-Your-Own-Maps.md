@@ -5,6 +5,9 @@ Maps that began as a finished picture or as the export of another tool. How it w
 <a href="Gallery-Your-Own-Maps-Browser"><img src="gallery/marks-page.jpg" alt="In the browser" width="240"></a>  
 **[In the browser](Gallery-Your-Own-Maps-Browser)**: a picture marked and imported, a range drawn on a map, and plates drawn by hand, 6 pictures.
 
+<a href="Gallery-Your-Own-Maps-Drift"><img src="gallery/drift-strip.jpg" alt="Plates in motion" width="240"></a>  
+**[Plates in motion](Gallery-Your-Own-Maps-Drift)**: a world with a past, an imported map fifty million years on, and plates drawn by hand set moving, 7 pictures.
+
 <a href="Gallery-Your-Own-Maps-Drawing"><img src="gallery/picture-symbols.jpg" alt="Drawn on your map" width="240"></a>  
 **[Drawn on your map](Gallery-Your-Own-Maps-Drawing)**: mountains, forests, numbered hexes and one hex opened into small ones, 8 maps.
 

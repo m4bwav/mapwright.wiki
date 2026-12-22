@@ -72,6 +72,51 @@ python scripts/mpw.py gen tectonic --parent w --out w-plates --boundary "closing
 
 `--lines plates.geojson` reads the lines from a file. Plates shift here and do not turn, and the motions are one answer of several. [See an example](Gallery-Your-Own-Maps-Browser#plates-drawn-by-hand).
 
+## Run the plates forward
+
+Added in 1.41.0. A new world whose land was made by its plates moving:
+
+```sh
+python scripts/mpw.py gen drift --seed 11 --out past
+```
+
+Or a map you have, some million years on:
+
+```sh
+python scripts/mpw.py gen drift --parent w --out later --myr 50
+```
+
+`w` can be a generated world, an [imported map](Import-Maps), a plate map from `gen tectonic` (fitted or [drawn by hand](#draw-the-plates-yourself)), or a world that was run on before. The map itself is not changed.
+
+| Option | What it sets |
+|---|---|
+| `--myr 50` | how many million years, 0 to 300 |
+| `--speed 5` | cm a year of the fastest plate, at most 15; most plates of the Earth do about 4 |
+| `--seed`, `--cells`, `--lat-top`, `--lat-bottom` | a new world: its number, detail and place on the globe, which also sets how many km it is across |
+
+The new folder is an ordinary world, so `render`, `zoom`, `edit`, `gen realms` and `export` run on it. It also holds:
+
+- `history.svg`: six stages from the start to the end, with the plates and their letters.
+- `plates.svg`: the plates at the end, with the sea floor by age.
+- `history.txt`: what tore apart, what met, what went under, and why each range stands. The command prints it too.
+- `drift.json`: the whole run in numbers.
+
+What happens on the way:
+
+- Where plates part, land is stretched and breaks, and new sea floor fills the gap.
+- Sea floor goes under land, and older sea floor under younger. Volcanoes rise behind the trench.
+- Where continents meet, a range is pushed up. They slow each other down and become one plate in the end.
+- High ground wears down again.
+
+What it is not:
+
+- It is a rule of thumb with published numbers, not a simulation of the Earth, and one plausible outcome among many.
+- The land changes, so a finished map comes out as another map. Lands and ranges that can be recognised keep their names; towns, rivers and roads are worked out again.
+- The map is flat and has an edge. What drifts over it is gone. On a small map use fewer years.
+- Plates shift and do not turn, and none breaks up by itself. [Draw the break](#draw-the-plates-yourself) and run that folder on.
+
+[See examples](Gallery-Your-Own-Maps-Drift). The numbers and their sources: [references/geologic-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/geologic-maps.md).
+
 ## 3D maps with polywright
 
 `block.obj` is in metres (x east, y up, z south) with the vertical exaggeration applied and a colour per vertex. Hand it, or a world's `export -o t.obj`, to [polywright](https://github.com/m4bwav/polywright): its Blender skill renders it, its print skill makes it printable, its finish skill makes a game asset.

@@ -97,6 +97,7 @@ bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 | system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; no orbit crosses its neighbour and years follow Kepler's third law (both since 0.25.0); byte-identical; label bars on `map.svg` and again on `orbits.svg` |
 | planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |
 | deck | every room reached from the airlock; every floor square reached; doors join two floors; airlock with an inner door and an outer door to space; lifts line up; byte-identical; label bars |
+| world made with `gen drift` | all of the world bars, and four more (1.41.0): the crust balances at every step; every plate moved as one block; sea floor is youngest where plates part; the run made again gives the same files |
 | world changed with `edit` | all of the world bars, and nothing changes outside the reach of the edits (1.15.0) |
 | any folder with `*.aistyle.json` | one bar per styled picture: the coast kept (`--no-aistyle` skips them) |
 

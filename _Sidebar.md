@@ -12,6 +12,7 @@ Setup
     - [Borders that stay](Gallery-Your-Own-Maps-Borders)
     - [Edited worlds](Gallery-Your-Own-Maps-Edits)
     - [In the browser](Gallery-Your-Own-Maps-Browser)
+    - [Plates in motion](Gallery-Your-Own-Maps-Drift)
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)
   - [Invented worlds](Gallery-Invented-Worlds)

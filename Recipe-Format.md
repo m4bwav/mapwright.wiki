@@ -69,6 +69,8 @@ From the runs on [Generate places](Generate-Places) and [Generate space](Generat
 | planet | `map.svg`, `planet.json`, `recipe.json`, `sources.json`, `texture.png` |
 | deck | `deck.json`, `map.svg`, `names.json`, `recipe.json`, `sources.json` |
 
+A world made with `gen drift` (1.41.0) is a world folder that also holds `drift.json` (the start, the end, the events and the balance of the crust), `history.svg`, `plates.svg` and `history.txt`. The key `drift` in its `recipe.json` says how many years it ran and from what.
+
 `grid.json` holds the grid and, since 0.9.0, the entrance and goal; `deck.json` holds each deck as rows of characters (`#` wall, `.` floor, `+` door, `L` lift, `A` airlock, blank for outside). `path`, `travel`, `check --chokepoints` and `check --fair` add their own files to the folder (`path.json`, `path.geojson`, `path.svg`, `field.json`, `travel.json`, `chokepoints.json`, `fair.json`); `check --range` writes to a new folder such as `range-bsp`.
 
 `tool_version` in `recipe.json` is 0.10.0 for recipes made by v0.10.1 and v0.10.2; from v0.10.3 it matches the tag ([Versions and upgrading](Versions-and-Upgrading)).
