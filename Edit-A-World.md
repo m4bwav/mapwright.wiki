@@ -29,6 +29,7 @@ roads: 28 as they were, 7 changed; names: 71 kept, 1 gone, 3 new
 | `edit w2 undo --in-place` | Takes the last edit off, exactly |
 
 - **Points** are `x,y` in map units, 0 to 1000 along the longer side, y down. The name of a place works too: `edit w raise Stoosk --by 500 --out w2`.
+- **Drawn shapes** (1.17.0): give one GeoJSON file in place of the points, as in `edit w land plan.geojson --reach 20 --out w2`. Open the world's `features.geojson` in QGIS or another GIS, draw points, lines or outlines over it, and save them in the same coordinates. Every shape becomes one edit, and an outline is filled.
 - **`--fill`** takes the points as an outline.
 - **`--keep-rivers`** with `raise`: rivers cut through the new range instead of turning.
 - **`--out`** writes a new folder and leaves the old one alone. `--in-place` writes over it.

@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.17.0 | 2026-12-22 | `edit WORLD ACTION plan.geojson`: shapes drawn in a GIS ([Edit a world](Edit-A-World)) |
 | 1.16.0 | 2026-12-22 | `project` moves 16-bit heightmaps; `render PICTURE --avoid COLOUR` keeps roads clear of symbols |
 | 1.15.0 | 2026-12-22 | `edit WORLD raise, lower, land, sea, coast or river`: change a world and keep the rest, with undo; `check` no longer fails on `--hook` worlds ([Edit a world](Edit-A-World)) |
 | 1.14.0 | 2026-12-21 | `gen tectonic` on an imported map fits plates to its land; `--fit`, `--plates N` ([Geologic maps](Geologic-Maps)) |
