@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.36.0 | 2026-12-22 | `import --outline` reads maps drawn in lines, where sea and land have the same colour ([Maps drawn in lines](Import-Maps#maps-drawn-in-lines)) |
 | 1.35.0 | 2026-12-22 | Azgaar saves keep their rivers, states and biomes without extra exports, and `import` reads the full JSON export ([Import a map](Import-Maps#what-you-can-give-it)) |
 | 1.34.0 | 2026-12-22 | `import` no longer reads lettering, frames and page margins as land. Import a picture again for a cleaner coast; older folders stay as they are ([Import a map](Import-Maps#what-to-know)) |
 | 1.33.0 | 2026-12-22 | `serve PICTURE --out NEW` opens a page to mark a picture and import it ([Import a map](Import-Maps#mark-the-picture-in-your-browser)) |

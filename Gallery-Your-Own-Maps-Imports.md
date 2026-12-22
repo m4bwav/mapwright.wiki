@@ -104,3 +104,24 @@ python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98
 python scripts/mpw.py import humps.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out hon
 python scripts/mpw.py render hon --style topographic -o hon.png
 ```
+
+## A map drawn in ink
+
+**The picture.** Ink on paper: the sea has the same colour as the land, and only the coast line parts them. It stands in for a drawn or scanned map.
+
+![An ink map on parchment](gallery/outline-drawn.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 20 --cells 5000 --out isles
+python scripts/mpw.py render isles --style fantasy -o drawn.png
+```
+
+**The world read from it** (1.36.0). The coasts and 60 mountain symbols come from the drawing. Heights are estimated from them. Rivers, towns, roads and names are new, and so are the six kingdoms.
+
+![The ink map as a world with heights and kingdoms](gallery/outline-inked.jpg)
+
+```sh
+python scripts/mpw.py import drawn.png --outline --ignore 0,0,265,70 --ignore 905,5,997,97 --ignore 0,768,132,1000 --ignore 860,945,1000,1000 --km 1000 --out inked
+python scripts/mpw.py gen realms --parent inked --count 6 --out crowns
+python scripts/mpw.py render inked --style topographic --realms crowns -o inked.png
+```
