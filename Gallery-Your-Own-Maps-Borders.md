@@ -71,6 +71,37 @@ python scripts/mpw.py gen realms --parent named --out namedr
 python scripts/mpw.py render named --style fantasy --realms namedr -o named.png
 ```
 
+## Borders from names alone
+
+**Six kingdoms, no borders** (1.28.0). The same world, drawn without its borders. Only the names of the kingdoms and six towns were listed, and the borders were worked out from there. Compare them with the first picture on this page.
+
+![Six kingdoms with borders grown from their names](gallery/borders-names-only.jpg)
+
+Save this as `names.csv`:
+
+```
+kind,x,y,name
+realm,240,310,Zikaa
+realm,590,325,Saabunaam
+realm,475,515,Kaataa
+realm,180,600,Kutu
+realm,345,740,Shaaha
+realm,720,775,Qizi
+city,200,335,Uvervovor
+city,463,564,Ebodevira
+city,532,616,Lenuostra
+city,427,680,Cemsiostra
+city,772,846,Iaripus
+city,779,129,Daneu
+```
+
+```sh
+python scripts/mpw.py render w17 --style atlas -o plain.png
+python scripts/mpw.py import plain.png names.csv --ignore 0,0,180,52 --ignore 947,5,997,77 --ignore 0,640,225,1000 --ignore 862,947,1000,1000 --cells 8000 --title "Six kingdoms by name" --out grown
+python scripts/mpw.py gen realms --parent grown --out grownr
+python scripts/mpw.py render grown --style fantasy --realms grownr -o grown.png
+```
+
 ## Borders that stay
 
 **Four countries from a GeoJSON file.** The coast, the towns and the borders come from the file. Heights, rivers and forests are filled in.

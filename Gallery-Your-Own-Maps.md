@@ -15,7 +15,7 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[Read from the colours](Gallery-Your-Own-Maps-Colours)**: heights and biomes taken from the legend colours of a picture, 4 maps.
 
 <a href="Gallery-Your-Own-Maps-Borders"><img src="gallery/borders-picture-read.jpg" alt="Borders" width="240"></a>  
-**[Borders that stay](Gallery-Your-Own-Maps-Borders)**: kingdoms read off a picture and countries from a GeoJSON file, 6 maps.
+**[Borders that stay](Gallery-Your-Own-Maps-Borders)**: kingdoms read off a picture and countries from a GeoJSON file, 7 maps.
 
 <a href="Gallery-Your-Own-Maps-Edits"><img src="gallery/edit-import-after.jpg" alt="Edited worlds" width="240"></a>
 **[Edited worlds](Gallery-Your-Own-Maps-Edits)**: a generated and an imported map before and after `edit`, 4 maps.

@@ -96,7 +96,7 @@ python scripts/mpw.py import map.png places.csv --border-colour "#7b2d62" --out 
 ```
 
 - Kinds: `capital`, `city`, `town`, `village`, `realm`, `river`, `lake`, `sea`, `ocean`, `land`, `range`. The population column may be left out.
-- Point at the dot of a town, and anywhere inside a realm. A realm needs `--border-colour`.
+- Point at the dot of a town, and anywhere inside a realm. With no `--border-colour`, realms [grow from their names](#realms-by-name).
 - Two rows with the same realm name join their areas. That mends a realm that was split at a narrow neck.
 - A river, lake, sea or range takes the nearest one of its kind. A `range` also raises the ground there.
 - The command lists every name it found no feature for.
@@ -117,6 +117,28 @@ python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#e3e2a0=500,
 - Biome and political colours are not heights. Do not use this on them.
 
 On eight test maps the result followed the true heights closely (correlation 0.95, mean error about 200 m). The estimate without colours gave 0.25 and 735 m. [See an example](Gallery-Your-Own-Maps-Colours#heights-read-from-the-colours).
+
+## Realms by name
+
+Added in 1.28.0. Many maps write the names of their kingdoms and draw no borders. List each name where it stands, and the capitals if you know them:
+
+```
+kind,x,y,name
+realm,240,310,Zikaa
+realm,590,325,Saabunaam
+capital,200,335,Uvervovor
+```
+
+```sh
+python scripts/mpw.py import map.png places.csv --out mine
+python scripts/mpw.py gen realms --parent mine --out realms
+```
+
+- Each realm spreads from its name and its capital. Hills, high ground and rivers slow it down.
+- The borders are a guess. On eight test maps 71 to 85 percent of the land fell in the right realm, depending on how the true borders were made.
+- A name written in the sea means the nearest land. A name on two rows is one realm in two parts.
+
+[See an example](Gallery-Your-Own-Maps-Borders#borders-from-names-alone).
 
 ## The colours of a legend
 
