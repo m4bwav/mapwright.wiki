@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.15.0 | 2026-12-22 | `edit WORLD raise, lower, land, sea, coast or river`: change a world and keep the rest, with undo; `check` no longer fails on `--hook` worlds ([Edit a world](Edit-A-World)) |
 | 1.14.0 | 2026-12-21 | `gen tectonic` on an imported map fits plates to its land; `--fit`, `--plates N` ([Geologic maps](Geologic-Maps)) |
 | 1.13.0 | 2026-12-21 | `project MAP --from A --to B`: a whole picture or vector file in another projection, and back; the equidistant conic ([Commands](Commands-Files-and-measuring)) |
 | 1.12.0 | 2026-12-21 | `gen hexcrawl --parent DIR --hex 0807 --ratio 6`: one hex of a hexcrawl, world or region in small hexes ([Draw on your map](Draw-On-Your-Map)) |

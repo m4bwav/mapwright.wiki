@@ -97,6 +97,7 @@ bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 | system | every orbit outside the star; neighbours at least 10 mutual Hill radii apart; moons inside the Hill sphere and outside the planet; the habitable zone scales with the square root of luminosity and every body is in its zone; no orbit crosses its neighbour and years follow Kepler's third law (both since 0.25.0); byte-identical; label bars on `map.svg` and again on `orbits.svg` |
 | planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |
 | deck | every room reached from the airlock; every floor square reached; doors join two floors; airlock with an inner door and an outer door to space; lifts line up; byte-identical; label bars |
+| world changed with `edit` | all of the world bars, and nothing changes outside the reach of the edits (1.15.0) |
 | any folder with `*.aistyle.json` | one bar per styled picture: the coast kept (`--no-aistyle` skips them) |
 
 Dungeons made before 0.9.0 have no goal and skip the goal bars ([Versions and upgrading](Versions-and-Upgrading)).
