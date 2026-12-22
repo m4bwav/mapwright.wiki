@@ -125,3 +125,98 @@ python scripts/mpw.py import drawn.png --outline --river-colour "#46607a" --igno
 python scripts/mpw.py gen realms --parent inked --count 6 --out crowns
 python scripts/mpw.py render inked --style topographic --realms crowns -o inked.png
 ```
+
+## Towns found by their dots
+
+**The close-ups** (1.39.0). Each dot found on the picture gets a numbered tile, with the town between the two red marks. Tile 15 is a river fork and no town, so its row is deleted.
+
+![Numbered close-ups of 63 dots on a map](gallery/towns-sheet.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 7 --out old
+python scripts/mpw.py render old -o drawn.png
+python scripts/mpw.py read drawn.png --towns towns.csv --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,720,143,1000 --ignore 862,947,1000,1000
+```
+
+**The world with its towns** (1.39.0). The names were read off the close-ups by eye, and four missed villages were added. All 66 towns stand where the picture has them. Six had no name on the picture and got a new one. The mountains are estimated, so they differ from the first map.
+
+![The imported world in the fantasy style, with the towns of the picture](gallery/towns-read.jpg)
+
+```sh
+python scripts/mpw.py import drawn.png names.csv --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,720,143,1000 --ignore 862,947,1000,1000 --title "World seed 7" --out again
+python scripts/mpw.py render again --style fantasy -o again.png
+```
+
+<details><summary>names.csv</summary>
+
+```
+kind,x,y,name
+village,725,97,Sondlaa
+village,784,100,Deik
+city,697,126,Nyrmerdosk
+village,449,136,
+village,497,136,Ditin
+village,587,136,Naad
+village,542,143,Skaalaallosk
+city,322,147,
+town,282,182,Lekvar
+village,245,198,Rerdrest
+village,278,235,Saa
+village,460,238,Hakste
+village,243,241,Stylaad
+town,419,244,Heirhillvad
+village,721,291,Tertukvad
+town,746,319,Tymyvad
+city,785,342,Skun
+city,119,355,Skistgy
+city,318,371,Byll
+town,244,373,
+village,736,380,Sellosk
+village,467,382,Reihirvad
+village,271,404,Gukstren
+village,169,409,Lyrdnordstren
+village,693,414,Tindosk
+village,854,435,Beststren
+village,815,441,Naantaaosk
+village,445,446,Veindstren
+village,363,451,For
+town,759,460,Non
+village,711,469,Geiosk
+village,482,484,Fun
+village,403,494,Skoball
+village,579,579,Steid
+village,889,581,Haabostosk
+village,505,584,Nernanstren
+village,116,610,Skundrustren
+village,534,627,Vaandik
+village,855,669,Laandsi
+village,172,674,Noll
+town,731,677,Ske
+village,251,685,Gykstren
+village,284,685,
+city,820,696,Hoduosk
+village,783,698,Mesudstren
+village,537,722,Sofaarvad
+village,616,740,Sen
+village,499,762,Skallrendvad
+town,689,785,Saforosk
+city,223,786,
+village,269,799,Tud
+village,739,802,Mekbur
+village,775,809,Sarmustren
+village,364,825,Neirvad
+village,810,827,Stidvaar
+city,509,831,Gelur
+village,666,831,Skill
+town,556,834,
+village,270,835,Skeirundosk
+city,474,849,Baartordosk
+village,215,854,Faadnukstren
+village,617,864,Reidsty
+village,665,87,Heist
+village,357,159,Rurlaastren
+village,310,206,Lei
+village,164,768,Stand
+```
+
+</details>

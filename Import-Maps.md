@@ -13,7 +13,7 @@ python scripts/mpw.py serve my-map.png --out mine --open
 ```
 
 1. **Not map**: drag a box around the legend, title, compass and scale bar.
-2. **Place**: click a town, or anywhere in a realm, and type its name. Names you leave out are made up.
+2. **Place**: click a town, or anywhere in a realm, and type its name. Names you leave out are made up. **Find the towns** marks every round dot for you (1.39.0): click a name field to see that town up close, type, and press Enter for the next.
 3. **Scale**: drag along the scale bar and give its length.
 4. **Mountains**: drag an outline around each range, or tick the box if the map shows relief by light and shadow.
 5. **Sea colour** and **Borders**: click them if the sea is not blue, or to keep the borders of realms.
@@ -143,6 +143,14 @@ python scripts/mpw.py import map.png places.csv --border-colour "#7b2d62" --out 
 - A river, lake, sea or range takes the nearest one of its kind. A `range` also raises the ground there.
 - The command lists every name it found no feature for.
 
+**Let it find the towns** (1.39.0). No need to measure each dot:
+
+```sh
+python scripts/mpw.py read map.png --towns towns.csv --ignore 0,720,143,1000
+```
+
+This writes the list with the names left empty, and `towns.png` with a numbered close-up of every dot. Fill in the names, delete rows that are no town, add any that were missed, and import. A town left without a name gets a new one. It looks for round, dark, filled dots, so rings, squares and little houses are not found. On clean maps 93 to 99 percent of the finds were right. On maps full of drawn trees it was little more than half, so look at the close-ups. [See an example](Gallery-Your-Own-Maps-Imports#towns-found-by-their-dots).
+
 An AI agent that can see the picture can write the list for you. Check a few points first. [See an example](Gallery-Your-Own-Maps-Borders#borders-read-off-a-picture).
 
 ## Heights from a tinted map
@@ -256,9 +264,7 @@ python scripts/mpw.py render plain -o plain.png
 python scripts/mpw.py render mine -o mine.png
 ```
 
-**Drawn peaks are found by their shape** (1.19.0). One picture, imported with its peaks left out and with them found, is in the [gallery](Gallery-Your-Own-Maps-Imports#drawn-peaks-become-high-ground). The command prints how many it found. A zigzag road can pass for a peak, so look at the result; `--no-find-mountains` turns it off.
-
-**Drawn hills count too** (1.38.0). Small arcs, at least four near each other, are taken for hills. That ground rises more gently than the mountains and more than the plain around it. About two in three are found; an arc that touches a road, a name or another symbol is missed. [See a map with both](Gallery-Your-Own-Maps-Imports#a-map-drawn-in-ink).
+**Drawn peaks are found by their shape** (1.19.0). One picture, imported with its peaks left out and with them found, is in the [gallery](Gallery-Your-Own-Maps-Imports#drawn-peaks-become-high-ground). The command prints how many it found. A zigzag road can pass for a peak, so look at the result; `--no-find-mountains` turns it off. **Drawn hills count too** (1.38.0). Small arcs, at least four near each other, are taken for hills. That ground rises more gently than the mountains and more than the plain around it. About two in three are found; an arc that touches a road, a name or another symbol is missed. [See a map with both](Gallery-Your-Own-Maps-Imports#a-map-drawn-in-ink).
 
 Three ways to mark mountains yourself, which replace the ones found:
 

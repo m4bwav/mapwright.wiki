@@ -12,7 +12,7 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[In another projection](Gallery-Your-Own-Maps-Projections)**: a world picture and a region map moved to other projections, 4 maps.
 
 <a href="Gallery-Your-Own-Maps-Imports"><img src="gallery/import-fantasy.jpg" alt="Imported maps" width="240"></a>  
-**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures that became mapwright folders, with climates and fitted plates, 13 maps.
+**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures that became mapwright folders, with climates and fitted plates, 15 maps.
 
 <a href="Gallery-Your-Own-Maps-Exports"><img src="gallery/azgaar-fantasy.jpg" alt="From other programs" width="240"></a>  
 **[From other programs](Gallery-Your-Own-Maps-Exports)**: an Azgaar world with its kingdoms, and a city and a dungeon from Watabou, 5 maps.
