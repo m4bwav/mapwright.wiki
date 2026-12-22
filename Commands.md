@@ -9,6 +9,7 @@ The verbs are documented on three sub-pages: [Files and measuring](Commands-File
 | `explain` | a cartography term | here |
 | `inspect`, `convert` | read and convert map files | [Files and measuring](Commands-Files-and-measuring) |
 | `measure`, `project` | geodesic distance, area, scale; one point through a projection | [Files and measuring](Commands-Files-and-measuring) |
+| `import` | a map made elsewhere as a world folder | [Import a map](Import-Maps) |
 | `read`, `trace` | what a map picture shows; picture to GeoJSON | [Reading maps and finding sources](Commands-Reading-and-sources) |
 | `gen world`, `gen region`, `zoom` | invented worlds and child regions | [Generate worlds](Generate-Worlds) |
 | `gen city`, `gen dungeon`, `gen battle` | towns, dungeons, battle maps | [Generate places](Generate-Places) |

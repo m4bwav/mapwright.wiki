@@ -22,6 +22,7 @@ Using it
   - [Files and measuring](Commands-Files-and-measuring)
   - [Reading and sources](Commands-Reading-and-sources)
   - [Drawing](Commands-Drawing)
+- [Import a map](Import-Maps)
 - [Generate worlds](Generate-Worlds)
 - [Generate places](Generate-Places)
 - [Generate space](Generate-Space)
