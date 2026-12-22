@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.35.0 | 2026-12-22 | Azgaar saves keep their rivers, states and biomes without extra exports, and `import` reads the full JSON export ([Import a map](Import-Maps#what-you-can-give-it)) |
 | 1.34.0 | 2026-12-22 | `import` no longer reads lettering, frames and page margins as land. Import a picture again for a cleaner coast; older folders stay as they are ([Import a map](Import-Maps#what-to-know)) |
 | 1.33.0 | 2026-12-22 | `serve PICTURE --out NEW` opens a page to mark a picture and import it ([Import a map](Import-Maps#mark-the-picture-in-your-browser)) |
 | 1.32.0 | 2026-12-22 | `serve WORLD --edit` opens a page to draw changes on ([Edit a world](Edit-A-World#draw-on-the-map)) |
@@ -60,7 +61,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 | 0.27.0 | 2026-11-17 | site-word names, current arrows, index grid, player dungeon, sector hazards |
 | 0.26.0 | 2026-11-17 | measure compact, WFC failure notes, tactile selection rules |
 | 0.25.0 | 2026-11-16 | climate model 2 for new worlds (currents, marine west coasts, continentality, snowline, Koppen; four new `check` bars) ([Generate worlds](Generate-Worlds#climate-model-2-since-0250)); `sky` star charts from real stars; `gen system` years, days, tilt, lock, temperatures and eccentricity with `--lock physics`, `--companion`, `--tab` ([Generate space](Generate-Space#sky)) |
-| 0.24.0 | 2026-11-16 | `aistyle --control canny|depth --strength S` ([Commands](Commands-Drawing#aistyle)) |
+| 0.24.0 | 2026-11-16 | `aistyle --control canny\|depth --strength S` ([Commands](Commands-Drawing#aistyle)) |
 | 0.23.0 | 2026-11-16 | `gen dungeon --method blocks --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
 | 0.22.0 | 2026-11-16 | `gen dungeon --method cyclic --corridor N` ([Generate places](Generate-Places#wide-corridors-since-0210)) |
 | 0.21.0 | 2026-11-16 | `gen dungeon --corridor N`: corridors N squares wide for wide bodies ([Generate places](Generate-Places#wide-corridors-since-0210)) |

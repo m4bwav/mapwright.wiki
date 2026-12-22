@@ -78,7 +78,7 @@ Regions and kingdoms grow on it the same way: `zoom mine --out part` and `gen re
 Added in 1.20.0. A map that has borders keeps them:
 
 - GeoJSON polygons with `kind` set to `country`, `state`, `realm` or `kingdom`, and a `name`.
-- The states of an Azgaar save. If the import says that the save has no drawn states layer, export the cells as GeoJSON and give both files.
+- The states of an Azgaar map, from the `.map` save or the JSON export.
 
 ```sh
 python scripts/mpw.py import my.map cells.geojson --out mine
@@ -277,7 +277,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 | List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
-| Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers and states when the save holds them | none |
+| Azgaar's Fantasy Map Generator: `.map` save, or JSON export (Full) | heights, coast, lakes, rivers, towns with names, states with borders, biomes, latitude and size | none |
 
 Give more than one file to combine them. The first sets the frame and later ones add what it lacks:
 
@@ -286,7 +286,7 @@ mpw.py import my.map rivers.geojson --out mine
 mpw.py import dem.png rivers.geojson --sea-value 1000 --high-m 4200 --out mine
 ```
 
-Newer Azgaar saves may hold no drawn rivers. Export the rivers as GeoJSON from the generator and add that file, as in the first line.
+An Azgaar `.map` save and its full JSON export both work (1.35.0). The JSON is the more exact of the two: Export, then Full under "Export to JSON". Cultures, religions, provinces and routes are not kept, and wetland takes the biome beside it. [See an example](Gallery-Your-Own-Maps-Exports).
 
 ## Watabou dungeons and cities
 

@@ -1,6 +1,6 @@
 [Back to your own maps](Gallery-Your-Own-Maps)
 
-Finished pictures and Watabou exports that became mapwright folders.
+Finished pictures that became mapwright folders. Maps saved by other programs are on [their own page](Gallery-Your-Own-Maps-Exports).
 
 ## A finished picture, imported
 
@@ -103,33 +103,4 @@ python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98
 ```sh
 python scripts/mpw.py import humps.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out hon
 python scripts/mpw.py render hon --style topographic -o hon.png
-```
-
-## Exports of Watabou's generators
-
-**A coastal city** from [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator). [This city](https://watabou.github.io/city-generator/?size=15&seed=12345), exported as JSON.
-
-![Imported city](gallery/import-city.jpg)
-
-```sh
-python scripts/mpw.py import brightwood.json --out city
-python scripts/mpw.py render city --style fantasy -o import-city.png
-```
-
-**A dungeon** from [One Page Dungeon](https://watabou.itch.io/one-page-dungeon): [crypt_of_keverr.json](https://github.com/rendall/one-page-dungeon-navigator/blob/master/static/dungeons/crypt_of_keverr.json).
-
-![Imported dungeon](gallery/import-dungeon.jpg)
-
-```sh
-python scripts/mpw.py import crypt_of_keverr.json --out crypt
-python scripts/mpw.py render crypt -o import-dungeon.png
-```
-
-**Its player copy**, without the secret doors and the notes.
-
-![Player copy](gallery/import-dungeon-players.jpg)
-
-```sh
-python scripts/mpw.py export crypt --to player -o crypt-players
-python scripts/mpw.py render crypt-players -o import-dungeon-players.png
 ```
