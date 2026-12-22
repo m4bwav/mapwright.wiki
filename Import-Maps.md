@@ -118,6 +118,27 @@ python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#e3e2a0=500,
 
 On eight test maps the result followed the true heights closely (correlation 0.95, mean error about 200 m). The estimate without colours gave 0.25 and 735 m. [See an example](Gallery-Your-Own-Maps-Colours#heights-read-from-the-colours).
 
+## The colours of a legend
+
+Added in 1.27.0. The options for heights and biomes want exact colours. `read` finds the swatches of the legend and lists them:
+
+```sh
+python scripts/mpw.py read painted.png
+```
+
+Its `legend` part ends with a line to paste, shortened here:
+
+<!-- outputs: skip (a shortened excerpt) -->
+```text
+"for_import": "#c9c7a7=?,#5f7f5a=?,#c8c58a=?,#d8cfae=?,..."
+```
+
+- Put in the name of each swatch, or its metres for `--height-colours`. Leave out the water.
+- Count the swatches: a JPEG can lose some. `--legend x0,y0,x1,y1`, in pixels, looks closer inside a box.
+- Smooth colour bars and round swatches are not read.
+
+On 72 test legends it found 99 percent of the swatches in a clean picture and 92 percent in a good JPEG. [See an example](Gallery-Your-Own-Maps-Colours#biomes-read-from-the-colours).
+
 ## Biomes from a painted map
 
 Added in 1.26.0. A map that paints forest, desert and grassland keeps them when you name its colours:

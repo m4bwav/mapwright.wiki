@@ -33,6 +33,12 @@ python scripts/mpw.py gen world --seed 13 --out w13
 python scripts/mpw.py render w13 --style atlas -o painted.png
 ```
 
+**Its legend** (1.27.0). `read` lists the colour of each swatch, so nobody has to pick them by hand.
+
+```sh
+python scripts/mpw.py read painted.png
+```
+
 **Imported** (1.26.0). The rock, the forests and the deserts stay where they were painted. The towns and names are new.
 
 ![The imported map with the same biomes](gallery/biomes-read.jpg)

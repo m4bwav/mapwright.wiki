@@ -6,7 +6,7 @@ Reading map pictures, tracing them, naming places and finding open data. Every o
 
 ## read
 
-What a map picture shows: size, colour classes, dominant colours, text when tesseract is installed, and a georeference only from control points you give. Anything it cannot know is `"status": "not sure"` with the reason, never a guess. Options: `--gcp px,py,lon,lat` (three or more, pixel from the top-left corner), `--units deg|m`, `--world` (write a world file from the fit), `--prompt` (a checklist for an agent's own vision), `--answers FILE` (check those answers against the picture).
+What a map picture shows: size, colour classes, dominant colours, the colours of its legend, text when tesseract is installed, and a georeference only from control points you give. Anything it cannot know is `"status": "not sure"` with the reason, never a guess. Options: `--gcp px,py,lon,lat` (three or more, pixel from the top-left corner), `--units deg|m`, `--world` (write a world file from the fit), `--legend x0,y0,x1,y1` (pixels around the legend, when it is not found or the picture is a poor JPEG), `--prompt` (a checklist for an agent's own vision), `--answers FILE` (check those answers against the picture).
 
 ```sh
 python scripts/mpw.py read tests/fixtures/heights.png --gcp 0,0,500000,4200000 --gcp 16,0,500160,4200000 --gcp 0,12,500000,4199880 --units m
@@ -28,7 +28,9 @@ The georeference part of the JSON it prints, with the coefficient list joined on
  },
 ```
 
-Without tesseract the text, printed scale, legend and names fields say so:
+**The legend** (1.27.0). Four or more swatches of one size, in a column or a row, are listed with their colour and place. `for_import` is ready for `import --biome-colours`, once you fill in each name shown as `?`. See [Import a map](Import-Maps#the-colours-of-a-legend).
+
+Without tesseract the text, printed scale and names fields say so:
 
 ```text
   "reason": "tesseract is not on PATH, so no text was read; names, legend labels and printed scale are not sure. Install Tesseract, or use `read --prompt` and your own vision."
