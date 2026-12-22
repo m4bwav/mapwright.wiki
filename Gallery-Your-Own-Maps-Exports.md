@@ -4,7 +4,7 @@ Maps saved by other programs, imported with everything their files hold. How it 
 
 ## A world from Azgaar's Fantasy Map Generator
 
-**The kingdoms of Matia** (1.35.0). Coast, heights, rivers, towns, borders and names all come from the file. The roads are new. Compare it with [the original](https://azgaar.github.io/Fantasy-Map-Generator/?seed=123456789&width=1200&height=800), which opens in [Azgaar's Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator).
+**The kingdoms of Matia** (1.35.0). Coast, heights, rivers, towns, kingdoms and their borders come from the file. The roads and the names of the islands are new. Compare it with [the original](https://azgaar.github.io/Fantasy-Map-Generator/?seed=123456789&width=1200&height=800), which opens in [Azgaar's Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator).
 
 ![An Azgaar map with its kingdoms in the fantasy style](gallery/azgaar-fantasy.jpg)
 
