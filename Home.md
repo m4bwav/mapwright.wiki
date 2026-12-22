@@ -5,7 +5,7 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 ## What it does
 
 - **Read**: what a GeoJSON, GPX, KML, KMZ, shapefile, dBASE, PNG heightmap, GeoPackage or MBTiles file holds; what a map picture shows, and its georeference from control points; a picture traced back to GeoJSON.
-- **Write**: convert between GeoJSON, GPX and KML; measure geodesic distance, area and scale; project points in six projections.
+- **Write**: convert between GeoJSON, GPX and KML; measure geodesic distance, area and scale; move a point, a whole map picture or a vector file between seven projections (1.13.0).
 - **Find**: open maps and data for a place, time or subject, each with its licence and credit line, and one polite download at a time.
 - **Generate**: worlds and child regions; cities, dungeons and battle maps; star sectors, systems, planet textures and ship decks; game maps (run maps, room-grid floors, platformer levels, WFC tiles, skirmish arenas, metro diagrams, mazes, realms, Metroidvania worlds). Each is a recipe folder that regenerates byte for byte from its seed.
 - **Route**: cheapest paths, Dijkstra fields, travel times by Tobler's hiking function, chokepoints and fairness of starts.
@@ -14,7 +14,7 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 
 ## Pages
 
-- [Gallery](Gallery): 67 maps made with mapwright, each with its command.
+- [Gallery](Gallery): 71 maps made with mapwright, each with its command.
 - [Import a map](Import-Maps): turn a picture, heightmap, GeoJSON or Azgaar save into a world folder, or a Watabou export into a dungeon or city.
 - [Draw on your map](Draw-On-Your-Map): mountains, hills and trees over a map picture, and numbered hexes at a real scale over any map (1.11.0), and one hex opened into small ones (1.12.0).
 - [Geologic maps](Geologic-Maps): bedrock maps, cross-sections, block diagrams and plate tectonic maps (1.5.0).

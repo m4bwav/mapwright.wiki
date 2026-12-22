@@ -2,7 +2,7 @@ Added in 1.10.0; hexes in 1.11.0; maps inside one hex in 1.12.0. `render` takes 
 
 ## Mountains, hills and trees
 
-**A flat map with drawn symbols.** One command, no drawing program. The map before is in the [gallery](Gallery-Your-Own-Maps).
+**A flat map with drawn symbols.** One command, no drawing program. The map before is in the [gallery](Gallery-Your-Own-Maps-Drawing).
 
 ![Drawn mountains and forests on a flat map](gallery/picture-symbols.jpg)
 

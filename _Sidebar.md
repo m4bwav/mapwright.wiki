@@ -4,6 +4,9 @@ Setup
 
 - [Gallery](Gallery)
   - [Your own maps](Gallery-Your-Own-Maps)
+    - [Drawn on your map](Gallery-Your-Own-Maps-Drawing)
+    - [In another projection](Gallery-Your-Own-Maps-Projections)
+    - [Imported maps](Gallery-Your-Own-Maps-Imports)
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)
   - [Invented worlds](Gallery-Invented-Worlds)

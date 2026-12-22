@@ -177,6 +177,7 @@ mollweide        Mollweide, equal-area (R units)
 laea             Lambert azimuthal equal-area centred on lon0, lat0 (sphere, R units)
 robinson         Robinson, PROJ cubic-spline table (compromise; R units)
 equalearth       Equal Earth, equal-area (R units)
+eqdc             equidistant conic, true distances along meridians (lat1, lat2 = standard parallels, 20 and 60; R units)
 ```
 
 ```sh
@@ -202,5 +203,31 @@ python scripts/mpw.py project webmercator 19456639.5 -5057944.4 --inverse
 ```text
 lon=174.7819664  lat=-41.30844609
 ```
+
+### A whole map (1.13.0)
+
+`project MAP -o OUT --from A --to B` moves a map picture, or a GeoJSON, KML, GPX or shapefile.
+
+```sh
+python scripts/mpw.py project flat.png --from equirectangular --bounds=-10,30,40,65 --to eqdc -o conic.png
+```
+
+```text
+wrote conic.png: 1269 x 1071
+from equirectangular:lon0=15,lat0=0
+     placed by: bounds
+to   eqdc:lon0=15,lat0=47.5,lat1=35.8,lat2=59.2
+size: every source pixel kept; 100.0 percent of the source pixels keep a pixel of their own
+there and back (smooth): 51.1 percent of the pixels change, by 0.82 of 255 on average over the picture and 38 at most
+--sample nearest keeps the exact colours of every pixel that is kept, with harder edges
+```
+
+- **Where the picture lies**: `--bounds W,S,E,N` in degrees, three or more `--gcp px,py,lon,lat`, or a world file. Without these it is taken as the whole world.
+- **Settings**: write them after the name, as in `eqdc:lon0=15,lat0=50,lat1=40,lat2=60`. What you leave out is chosen from the area and printed.
+- **Nothing lost**: the new picture is large enough that every source pixel keeps a pixel of its own. `--width 2000` makes it smaller, and the command prints the share kept. With `--sample nearest` the way back returns every pixel unchanged.
+- **Recentre**: `--center 90,0`.
+- **Back again**: `project conic.png --back -o flat-again.png` returns to the first projection and size, also after you have drawn on it. Keep `conic.png.proj.json` beside the picture.
+- **Vector files** move point by point, exactly. Shapes across the edge of the new map are cut there. `--step 1` adds points along long straight sides, which bend in the new map.
+- Labels are part of a picture, so they turn with it. Move the map first and letter it after.
 
 Mollweide and the other R-unit projections print on the unit sphere unless `--radius` is given.
