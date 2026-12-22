@@ -72,13 +72,15 @@ python scripts/mpw.py render plain -o plain.png
 python scripts/mpw.py render mine -o mine.png
 ```
 
-Three ways to mark mountains:
+**Drawn peaks are found by their shape** (1.19.0). One picture, imported with its peaks left out and with them found, is in the [gallery](Gallery-Your-Own-Maps-Imports#drawn-peaks-become-high-ground). The command prints how many it found. A zigzag road can pass for a peak, so look at the result; `--no-find-mountains` turns it off.
+
+Three ways to mark mountains yourself, which replace the ones found:
 
 - `--mountain-colour #rrggbb` on a picture that draws them in one colour.
 - `--mountain-box x0,y0,x1,y1` in pixels, as often as needed.
 - GeoJSON polygons, lines or points with `kind` set to `mountains`, `range`, `ridge`, `peak` or `volcano`.
 
-Mountain symbols are not recognised by shape.
+Round humps, shaded relief and hill symbols are not found by shape.
 
 ## The real size of the map
 
@@ -105,7 +107,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--river-px`, `--min-px` |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns | `--bbox W,S,E,N`, `--polygons water` |
 | Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers when the save holds them | none |

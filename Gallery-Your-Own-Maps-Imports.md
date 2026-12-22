@@ -56,6 +56,36 @@ python scripts/mpw.py gen tectonic --parent mine --plates 5 --out mine-plates-5
 python scripts/mpw.py render mine-plates-5 -o import-plates-few.png
 ```
 
+## Drawn peaks become high ground
+
+**The picture.** A flat map with drawn peaks. It holds no heights.
+
+![A flat map with drawn peaks](gallery/picture-symbols.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 11 --cells 6000 --out flat
+python scripts/mpw.py render flat --style atlas --title "Flat map" -o flat.png
+python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98" --mountains "#958d87" --forest "#5f7f5a" --forest "#4f8a63" --forest "#3f7f4a" --tol 12 --ignore 0,660,225,1000 -o symbols.png
+```
+
+**Peaks left out.** Heights from the coast and the rivers alone: an even upland.
+
+![Estimated heights with the peaks left out](gallery/import-symbols-off.jpg)
+
+```sh
+python scripts/mpw.py import symbols.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --no-find-mountains --out off
+python scripts/mpw.py render off --style topographic -o off.png
+```
+
+**Peaks found.** 85 of the drawn peaks were found by their shape, and both ranges stand where they were drawn.
+
+![Estimated heights with the peaks found](gallery/import-symbols-on.jpg)
+
+```sh
+python scripts/mpw.py import symbols.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out on
+python scripts/mpw.py render on --style topographic -o on.png
+```
+
 ## Exports of Watabou's generators
 
 **A coastal city** from [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator). [This city](https://watabou.github.io/city-generator/?size=15&seed=12345), exported as JSON.
