@@ -162,7 +162,7 @@ python scripts/mpw.py render crypt-players -o import-dungeon-players.png
 - The longer side becomes 1000 map units. Windows, `--from` and `--to` use those units, whatever the size in km.
 - Latitude drives the climate. Set it with `--lat-top` and `--lat-bottom`; the default follows the known size, centred on 40 north, or else is 60 to 0.
 - Drawn rivers win over the heights: the bed is lowered until it runs downhill, and the command prints how much.
-- `gen tectonic` runs on an import, but its plates come from the seed and are not fitted to your land.
+- `gen tectonic` fits plates to your land (1.14.0). It is one plausible answer among many, and little better than a guess when the map has neither heights nor marked mountains. See [Geologic maps](Geologic-Maps#plates-fitted-to-your-map).
 - The licence of the source map still applies.
 - `check mine` rebuilds the folder from its own `import.json`, so you do not need the original file again. Folders imported before 1.9.0 keep their old placeholder heights; import again to get the estimate.
 

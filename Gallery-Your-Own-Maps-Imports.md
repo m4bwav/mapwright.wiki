@@ -38,6 +38,24 @@ python scripts/mpw.py render mine -o mine.png
 python scripts/mpw.py render mine -o mine-koppen.png --style koppen
 ```
 
+**Plates that would explain it.** Fitted to the mountains and coasts of the picture: one plausible answer among many.
+
+![Plates fitted to the imported map](gallery/import-plates.jpg)
+
+```sh
+python scripts/mpw.py gen tectonic --parent mine --out mine-plates
+python scripts/mpw.py render mine-plates -o import-plates.png
+```
+
+**The same land with five plates.**
+
+![Five plates fitted to the imported map](gallery/import-plates-few.jpg)
+
+```sh
+python scripts/mpw.py gen tectonic --parent mine --plates 5 --out mine-plates-5
+python scripts/mpw.py render mine-plates-5 -o import-plates-few.png
+```
+
 ## Exports of Watabou's generators
 
 **A coastal city** from [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator). [This city](https://watabou.github.io/city-generator/?size=15&seed=12345), exported as JSON.

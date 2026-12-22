@@ -29,6 +29,26 @@ mpw.py check tect
 
 Reads the plates the world was grown from. Only an oceanic plate subducts under a continent; teeth sit on the overriding plate, with volcanoes a little inland from the trench.
 
+## Plates fitted to your map
+
+An [imported map](Import-Maps) has no plates. Since 1.14.0 `gen tectonic` works out plates that would explain the land as you drew it.
+
+![Plates fitted to an imported map](gallery/import-plates.jpg)
+
+```sh
+python scripts/mpw.py gen tectonic --parent mine --out mine-plates
+python scripts/mpw.py render mine-plates -o import-plates.png
+```
+
+- Mountain belts, mountainous coasts, curved island chains and the middle of open seas count as signs of a boundary. Plates grow between them.
+- Each plate gets one motion. Whether a boundary closes, opens or slides is read from the motions of the two plates.
+- Red teeth stand on the upper plate, over sea floor that goes under. Dark teeth on both sides mean two continents collide.
+- `--plates 5` sets the number of plates, 2 to 14. Another `--seed` gives another answer.
+- `--fit` does this for a generated world, `--no-fit` draws the seed's plates.
+- `tectonic.json` holds every plate with its velocity and every boundary with its kind and speed.
+
+How far to trust it: on 12 generated worlds whose true plates were hidden, the closing boundaries matched at 0.60 (F1, within 7 percent of the map width). Plates of another world matched at 0.34. A map without heights and without marked mountains gives little better than a guess, so mark the mountains first with `--mountain-colour` or `--mountain-box`. The map is taken as flat, and nothing is said about how the plates moved in the past.
+
 ## 3D maps with polywright
 
 `block.obj` is in metres (x east, y up, z south) with the vertical exaggeration applied and a colour per vertex. Hand it, or a world's `export -o t.obj`, to [polywright](https://github.com/m4bwav/polywright): its Blender skill renders it, its print skill makes it printable, its finish skill makes a game asset.
