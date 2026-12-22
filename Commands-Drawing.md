@@ -122,7 +122,7 @@ wrote seeds.svg: 4 maps
 
 ## serve
 
-With `--edit --out NEW` (1.32.0) this is a page to [draw changes on](Edit-A-World#draw-on-the-map).
+With `--edit --out NEW` (1.32.0) this is a page to [draw changes on](Edit-A-World#draw-on-the-map). `serve PICTURE --out NEW` (1.33.0) is a page to [mark a picture and import it](Import-Maps#mark-the-picture-in-your-browser).
 
 A pan and zoom page of the rendered map, bound to 127.0.0.1 only. Ctrl+C stops it.
 

@@ -77,4 +77,4 @@ python scripts/mpw.py remake region --parent w2
 
 `remake` (1.18.0) makes a folder again from its recipe, so a region, a realm map or a plate map follows its edited world. The second line makes it from another copy of the world. Pictures you rendered stay the old ones, and the command names them.
 
-More pictures: [Gallery, edited worlds](Gallery-Your-Own-Maps-Edits).
+More pictures: [edited worlds](Gallery-Your-Own-Maps-Edits) and [in the browser](Gallery-Your-Own-Maps-Browser).

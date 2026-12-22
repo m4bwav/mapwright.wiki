@@ -2,6 +2,28 @@ Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0; `--km
 
 To add drawn mountains and trees to the picture itself, without importing it, see [Draw on your map](Draw-On-Your-Map).
 
+## Mark the picture in your browser
+
+Added in 1.33.0. This is the easy way: no pixels to count.
+
+![The page: a map picture with the legend boxed and a town named](gallery/marks-page.jpg)
+
+```sh
+python scripts/mpw.py serve my-map.png --out mine --open
+```
+
+1. **Not map**: drag a box around the legend, title, compass and scale bar.
+2. **Place**: click a town, or anywhere in a realm, and type its name. Names you leave out are made up.
+3. **Scale**: drag along the scale bar and give its length.
+4. **Mountains**: drag an outline around each range, or tick the box if the map shows relief by light and shadow.
+5. **Sea colour** and **Borders**: click them if the sea is not blue, or to keep the borders of realms.
+6. Press Import. The page shows the new map and what it read, estimated and filled in. Change the marks and import again until it fits.
+
+- Your picture is never changed. The marks are kept beside the new folder in `mine-marks.csv` and `mine-marks.geojson`.
+- The page also shows the command it ran, so you can repeat it or add options.
+- To change the imported map afterwards, [draw on it](Edit-A-World#draw-on-the-map): `serve mine --edit --in-place --open`.
+- The page runs on your computer only and loads nothing from the internet.
+
 ## An example from start to end
 
 **The map to import.** A finished picture with labels, roads, a legend, a title, a scale bar and a north arrow. It stands in for a map from another tool.

@@ -5,7 +5,7 @@ PNGs were exported with `MAPWRIGHT_PNG_SCALE=2` and saved as JPEG for this page 
 Pick a category; each page shows every map with a line on what it is and the command that made it.
 
 <a href="Gallery-Your-Own-Maps"><img src="gallery/picture-symbols.jpg" alt="Your own maps" width="240"></a>  
-**[Your own maps](Gallery-Your-Own-Maps)**: 43 maps that began as a picture or as another tool's export, or were changed with `edit`.
+**[Your own maps](Gallery-Your-Own-Maps)**: 45 maps that began as a picture or as another tool's export, or were changed with `edit`.
 
 <a href="Gallery-Real-Places"><img src="gallery/real-alps.jpg" alt="Real places" width="240"></a>  
 **[Real places](Gallery-Real-Places)**: 13 maps.

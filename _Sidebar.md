@@ -10,6 +10,7 @@ Setup
     - [Read from the colours](Gallery-Your-Own-Maps-Colours)
     - [Borders that stay](Gallery-Your-Own-Maps-Borders)
     - [Edited worlds](Gallery-Your-Own-Maps-Edits)
+    - [In the browser](Gallery-Your-Own-Maps-Browser)
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)
   - [Invented worlds](Gallery-Invented-Worlds)
