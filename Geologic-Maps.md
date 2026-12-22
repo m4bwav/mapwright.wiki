@@ -117,6 +117,43 @@ What it is not:
 
 [See examples](Gallery-Your-Own-Maps-Drift). The numbers and their sources: [references/geologic-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/geologic-maps.md).
 
+## Put the lands back together
+
+`gen drift --back` goes the other way. It closes the seas of a map and shows the one continent its lands may have come from (1.42.0). A made-up map has no past, so this is a guess.
+
+```sh
+python scripts/mpw.py gen world --seed 6 --out six
+python scripts/mpw.py gen drift --back --parent six --out first
+```
+
+| Option | What it does |
+|---|---|
+| `--parent` | a world, generated, imported or drifted, or a plate map of one |
+| `--guess 2` to `--guess 5` | another arrangement, in which at least one pair of neighbours lies clearly otherwise |
+| `--speed` | how fast two lands part, in cm a year (4). With the width of the seas it gives the time |
+| `--myr` | the time in million years, instead of the speed |
+
+The new folder is an ordinary world without towns and roads, so `render`, `zoom`, `edit` and `export` run on it. The map it came from stays as it is. The folder also holds:
+
+- `plates.svg`: the lands of today laid together, each in its colour, beside the map of today.
+- `history.svg`: six stages from the old continent to the map.
+- `history.txt`: which sea opened when, which coasts lay side by side and how well they fit, and how far each land came and turned. The command prints it too.
+- `drift.json`: the motion of every land.
+
+How it works:
+
+- Every land is a piece. Lands that hang together by a narrow neck are separate pieces, and small islands ride with the land beside them. With a plate map as the parent, the plates are the pieces.
+- Each piece shifts and turns until as much coast as possible lies beside a coast it faces. That is how the Atlantic was fitted by computer in 1965.
+- The widest sea opened first. Each land keeps its shape and its mountains, and low ground lies along the seams.
+
+What it is not:
+
+- It is one guess among many. The coasts of an invented map fit by chance, unless you drew them to fit.
+- Coasts do not tell which lands came from elsewhere and ran into the others later. They are laid in with the rest.
+- The map is flat. If yours shows a whole globe, move it to a projection that keeps the shapes of the lands first ([project](Commands-Files-and-measuring#project)).
+
+[See examples](Gallery-Your-Own-Maps-Back). The numbers and their sources: [references/geologic-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/geologic-maps.md).
+
 ## 3D maps with polywright
 
 `block.obj` is in metres (x east, y up, z south) with the vertical exaggeration applied and a colour per vertex. Hand it, or a world's `export -o t.obj`, to [polywright](https://github.com/m4bwav/polywright): its Blender skill renders it, its print skill makes it printable, its finish skill makes a game asset.

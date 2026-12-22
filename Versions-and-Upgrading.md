@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.42.0 | 2026-12-22 | `gen drift --back`: the lands of a map laid together as the one continent they may have come from, with a strip of how they came apart; `fetch` no longer credits a file to another project on the same host ([Put the lands back together](Geologic-Maps#put-the-lands-back-together)) |
 | 1.41.0 | 2026-12-22 | `gen drift`: worlds made by moving plates, and maps run some million years on, with a strip of stages and the reason for every range ([Run the plates forward](Geologic-Maps#run-the-plates-forward)) |
 | 1.40.0 | 2026-12-22 | draw plate boundaries yourself: `serve WORLD --plates`, or `gen tectonic --boundary` and `--lines` ([Draw the plates yourself](Geologic-Maps#draw-the-plates-yourself)) |
 | 1.39.0 | 2026-12-22 | `read PICTURE --towns` finds the dots of towns and draws close-ups to read their names from; a "Find the towns" button on the marking page; towns in a list may have no name ([Names from a picture](Import-Maps#names-from-a-picture)) |

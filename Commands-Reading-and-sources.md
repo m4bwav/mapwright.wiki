@@ -131,7 +131,7 @@ The answer goes on with Mars MOLA, OpenTopography (`key: missing: set OPENTOPOGR
 
 ## fetch
 
-Downloads one file politely: a generic `mapwright/<version>` User-Agent, a per-source rate limit kept on disk, a cache (`MAPWRIGHT_CACHE`, default `~/.cache/mapwright`), a 200 MB cap (`--max-mb`), and refusals for the never-scrape list and whole-planet sets. It writes `sources.json` and `CREDITS.txt` beside the file. A host not in the catalogue needs `--licence` and `--credit`. API keys come from the environment and never reach the cache name or the credit files. Not run for this wiki (it makes a request).
+Downloads one file politely: a generic `mapwright/<version>` User-Agent, a per-source rate limit kept on disk, a cache (`MAPWRIGHT_CACHE`, default `~/.cache/mapwright`), a 200 MB cap (`--max-mb`), and refusals for the never-scrape list and whole-planet sets. It writes `sources.json` and `CREDITS.txt` beside the file. A host not in the catalogue needs `--licence` and `--credit`. On a host that many share, such as GitHub, the address decides whose file it is (1.42.0), so a repository that is not in the catalogue needs them too. API keys come from the environment and never reach the cache name or the credit files. Not run for this wiki (it makes a request).
 
 ```sh
 python scripts/mpw.py fetch URL -o data --licence "CC BY 4.0" --credit "Example credit"

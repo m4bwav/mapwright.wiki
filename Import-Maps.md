@@ -364,6 +364,7 @@ python scripts/mpw.py render crypt-players -o import-dungeon-players.png
 - `edit` moves a coast, raises a range or turns a river on it and keeps the rest (1.15.0). See [Edit a world](Edit-A-World).
 - `gen tectonic` fits plates to your land (1.14.0). It is one plausible answer among many, and little better than a guess when the map has neither heights nor marked mountains. See [Geologic maps](Geologic-Maps#plates-fitted-to-your-map).
 - `gen drift` moves those plates for some million years and builds the map they leave (1.41.0). Your map stays as it is. See [Run the plates forward](Geologic-Maps#run-the-plates-forward).
+- `gen drift --back` lays its lands together as the one continent they may have come from (1.42.0). See [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
 - The licence of the source map still applies.
 - `check mine` rebuilds the folder from its own `import.json`, so you do not need the original file again. Folders imported before 1.9.0 keep their old placeholder heights; import again to get the estimate.
 
