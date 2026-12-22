@@ -14,7 +14,7 @@ Pick a category; each page shows every map with a line on what it is and the com
 **[Site maps for land and real estate](Gallery-Site-Maps)**: 6 maps.
 
 <a href="Gallery-Invented-Worlds"><img src="gallery/fic-elder-coasts.jpg" alt="Invented worlds" width="240"></a>  
-**[Invented worlds](Gallery-Invented-Worlds)**: 22 maps.
+**[Invented worlds](Gallery-Invented-Worlds)**: 23 maps.
 
 <a href="Gallery-Game-Maps"><img src="gallery/game-metroidvania.png" alt="Game maps and climate" width="240"></a>  
 **[Game maps and climate](Gallery-Game-Maps)**: 7 maps.

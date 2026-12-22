@@ -87,3 +87,14 @@ mpw.py gen world --seed 7 --out w7
 mpw.py gen realms --parent w7 --count 6 --out realms
 mpw.py render w7 --style fantasy --realms realms -o fic-realms.png
 ```
+
+## Ocean gyres
+
+Currents worked out from the winds and the coast. Red is warm, blue is cold, grey runs east or west, and a thick arrow is a fast current.
+
+![Ocean gyres around an invented continent](gallery/fic-gyres.jpg)
+
+```
+mpw.py gen world --seed 7 --out w7
+mpw.py render w7 --style atlas --gyres -o fic-gyres.png
+```

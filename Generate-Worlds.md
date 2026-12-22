@@ -56,6 +56,14 @@ wrote chunk-1-2.map: 16002 cells, 11 rivers, 17 lakes, 18 settlements, 23 roads,
 
 New worlds and regions use climate model 2: ocean currents (east coasts warmer and wetter at 15 to 35 degrees), marine west coasts (Cfb rather than ET or Dfc at 45 to 60 degrees), continentality (the yearly range grows inland), a snowline by latitude and Koppen classes after Peel (2007). `--hadley` and `--ferrel` set the circulation cell edges (defaults 30 and 60 degrees); `gen region --upwind sea|land|parent` says what lies upwind of the window edge. The recipe records it as `"climate": {"model": 2, "hadley": 30.0, "ferrel": 60.0, "upwind": "sea"}`, and `check` adds four climate bars ([Proof bars](Proof-Bars)).
 
+**Ocean gyres** (1.24.0). `--gyres` draws the currents of the whole sea, worked out from the winds and the coast:
+
+```
+mpw.py render myworld --style atlas --gyres -o currents.png
+```
+
+It is the wind-driven model of Stommel (1948). Given the coast of the Earth, it sends 17 of 18 named currents the right way. Depth, ice and seasons are left out. The climate of the world uses a simpler rule, the one `--currents` draws, and the two differ on about 3 of 10 coast arrows. [See an example](Gallery-Invented-Worlds-Lands#ocean-gyres).
+
 Since 1.4.0 model 2 splits each year's rain by month: the rain belt follows the sun, the subtropical high dries west coasts in summer, and east coasts get a summer monsoon. Yearly totals and the world itself are unchanged; only the Koppen classes move, so worlds now get Am, Aw, Cs, Cw and Dw. Seed 7 at 3000 cells: Cfb 88, Dfc 130 in bar 19. Over seeds 1 to 12: Am 56, Aw 36, Cwa 115, Cwb 168, Csb 9. Cs stays rare (one or two cells a world). Draw the classes with `render --style koppen` ([Styles](Styles)):
 
 ```sh
