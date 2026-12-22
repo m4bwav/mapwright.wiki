@@ -21,7 +21,7 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures that became mapwright folders, with climates and fitted plates, 15 maps.
 
 <a href="Gallery-Your-Own-Maps-Exports"><img src="gallery/azgaar-fantasy.jpg" alt="From other programs" width="240"></a>  
-**[From other programs](Gallery-Your-Own-Maps-Exports)**: an Azgaar world with its kingdoms, and a city and a dungeon from Watabou, 5 maps.
+**[From other programs](Gallery-Your-Own-Maps-Exports)**: two Azgaar worlds with their kingdoms, and a city, a village and a dungeon from Watabou, 7 maps.
 
 <a href="Gallery-Your-Own-Maps-Colours"><img src="gallery/tints-picture.jpg" alt="Read from the colours" width="240"></a>  
 **[Read from the colours](Gallery-Your-Own-Maps-Colours)**: heights and biomes taken from the colours or the shading of a picture, 6 maps.

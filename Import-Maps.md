@@ -1,4 +1,4 @@
-Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0; `--km` in 1.8.0; estimated heights in 1.9.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
+Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0, villages in 1.43.0; `--km` in 1.8.0; estimated heights in 1.9.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
 
 To add drawn mountains and trees to the picture itself, without importing it, see [Draw on your map](Draw-On-Your-Map).
 
@@ -304,8 +304,8 @@ Boxes are rougher than exact marks, so expect something between the last two row
 | Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--outline`, `--sea-at`, `--gap`, `--river-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--shaded-relief`, `--biome-colours`, `--river-px`, `--min-px` |
 | List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
-| GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
-| Azgaar's Fantasy Map Generator: `.map` save, or JSON export (Full) | heights, coast, lakes, rivers, towns with names, states with borders, biomes, latitude and size | none |
+| GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries; the cells of an Azgaar map with their heights, lakes, biomes and borders | `--bbox W,S,E,N`, `--polygons water` |
+| Azgaar's Fantasy Map Generator: `.map` save, or JSON export (Full) | heights, coast, lakes with their water level, rivers, towns, all with their names, states with borders, biomes, latitude and size | none |
 
 Give more than one file to combine them. The first sets the frame and later ones add what it lacks:
 
@@ -314,13 +314,15 @@ mpw.py import my.map rivers.geojson --out mine
 mpw.py import dem.png rivers.geojson --sea-value 1000 --high-m 4200 --out mine
 ```
 
-An Azgaar `.map` save and its full JSON export both work (1.35.0). The JSON is the more exact of the two: Export, then Full under "Export to JSON". Cultures, religions, provinces and routes are not kept, and wetland takes the biome beside it. [See an example](Gallery-Your-Own-Maps-Exports).
+An Azgaar `.map` save and its full JSON export both work (1.35.0). The JSON is the more exact of the two: Export, then Full under "Export to JSON". The cells exported as GeoJSON work as well (1.43.0), but hold no names or towns. Cultures, religions, provinces and routes are not kept, and wetland takes the biome beside it. [See examples](Gallery-Your-Own-Maps-Exports).
 
-## Watabou dungeons and cities
+A lake or river that shares its name with a town is called "Lake Driz" or "Dorg River", since a name stands on a map once. Lakes on very low ground have their shore raised to 12 m, so that they stay lakes.
 
-The JSON export of [One Page Dungeon](https://watabou.itch.io/one-page-dungeon) becomes a dungeon folder, and that of [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator) a city folder. Both generators let you use their maps freely.
+## Watabou dungeons, cities and villages
 
-**A coastal city.** Buildings, roads, walls, sea, piers, fields and named districts come from the export. Gates are worked out where a road meets the wall.
+The JSON export of [One Page Dungeon](https://watabou.itch.io/one-page-dungeon) becomes a dungeon folder, and that of [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator) or [Village Generator](https://watabou.github.io/village-generator/) a city folder. Their author [lets you use the maps freely](https://watabou.github.io/faq.html).
+
+**A coastal city.** Buildings, roads, walls, sea, piers, fields and named districts come from the export. Gates are worked out where a road meets the wall, and bridges where a road crosses water.
 
 ![Imported city, fantasy style](gallery/import-city.jpg)
 
@@ -330,6 +332,8 @@ Open [this city](https://watabou.github.io/city-generator/?size=15&seed=12345), 
 python scripts/mpw.py import brightwood.json --out city
 python scripts/mpw.py render city --style fantasy -o import-city.png
 ```
+
+**A village** (1.43.0). Houses, paths, the palisade with its gates, square, fields, woods, water and piers. The name comes from the file name, so keep it or give `--title`. [See one](Gallery-Your-Own-Maps-Exports#exports-of-watabous-generators).
 
 **A dungeon.** Rooms, doors, secret doors, notes, columns and water are kept. The numbers are the note numbers of the export; the note texts are in `features.geojson`.
 
