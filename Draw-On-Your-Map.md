@@ -1,4 +1,4 @@
-Added in 1.10.0. `render` takes a map picture as well as a recipe folder, and draws over it. The picture itself is not changed.
+Added in 1.10.0; hexes in 1.11.0. `render` takes a map picture as well as a recipe folder, and draws over it. The picture itself is not changed.
 
 ## Mountains, hills and trees
 
@@ -30,3 +30,29 @@ What helps:
 - `--layer` writes only the symbols on a clear ground.
 
 The symbols are mapwright's own drawing, the same as in the [fantasy style](Styles). To redraw the whole map in that style, [import it](Import-Maps).
+
+## Numbered hexes
+
+`--hexes` lays a hex grid over a picture, a world, a region or a city. The size is the distance between the middles of two neighbouring hexes.
+
+**A world in 50 km hexes.**
+
+![World map with numbered hexes](gallery/hexes-world.jpg)
+
+```sh
+python scripts/mpw.py render flat --style atlas --title "Flat map" --hexes 50km --hex-table hexes.csv -o hexes-world.png
+```
+
+A picture needs a scale. Give one of these:
+
+```
+mpw.py render map.png --hexes 6mi --km 400 -o hexed.png
+mpw.py render map.png --hexes 6mi --gcp 0,0,-10,60 --gcp 800,0,30,60 --gcp 0,400,-10,40 -o hexed.png
+mpw.py render map.png --hexes 40px -o hexed.png
+```
+
+- `--km` is the real width of the picture. `--gcp px,py,lon,lat` ties three or more points to the globe. A world file beside the picture works too. With `px` the grid says nothing about distance.
+- On a picture in degrees the hexes are true to size at its middle latitude. The command prints how far off the top and bottom edges are.
+- Numbers are column then row, as in `gen hexcrawl`: 0101 is the top left hex. `--hex-origin X,Y` moves it, to match a grid you already use. `--hex-point` stands the hexes on a point.
+- `--hex-table FILE.csv` lists the numbered hexes. On a world each row has the main land and its share, the mean height and the places.
+- Hexes, symbols and `--layer` work together.

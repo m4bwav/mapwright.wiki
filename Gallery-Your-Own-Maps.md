@@ -29,6 +29,26 @@ python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98
 python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98" --mountains "#958d87" --forest "#5f7f5a" --forest "#4f8a63" --forest "#3f7f4a" --tol 12 --ignore 0,660,225,1000 --layer -o layer.png
 ```
 
+## Hexes over a finished map
+
+**A world in 50 km hexes**, numbered like a hexcrawl. The grid lies under the labels, and `--hex-table` lists what each hex holds.
+
+![World map with numbered hexes](gallery/hexes-world.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 11 --cells 6000 --out flat
+python scripts/mpw.py render flat --style atlas --title "Flat map" --hexes 50km --hex-table hexes.csv -o hexes-world.png
+```
+
+**A city in 100 m hexes.**
+
+![City map with numbered hexes](gallery/hexes-city.jpg)
+
+```sh
+python scripts/mpw.py gen city --seed 5 --sea 90 --river 20 --out port
+python scripts/mpw.py render port --hexes 100m -o hexes-city.png
+```
+
 ## A finished picture, imported
 
 **The picture.** It stands in for a map from another tool.
