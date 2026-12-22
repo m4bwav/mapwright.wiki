@@ -116,7 +116,7 @@ python scripts/mpw.py gen world --seed 20 --cells 5000 --out isles
 python scripts/mpw.py render isles --style fantasy -o drawn.png
 ```
 
-**The world read from it** (1.37.0). The coasts, rivers, lakes and 60 mountain symbols come from the drawing. Heights are estimated from them. Towns, roads and names are new, and so are the six kingdoms.
+**The world read from it** (1.38.0). The coasts, rivers, lakes, 60 mountain symbols and 110 hill symbols come from the drawing. Heights are estimated from them. Towns, roads and names are new, and so are the six kingdoms.
 
 ![The ink map as a world with heights and kingdoms](gallery/outline-inked.jpg)
 

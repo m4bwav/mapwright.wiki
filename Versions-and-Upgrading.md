@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.38.0 | 2026-12-22 | `import` finds hills drawn as arcs and shapes the land by them; `--outline` no longer loses part of the sea behind a boxed legend ([Heights from a flat drawing](Import-Maps#heights-from-a-flat-drawing)) |
 | 1.37.0 | 2026-12-22 | `import --river-colour` reads rivers and lakes drawn as lines ([Maps drawn in lines](Import-Maps#maps-drawn-in-lines)) |
 | 1.36.0 | 2026-12-22 | `import --outline` reads maps drawn in lines, where sea and land have the same colour ([Maps drawn in lines](Import-Maps#maps-drawn-in-lines)) |
 | 1.35.0 | 2026-12-22 | Azgaar saves keep their rivers, states and biomes without extra exports, and `import` reads the full JSON export ([Import a map](Import-Maps#what-you-can-give-it)) |

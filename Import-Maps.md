@@ -258,6 +258,8 @@ python scripts/mpw.py render mine -o mine.png
 
 **Drawn peaks are found by their shape** (1.19.0). One picture, imported with its peaks left out and with them found, is in the [gallery](Gallery-Your-Own-Maps-Imports#drawn-peaks-become-high-ground). The command prints how many it found. A zigzag road can pass for a peak, so look at the result; `--no-find-mountains` turns it off.
 
+**Drawn hills count too** (1.38.0). Small arcs, at least four near each other, are taken for hills. That ground rises more gently than the mountains and more than the plain around it. About two in three are found; an arc that touches a road, a name or another symbol is missed. [See a map with both](Gallery-Your-Own-Maps-Imports#a-map-drawn-in-ink).
+
 Three ways to mark mountains yourself, which replace the ones found:
 
 - `--mountain-colour #rrggbb` on a picture that draws them in one colour.
