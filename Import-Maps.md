@@ -84,7 +84,7 @@ python scripts/mpw.py render city --style fantasy -o import-city.png
 
 ![Imported dungeon](gallery/import-dungeon.jpg)
 
-The file is [crypt_of_keverr.json](https://github.com/rendall/one-page-dungeon-navigator/blob/main/static/dungeons/crypt_of_keverr.json) from a public sample set.
+The file is [crypt_of_keverr.json](https://github.com/rendall/one-page-dungeon-navigator/blob/master/static/dungeons/crypt_of_keverr.json) from a public sample set.
 
 ```sh
 python scripts/mpw.py import crypt_of_keverr.json --out crypt
