@@ -47,6 +47,15 @@ roads: 28 as they were, 7 changed; names: 71 kept, 1 gone, 3 new
 - Erosion does not run again. A new range has a rounded crest, without carved valleys.
 - Water does not run uphill. A line that ends higher than it starts is refused, and nothing is written.
 - Edits smaller than one cell do nothing. Use `--cells 12000` or more for a world you want to edit.
-- Regions, realms and other maps made from the world do not follow. Make them again.
+- Maps made from the world do not follow by themselves: see below.
+
+## Maps made from the world
+
+```sh
+python scripts/mpw.py remake region
+python scripts/mpw.py remake region --parent w2
+```
+
+`remake` (1.18.0) makes a folder again from its recipe, so a region, a realm map or a plate map follows its edited world. The second line makes it from another copy of the world. Pictures you rendered stay the old ones, and the command names them.
 
 More pictures: [Gallery, edited worlds](Gallery-Your-Own-Maps-Edits).
