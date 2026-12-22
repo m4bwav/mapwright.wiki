@@ -3,6 +3,7 @@
 Setup
 
 - [Gallery](Gallery)
+  - [Your own maps](Gallery-Your-Own-Maps)
   - [Real places](Gallery-Real-Places)
   - [Site maps for land and real estate](Gallery-Site-Maps)
   - [Invented worlds](Gallery-Invented-Worlds)
@@ -23,6 +24,7 @@ Using it
   - [Reading and sources](Commands-Reading-and-sources)
   - [Drawing](Commands-Drawing)
 - [Import a map](Import-Maps)
+- [Draw on your map](Draw-On-Your-Map)
 - [Generate worlds](Generate-Worlds)
 - [Generate places](Generate-Places)
 - [Generate space](Generate-Space)

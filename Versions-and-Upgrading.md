@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.10.0 | 2026-12-21 | `render PICTURE` draws mountains, hills and trees over a map picture ([Draw on your map](Draw-On-Your-Map)) |
 | 1.9.0 | 2026-12-21 | `import` estimates heights for a flat drawing; mark mountains with `--mountain-colour`, `--mountain-box` or GeoJSON. Drawn lakes beside the sea or a second river are kept ([Import a map](Import-Maps)) |
 | 1.8.0 | 2026-12-21 | `import --km` states the real width of a map; `gen realms` draws the true coast ([Import a map](Import-Maps)) |
 | 1.7.0 | 2026-12-21 | `import` reads One Page Dungeon and Medieval Fantasy City Generator exports ([Import a map](Import-Maps)) |

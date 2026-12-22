@@ -1,5 +1,7 @@
 Added in 1.6.0; `--ignore` in 1.6.1; Watabou dungeons and cities in 1.7.0; `--km` in 1.8.0; estimated heights in 1.9.0. `import` turns a map you already have into a world folder, so every world command runs on it: restyle it, zoom into a region, give it a climate, roads, realms and travel times.
 
+To add drawn mountains and trees to the picture itself, without importing it, see [Draw on your map](Draw-On-Your-Map).
+
 ## An example from start to end
 
 **The map to import.** A finished picture with labels, roads, a legend, a title, a scale bar and a north arrow. It stands in for a map from another tool.
