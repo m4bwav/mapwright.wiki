@@ -29,6 +29,19 @@ python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98
 python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98" --mountains "#958d87" --forest "#5f7f5a" --forest "#4f8a63" --forest "#3f7f4a" --tol 12 --ignore 0,660,225,1000 --layer -o layer.png
 ```
 
+## Symbols placed by the import
+
+**No area was named** (1.31.0). `import` found the high ground from the shading of the picture, and the symbols follow it. The picture before is with [heights read from light and shadow](Gallery-Your-Own-Maps-Colours#heights-read-from-light-and-shadow).
+
+![A shaded map with symbols placed by the import](gallery/symbols-from.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 8 --cells 6000 --out w8
+python scripts/mpw.py render w8 --style atlas -o shaded.png
+python scripts/mpw.py import shaded.png --shaded-relief --high-m 5000 --ignore 0,0,205,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out relief
+python scripts/mpw.py render shaded.png --symbols-from relief --ignore 0,0,205,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 -o symbols-from.png
+```
+
 ## Hexes over a finished map
 
 **A world in 50 km hexes**, numbered like a hexcrawl. The grid lies under the labels, and `--hex-table` lists what each hex holds.

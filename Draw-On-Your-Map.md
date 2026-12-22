@@ -20,7 +20,21 @@ python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98
 | a box | `--hills 120,300,420,520` | that box, in pixels from the top left |
 | outlines | `--mountains ridge.geojson` | the polygons in the file, such as `trace` writes |
 
-Nothing guesses where a forest should be. On a shaded map, give two or three shades with a small `--tol`; one shade with a wide `--tol` runs into its neighbours.
+On a shaded map, give two or three shades with a small `--tol`; one shade with a wide `--tol` runs into its neighbours.
+
+### Without pointing
+
+Added in 1.31.0. If you [imported](Import-Maps) the picture, `--symbols-from` takes the places from that folder: peaks on the highest ground, hills below them, trees in the forests.
+
+```sh
+python scripts/mpw.py import map.png --shaded-relief --out mine
+python scripts/mpw.py render map.png --symbols-from mine -o symbols.png
+```
+
+- It is only as good as the heights in the folder. Use it when the import read them from [height tints](Import-Maps#heights-from-a-tinted-map) or [shading](Import-Maps#heights-from-shaded-relief), or when you marked the mountains.
+- An area you name with `--mountains`, `--hills` or `--forest` replaces that kind.
+
+[See an example](Gallery-Your-Own-Maps-Drawing#symbols-placed-by-the-import).
 
 What helps:
 

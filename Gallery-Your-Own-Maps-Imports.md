@@ -77,7 +77,7 @@ python scripts/mpw.py import symbols.png --ignore 0,0,175,52 --ignore 947,5,997,
 python scripts/mpw.py render off --style topographic -o off.png
 ```
 
-**Peaks found.** 85 of the drawn peaks were found by their shape, and both ranges stand where they were drawn.
+**Peaks found.** 84 of the drawn peaks were found by their shape, and both ranges stand where they were drawn.
 
 ![Estimated heights with the peaks found](gallery/import-symbols-on.jpg)
 
@@ -96,7 +96,7 @@ python scripts/mpw.py render on --style topographic -o on.png
 python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98" --mountains "#958d87" --tol 12 --ignore 0,660,225,1000 --peaks hump -o humps.png
 ```
 
-**Humps found** (1.29.0). 122 mountain symbols were found, and the great range in the north-east stands where it was drawn. The small range in the south-west was missed.
+**Humps found** (1.29.0). 121 mountain symbols were found, and the great range in the north-east stands where it was drawn. The small range in the south-west was missed.
 
 ![Heights estimated from the round humps](gallery/humps-read.jpg)
 
