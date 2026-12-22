@@ -49,6 +49,28 @@ python scripts/mpw.py gen city --seed 5 --sea 90 --river 20 --out port
 python scripts/mpw.py render port --hexes 100m -o hexes-city.png
 ```
 
+## One hex in detail
+
+**Hex 1208 of a world in 6.25 km hexes.** Land, roads and the town are read off the world. Pale hexes belong to the neighbour they lie on.
+
+![One hex of a world map in small hexes](gallery/subhex-world.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 11 --cells 20000 --out fine
+python scripts/mpw.py gen hexcrawl --parent fine --hex-size 50km --hex 1208 --ratio 8 --out hex-1208
+python scripts/mpw.py render hex-1208 -o subhex-world.png
+```
+
+**Hex 0807 of a hexcrawl in 1 mile hexes.** Most of it keeps the parent's heath, and marsh and grassland come in from the neighbours.
+
+![One hex of a hexcrawl in small hexes](gallery/subhex-hexcrawl.jpg)
+
+```sh
+python scripts/mpw.py gen hexcrawl --seed 7 --out reach
+python scripts/mpw.py gen hexcrawl --parent reach --hex 0807 --out hex-0807
+python scripts/mpw.py render hex-0807 -o subhex-hexcrawl.png
+```
+
 ## A finished picture, imported
 
 **The picture.** It stands in for a map from another tool.

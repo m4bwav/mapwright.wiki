@@ -1,4 +1,4 @@
-Added in 1.10.0; hexes in 1.11.0. `render` takes a map picture as well as a recipe folder, and draws over it. The picture itself is not changed.
+Added in 1.10.0; hexes in 1.11.0; maps inside one hex in 1.12.0. `render` takes a map picture as well as a recipe folder, and draws over it. The picture itself is not changed.
 
 ## Mountains, hills and trees
 
@@ -56,3 +56,21 @@ mpw.py render map.png --hexes 40px -o hexed.png
 - Numbers are column then row, as in `gen hexcrawl`: 0101 is the top left hex. `--hex-origin X,Y` moves it, to match a grid you already use. `--hex-point` stands the hexes on a point.
 - `--hex-table FILE.csv` lists the numbered hexes. On a world each row has the main land and its share, the mean height and the places.
 - Hexes, symbols and `--layer` work together.
+
+## One hex in detail
+
+Import a map or make a world, lay hexes over it, then open the hexes you want.
+
+```
+mpw.py import my-world.png --km 2000 --out mine
+mpw.py render mine --hexes 50km -o hexes.png
+mpw.py gen hexcrawl --parent mine --hex-size 50km --hex 1208 --ratio 8 --out hex-1208
+mpw.py check hex-1208
+mpw.py render hex-1208 -o hex-1208.png
+```
+
+- `--ratio` is the number of small hexes across the large one, 2 to 12. The default is 6.
+- Open the hexes in any order. Two child maps agree on every small hex they share.
+- If you drew the grid with `--hex-point` or `--hex-origin`, give the same options here.
+- Land, heights, rivers, roads and settlements are read off the world. No detail finer than the world's own cells is added. The command says so when the small hexes are finer.
+- A `gen hexcrawl` folder works as the parent too, without `--hex-size`. There 80 percent of the small hexes keep the parent's terrain, and the finer layout is invented.
