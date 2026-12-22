@@ -78,6 +78,7 @@ capitals from a world's settlements grow over land by travel cost; each realm in
 
 ```
 mpw.py gen realms --parent world --count 6 --out realms
+mpw.py gen realms --parent world --capitals "First Town;Second Town" --out two
 ```
 
 ![Political realms](gallery/more-realms.png)

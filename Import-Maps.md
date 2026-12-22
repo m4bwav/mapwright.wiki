@@ -51,6 +51,26 @@ python scripts/mpw.py render mine -o mine-koppen.png --style koppen
 
 Regions and kingdoms grow on it the same way: `zoom mine --out part` and `gen realms --parent mine --seed 1 --out realms`.
 
+## Borders and capitals
+
+Added in 1.20.0. A map that has borders keeps them:
+
+- GeoJSON polygons with `kind` set to `country`, `state`, `realm` or `kingdom`, and a `name`.
+- The states of an Azgaar save. If the import says that the save has no drawn states layer, export the cells as GeoJSON and give both files.
+
+```sh
+python scripts/mpw.py import my.map cells.geojson --out mine
+python scripts/mpw.py gen realms --parent mine --out realms
+```
+
+A map without borders gets grown ones. They start from its marked capitals, then from its largest towns. Name the towns yourself with `--capitals`:
+
+```sh
+python scripts/mpw.py gen realms --parent mine --capitals "Harrow;Midford" --out two
+```
+
+[See an example](Gallery-Your-Own-Maps-Imports#borders-that-stay). Borders drawn on a picture are not read.
+
 ## Heights from a flat drawing
 
 A drawing without heights gets estimated ones. Every piece of land drains to a drawn river or the coast, and the ground climbs upstream, so every drawn river runs downhill. The coast and rivers do not say how high the land is, so point at the mountains when you can.
@@ -109,8 +129,8 @@ Boxes are rougher than exact marks, so expect something between the last two row
 |---|---|---|
 | Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--river-px`, `--min-px` |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
-| GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns | `--bbox W,S,E,N`, `--polygons water` |
-| Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers when the save holds them | none |
+| GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
+| Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers and states when the save holds them | none |
 
 Give more than one file to combine them. The first sets the frame and later ones add what it lacks:
 

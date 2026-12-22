@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.20.0 | 2026-12-22 | Countries in GeoJSON and states in an Azgaar save keep their borders and capitals; `gen realms --capitals` ([Import a map](Import-Maps)) |
 | 1.19.0 | 2026-12-22 | `import` finds drawn mountain peaks on a picture by their shape and raises the land under them ([Import a map](Import-Maps)) |
 | 1.18.0 | 2026-12-22 | `remake DIR`: a region, realm map or plate map follows its edited world ([Edit a world](Edit-A-World)) |
 | 1.17.0 | 2026-12-22 | `edit WORLD ACTION plan.geojson`: shapes drawn in a GIS ([Edit a world](Edit-A-World)) |
