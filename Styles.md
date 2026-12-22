@@ -65,6 +65,7 @@ wrote pick.png: 3 maps
 
 ## Showpiece looks (0.43.0)
 
+- `--peaks SHAPE[,SHAPE]` (1.29.0) picks the outline of the mountains in the fantasy styles: `pointed`, `notched`, `twin`, `rounded`, `spire`, or `hump` for the plain arches of old maps. [See an example](Gallery-Invented-Worlds-Lands#round-old-style-mountains).
 - `fantasy`: worlds, regions and cities. Drawn peaks and foothills sized by map scale, forest clumps, shore ripples, parchment, compass rose, chequered border; cities get roofs, wall towers, bridges and docks.
 - `old-school` (dungeon default) and `vellum`: hatched rock along the walls, cartouche, compass and scale. Caves get smooth walls, chambers (`gen dungeon --method cave --cave-type T --chambers N`), ledges, and a glow for lava.
 - `battlemat` (battle default): textured ground, trees with shadows, boulders, ruined walls, torchlight; `gen battle --road`, `--biome swamp`.

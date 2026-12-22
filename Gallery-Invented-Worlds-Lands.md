@@ -76,6 +76,17 @@ One recipe in every world style.
 mpw.py sheet elf --cols 3 -o fic-styles.png
 ```
 
+## Round old-style mountains
+
+**A fantasy map with humps for mountains** (1.29.0). `--peaks` picks the outline: `pointed`, `notched`, `twin`, `rounded`, `spire` or `hump`.
+
+![A fantasy map with round humps](gallery/fic-humps.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 11 --cells 6000 --out flat
+python scripts/mpw.py render flat --style fantasy --peaks hump -o hump.png
+```
+
 ## Six realms
 
 Realms grown from the towns of a world, drawn on its fantasy map.

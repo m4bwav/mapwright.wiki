@@ -86,6 +86,25 @@ python scripts/mpw.py import symbols.png --ignore 0,0,175,52 --ignore 947,5,997,
 python scripts/mpw.py render on --style topographic -o on.png
 ```
 
+## Round humps become high ground
+
+**The picture.** The same flat map, with its mountains drawn as round humps.
+
+![A flat map with round humps](gallery/humps-picture.jpg)
+
+```sh
+python scripts/mpw.py render flat.png --mountains "#bab0a8" --mountains "#a89f98" --mountains "#958d87" --tol 12 --ignore 0,660,225,1000 --peaks hump -o humps.png
+```
+
+**Humps found** (1.29.0). 122 mountain symbols were found, and the great range in the north-east stands where it was drawn. The small range in the south-west was missed.
+
+![Heights estimated from the round humps](gallery/humps-read.jpg)
+
+```sh
+python scripts/mpw.py import humps.png --ignore 0,0,175,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out hon
+python scripts/mpw.py render hon --style topographic -o hon.png
+```
+
 ## Exports of Watabou's generators
 
 **A coastal city** from [Medieval Fantasy City Generator](https://watabou.itch.io/medieval-fantasy-city-generator). [This city](https://watabou.github.io/city-generator/?size=15&seed=12345), exported as JSON.

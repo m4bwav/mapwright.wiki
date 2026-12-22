@@ -206,7 +206,9 @@ Three ways to mark mountains yourself, which replace the ones found:
 - `--mountain-box x0,y0,x1,y1` in pixels, as often as needed.
 - GeoJSON polygons, lines or points with `kind` set to `mountains`, `range`, `ridge`, `peak` or `volcano`.
 
-Round humps, shaded relief and hill symbols are not found by shape.
+Round humps are found too (1.29.0), when the map draws its mountains that way. In a dense range only part of them is found, and a small range can be missed. [See an example](Gallery-Your-Own-Maps-Imports#round-humps-become-high-ground).
+
+Shaded relief and hill symbols are not found by shape.
 
 ## The real size of the map
 

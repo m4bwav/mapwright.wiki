@@ -9,7 +9,7 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[In another projection](Gallery-Your-Own-Maps-Projections)**: a world picture and a region map moved to other projections, 4 maps.
 
 <a href="Gallery-Your-Own-Maps-Imports"><img src="gallery/import-fantasy.jpg" alt="Imported maps" width="240"></a>  
-**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures and Watabou exports that became mapwright folders, with climates and fitted plates, 12 maps.
+**[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures and Watabou exports that became mapwright folders, with climates and fitted plates, 14 maps.
 
 <a href="Gallery-Your-Own-Maps-Colours"><img src="gallery/tints-picture.jpg" alt="Read from the colours" width="240"></a>  
 **[Read from the colours](Gallery-Your-Own-Maps-Colours)**: heights and biomes taken from the legend colours of a picture, 4 maps.
