@@ -24,6 +24,53 @@ python scripts/mpw.py gen realms --parent read --out readr
 python scripts/mpw.py render read --style fantasy --realms readr -o read.png
 ```
 
+**With its own names** (1.23.0). The names were read off the picture by eye and listed with their pixels, so the kingdoms, towns and ranges are the ones of the original.
+
+![The six kingdoms with their own names](gallery/borders-picture-named.jpg)
+
+Save this as `places.csv`:
+
+```
+kind,x,y,name
+realm,240,310,Zikaa
+realm,590,325,Saabunaam
+realm,475,515,Kaataa
+realm,180,600,Kutu
+realm,345,740,Shaaha
+realm,720,775,Qizi
+city,200,335,Uvervovor
+city,463,564,Ebodevira
+city,532,616,Lenuostra
+city,427,680,Cemsiostra
+city,772,846,Iaripus
+city,779,129,Daneu
+town,226,174,Naseisaostra
+town,185,197,Piopa
+town,263,281,Susinionvira
+town,376,341,Vuviocar
+town,525,352,Luculita
+town,553,305,Lemioruna
+town,614,390,Lunianlita
+town,792,209,Tiorubia
+town,107,550,Lomioseostra
+town,182,561,Quini
+town,150,615,Biasrevira
+town,576,657,Bilo
+town,501,884,Tiasfinquolita
+village,663,867,Piosnun
+village,648,925,Coo
+village,889,115,Bitio
+range,535,473,Pidepesia
+range,120,325,Iasiofeo
+sea,950,428,Inin
+```
+
+```sh
+python scripts/mpw.py import kingdoms.png places.csv --border-colour "#7b2d62" --ignore 0,0,180,52 --ignore 947,5,997,77 --ignore 0,640,225,1000 --ignore 862,947,1000,1000 --cells 8000 --title "The six kingdoms" --out named
+python scripts/mpw.py gen realms --parent named --out namedr
+python scripts/mpw.py render named --style fantasy --realms namedr -o named.png
+```
+
 ## Borders that stay
 
 **Four countries from a GeoJSON file.** The coast, the towns and the borders come from the file. Heights, rivers and forests are filled in.

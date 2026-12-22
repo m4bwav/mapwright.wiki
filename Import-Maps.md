@@ -75,9 +75,33 @@ On a picture, name the colour of the border lines (1.22.0). They may be solid or
 python scripts/mpw.py import map.png --border-colour "#7b2d62" --ignore 0,640,225,1000 --out mine
 ```
 
-The areas between the lines become realms. They are numbered, since the names on a picture are not read. Give an `--ignore` box for the legend and the title, and raise `--tol` above 40 when a thin line is only partly picked up. Look at the result before you use it: on 12 test maps 86 percent of the land fell in the right realm on average, and 58 percent on the worst. The lines need a colour of their own, unlike the roads and the lettering.
+The areas between the lines become realms. They are numbered, unless you [list the names](#names-from-a-picture). Give an `--ignore` box for the legend and the title, and raise `--tol` above 40 when a thin line is only partly picked up. Look at the result before you use it: on 12 test maps 86 percent of the land fell in the right realm on average, and 58 percent on the worst. The lines need a colour of their own, unlike the roads and the lettering.
 
 [See examples](Gallery-Your-Own-Maps-Borders).
+
+## Names from a picture
+
+Added in 1.23.0. The program does not read lettering. Write down what the picture says, one name a line, with the pixel it stands at:
+
+```
+kind,x,y,name,population
+capital,200,335,Uvervovor,
+town,263,281,Susinionvira,4000
+realm,240,310,Zikaa,
+range,120,325,Iasiofeo,
+```
+
+```sh
+python scripts/mpw.py import map.png places.csv --border-colour "#7b2d62" --out mine
+```
+
+- Kinds: `capital`, `city`, `town`, `village`, `realm`, `river`, `lake`, `sea`, `ocean`, `land`, `range`. The population column may be left out.
+- Point at the dot of a town, and anywhere inside a realm. A realm needs `--border-colour`.
+- Two rows with the same realm name join their areas. That mends a realm that was split at a narrow neck.
+- A river, lake, sea or range takes the nearest one of its kind. A `range` also raises the ground there.
+- The command lists every name it found no feature for.
+
+An AI agent that can see the picture can write the list for you. Check a few points first. [See an example](Gallery-Your-Own-Maps-Borders#borders-read-off-a-picture).
 
 ## Heights from a flat drawing
 
@@ -136,6 +160,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 | Input | What is kept | Options that matter |
 |---|---|---|
 | Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--river-px`, `--min-px` |
+| List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
 | Azgaar's Fantasy Map Generator `.map` | heights, coast, lakes, towns with names, latitude, and rivers and states when the save holds them | none |
