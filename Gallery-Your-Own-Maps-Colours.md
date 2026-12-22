@@ -22,6 +22,26 @@ python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#b5d38f=200,
 python scripts/mpw.py render heights --style fantasy -o heights.png
 ```
 
+## Heights read from light and shadow
+
+**The picture.** An atlas map with a soft hillshade. Its colours show biomes, not heights. It stands in for a map from another tool.
+
+![An atlas map with a soft hillshade](gallery/shading-picture.jpg)
+
+```sh
+python scripts/mpw.py gen world --seed 8 --cells 6000 --out w8
+python scripts/mpw.py render w8 --style atlas -o shaded.png
+```
+
+**Heights from the shading** (1.30.0). The two northern ranges and the ridge in the middle stand where the shadows put them. The southern land came out rougher than it was. The towns and names are new.
+
+![Heights estimated from the shading](gallery/shading-read.jpg)
+
+```sh
+python scripts/mpw.py import shaded.png --shaded-relief --high-m 5000 --ignore 0,0,205,52 --ignore 947,5,997,77 --ignore 0,660,225,1000 --ignore 862,947,1000,1000 --cells 6000 --out relief
+python scripts/mpw.py render relief --style topographic -o relief.png
+```
+
 ## Biomes read from the colours
 
 **The picture.** A map that paints its forests, deserts and high rock. It stands in for a map from another tool.

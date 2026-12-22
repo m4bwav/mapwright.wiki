@@ -12,7 +12,7 @@ Maps that began as a finished picture or as the export of another tool. How it w
 **[Imported maps](Gallery-Your-Own-Maps-Imports)**: finished pictures and Watabou exports that became mapwright folders, with climates and fitted plates, 14 maps.
 
 <a href="Gallery-Your-Own-Maps-Colours"><img src="gallery/tints-picture.jpg" alt="Read from the colours" width="240"></a>  
-**[Read from the colours](Gallery-Your-Own-Maps-Colours)**: heights and biomes taken from the legend colours of a picture, 4 maps.
+**[Read from the colours](Gallery-Your-Own-Maps-Colours)**: heights and biomes taken from the colours or the shading of a picture, 6 maps.
 
 <a href="Gallery-Your-Own-Maps-Borders"><img src="gallery/borders-picture-read.jpg" alt="Borders" width="240"></a>  
 **[Borders that stay](Gallery-Your-Own-Maps-Borders)**: kingdoms read off a picture and countries from a GeoJSON file, 7 maps.

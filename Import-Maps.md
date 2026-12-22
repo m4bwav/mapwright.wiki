@@ -118,6 +118,22 @@ python scripts/mpw.py import tinted.png --height-colours "#8fbf7f=0,#e3e2a0=500,
 
 On eight test maps the result followed the true heights closely (correlation 0.95, mean error about 200 m). The estimate without colours gave 0.25 and 735 m. [See an example](Gallery-Your-Own-Maps-Colours#heights-read-from-the-colours).
 
+## Heights from shaded relief
+
+Added in 1.30.0. Some maps show their mountains by light and shadow alone. Add `--shaded-relief`:
+
+```sh
+python scripts/mpw.py import shaded.png --shaded-relief --high-m 4000 --out mine
+```
+
+- The light is taken to come from the upper left, as on most maps. Name another corner with `--shaded-relief ne`, `sw` or `se`.
+- The picture tells high ground from low. It does not tell metres: `--high-m` sets the highest ground (3000 unless given).
+- Smooth plateaus and ice caps cast little shadow and come out too low.
+- Do not use it on a map with drawn mountain symbols only.
+- With height tints under the shading, use [`--height-colours`](#heights-from-a-tinted-map), which reads metres.
+
+It was tried on shaded maps of nine real regions, from Cuba to Honshu. The correlation with the true heights was 0.64 on average, against 0.43 without the option. On two of the nine, Iceland and Tasmania, it was worse than without. [See an example](Gallery-Your-Own-Maps-Colours#heights-read-from-light-and-shadow).
+
 ## Realms by name
 
 Added in 1.28.0. Many maps write the names of their kingdoms and draw no borders. List each name where it stands, and the capitals if you know them:
@@ -208,7 +224,7 @@ Three ways to mark mountains yourself, which replace the ones found:
 
 Round humps are found too (1.29.0), when the map draws its mountains that way. In a dense range only part of them is found, and a small range can be missed. [See an example](Gallery-Your-Own-Maps-Imports#round-humps-become-high-ground).
 
-Shaded relief and hill symbols are not found by shape.
+Hill symbols are not found by shape. For shaded relief there is [`--shaded-relief`](#heights-from-shaded-relief).
 
 ## The real size of the map
 
@@ -235,7 +251,7 @@ Boxes are rougher than exact marks, so expect something between the last two row
 
 | Input | What is kept | Options that matter |
 |---|---|---|
-| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--biome-colours`, `--river-px`, `--min-px` |
+| Picture (PNG; others need Pillow) | coast, lakes, rivers drawn as thin blue lines | `--sea-colour`, `--land-colour`, `--ignore`, `--mountain-colour`, `--mountain-box`, `--no-find-mountains`, `--border-colour`, `--height-colours`, `--shaded-relief`, `--biome-colours`, `--river-px`, `--min-px` |
 | List of places `.csv`, after a picture or heightmap | towns, capitals, realms and other names by pixel | none |
 | Greyscale heightmap PNG | heights, and the coast at sea level | `--sea-value` (grey value at sea level), `--high-m` (metres of the highest value) |
 | GeoJSON | land and lake polygons, closed coast lines, rivers, mountains, named towns, countries | `--bbox W,S,E,N`, `--polygons water` |
