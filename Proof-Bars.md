@@ -98,7 +98,7 @@ bar 21 SKIP: labels: read back by OCR (skipped: tesseract not found (install it 
 | planet | 2:1 texture, no seam, no pinch at the poles; byte-identical; label bars |
 | deck | every room reached from the airlock; every floor square reached; doors join two floors; airlock with an inner door and an outer door to space; lifts line up; byte-identical; label bars |
 | world made with `gen drift` | all of the world bars, and four more (1.41.0): the crust balances at every step; every plate moved as one block; sea floor is youngest where plates part; the run made again gives the same files |
-| old continent made with `gen drift --back` | all of the world bars, and four more (1.42.0): every land keeps its shape and size; at most 5 percent of the land lies over other land at any stage; at least 90 percent of the land is one piece; the run made again ends with the map it came from and gives the same files. On a map of the whole world they are measured on the globe (1.44.0) |
+| old continent made with `gen drift --back` | all of the world bars, and four more (1.42.0): every land keeps its shape and size; at most 5 percent of the land lies over other land at any stage; at least 90 percent of the land is one piece; the run made again ends with the map it came from and gives the same files. On a map of the whole world they are measured on the globe (1.44.0). On a map of a region there is a fifth: inside the edge of your map the wider map is your map, on 99.9 percent of the cells off the coasts (1.45.0) |
 | world changed with `edit` | all of the world bars, and nothing changes outside the reach of the edits (1.15.0) |
 | any folder with `*.aistyle.json` | one bar per styled picture: the coast kept (`--no-aistyle` skips them) |
 

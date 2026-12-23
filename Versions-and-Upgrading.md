@@ -4,6 +4,7 @@ mapwright is not on a package registry. Releases are tags and GitHub releases on
 
 | Version | Tagged | Adds |
 |---|---|---|
+| 1.45.0 | 2026-12-23 | `gen drift --back` on a map of a region completes the lands that run off the map, so whole continents lie together there too; what is made up is drawn paler, and `--no-beyond` leaves it away ([Put the lands back together](Geologic-Maps#put-the-lands-back-together)) |
 | 1.44.0 | 2026-12-22 | `gen drift --back` on a map of the whole world moves the lands on the globe, so every continent comes back in full; `--beside` and `--cut` tell it what you know; `import` brings open data of the whole world in as 360 by 180 degrees ([Put the lands back together](Geologic-Maps#put-the-lands-back-together)) |
 | 1.43.0 | 2026-12-22 | Azgaar maps keep their lakes and the names of lakes and rivers; their cells as GeoJSON bring heights; villages from Watabou's generator; bridges in imported cities. Import a map again to get its lakes; older folders stay as they are ([What you can give it](Import-Maps#what-you-can-give-it)) |
 | 1.42.0 | 2026-12-22 | `gen drift --back`: the lands of a map laid together as the one continent they may have come from, with a strip of how they came apart; `fetch` no longer credits a file to another project on the same host ([Put the lands back together](Geologic-Maps#put-the-lands-back-together)) |

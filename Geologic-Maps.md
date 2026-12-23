@@ -121,7 +121,7 @@ What it is not:
 
 `gen drift --back` goes the other way. It closes the seas of a map and shows the one continent its lands may have come from (1.42.0). A made-up map has no past, so this is a guess.
 
-Give it a map of the whole world when you have one: 360 by 180 degrees, a picture twice as wide as high. The lands then move on the globe, and every continent comes back in full (1.44.0). On a map of a region a land that runs off the map ends where the map ends.
+Give it a map of the whole world when you have one: 360 by 180 degrees, a picture twice as wide as high. The lands then move on the globe, and every continent comes back in full (1.44.0). On a map of a region a land that runs off the map is completed beyond its edge, so there too whole continents lie together (1.45.0). What is made up is drawn paler.
 
 ```sh
 python scripts/mpw.py gen world --seed 6 --out six
@@ -136,12 +136,14 @@ python scripts/mpw.py gen drift --back --parent six --out first
 | `--cut "X,Y X,Y ..."` | a line along which a land comes apart, such as India from Asia, or through a strait to set an island free (1.44.0) |
 | `--speed` | how fast two lands part, in cm a year (4). With the width of the seas it gives the time |
 | `--myr` | the time in million years, instead of the speed |
+| `--seed` | on a map of a region: other coasts for the land that is made up beyond the edge (1.45.0) |
+| `--no-beyond` | on a map of a region: each land ends where the map ends (1.45.0) |
 
 `--beside` and `--cut` can be given more than once, or once with `;` between several.
 
 The new folder is an ordinary world without towns and roads, so `render`, `zoom`, `edit` and `export` run on it. The map it came from stays as it is. The folder also holds:
 
-- `plates.svg`: the lands of today laid together, each in its colour, beside the map of today. For a whole world both are views of the globe that keep areas true.
+- `plates.svg`: the lands of today laid together, each in its colour, beside the map of today. For a whole world both are views of the globe that keep areas true. For a region a dashed line shows where your map ends, and what lies beyond it is paler.
 - `history.svg`: six stages from the old continent to the map.
 - `history.txt`: which sea opened when, which coasts lay side by side and how well they fit, and how far each land came and turned. The command prints it too.
 - `drift.json`: the motion of every land.
@@ -151,11 +153,13 @@ How it works:
 - Every land is a piece. Lands that hang together by a narrow neck are separate pieces, and small islands ride with the land beside them. With a plate map as the parent, the plates are the pieces.
 - Each piece shifts and turns until as much coast as possible lies beside a coast it faces. That is how the Atlantic was fitted by computer in 1965.
 - The widest sea opened first. Each land keeps its shape and its mountains, and low ground lies along the seams.
+- On a map of a region the fit goes by the real coasts alone. Then the old continent is completed as one, and the crack between two lands goes on beyond the edge. So the parts that are made up fit each other too. A range that the edge cuts goes on for some hundred km.
 
 What it is not:
 
 - It is one guess among many. The coasts of an invented map fit by chance, unless you drew them to fit. Even the real Earth needs a few pairs of places before all its lands go right.
 - Coasts do not tell which lands came from elsewhere and ran into the others later. They are laid in with the rest.
+- What lies beyond the edge of a region is made up. On 48 maps cut out of larger worlds, 62 percent of the made-up land stood where the larger world has land. When you have the wider map, use that one.
 - A map of a region is flat, so give it a projection that keeps the shapes of the lands. A map of the whole world has to be the plain one, with even steps of latitude and longitude ([project](Commands-Files-and-measuring#project) makes it from others).
 
 [See examples](Gallery-Your-Own-Maps-Back). The numbers and their sources: [references/geologic-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/geologic-maps.md).

@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `mpw.py` 1.44.1, printed from the tool's own help.
+Every command of `mpw.py` 1.45.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -1261,7 +1261,8 @@ usage: mpw.py gen region [-h] --parent PARENT [--window WINDOW] [--chunk CHUNK]
 options:
   -h, --help            show this help message and exit
   --parent PARENT
-  --window WINDOW       x0,y0,x1,y1 in parent map km; default: the coast-richest quarter tile
+  --window WINDOW       x0,y0,x1,y1 in map units of the parent, 0 to 1000 along its longer side, y
+                        down; default: the coast-richest quarter tile
   --chunk CHUNK         COL,ROW: that chunk of the parent as the window, with its own per-place
                         seed so it regenerates alone (instead of --window)
   --chunk-km CHUNK_KM   with --chunk: chunk width in km (default 250)
@@ -1843,9 +1844,10 @@ Plates run in time: a new world made by its plates, the map you have some millio
 
 ```text
 usage: mpw.py gen drift [-h] [--parent PARENT] --out OUT [--seed SEED] [--back] [--guess GUESS]
-                        [--beside A+B] [--cut 'X,Y X,Y ...'] [--myr MYR] [--speed SPEED]
-                        [--cells CELLS] [--lat-top LAT_TOP] [--lat-bottom LAT_BOTTOM]
-                        [--raster RASTER] [--style STYLE] [--pattern PATTERN] [--json]
+                        [--beside A+B] [--cut 'X,Y X,Y ...'] [--no-beyond] [--myr MYR]
+                        [--speed SPEED] [--cells CELLS] [--lat-top LAT_TOP]
+                        [--lat-bottom LAT_BOTTOM] [--raster RASTER] [--style STYLE]
+                        [--pattern PATTERN] [--json]
 
 options:
   -h, --help            show this help message and exit
@@ -1863,6 +1865,8 @@ options:
   --cut 'X,Y X,Y ...'   with --back: a line along which a land comes apart, so that a part of it
                         moves on its own, or through a strait, so that an island does; points in
                         map units, repeatable or several with ; between them
+  --no-beyond           with --back: a land that runs off the map ends at its frame; without it
+                        the lands of a region are completed beyond the frame, as they may go on
   --myr MYR             million years to run (default 50); with --back how long ago the lands
                         parted (default: as --speed says)
   --speed SPEED         cm a year of the fastest plate, at most 15 (default 5); with --back of two

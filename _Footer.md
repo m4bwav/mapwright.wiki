@@ -1,1 +1,1 @@
-This wiki describes mapwright 0.40.0 (released 2026-11-28) and was last updated on 2026-11-28. mapwright is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/mapwright/issues). The [command list](Command-List) is from 1.44.1.
+This wiki describes mapwright 1.45.0 (released 2026-12-23) and was last updated on 2026-12-23. mapwright is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/mapwright/issues). The [command list](Command-List) is from 1.45.0.

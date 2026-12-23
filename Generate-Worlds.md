@@ -15,7 +15,7 @@ python scripts/mpw.py gen world --seed 7 --style nordic --out isles.map
 wrote isles.map: 15876 cells, 48 rivers, 22 lakes, 81 settlements, 92 roads, 162 names in 1.26 s
 ```
 
-For a world with a past, use `gen drift`: it starts from one continent, moves the plates for 50 million years and tells why each range stands (1.41.0). See [Run the plates forward](Geologic-Maps#run-the-plates-forward). To go from a finished map back to one continent, use `gen drift --back` (1.42.0); on a map of the whole world it works on the globe (1.44.0). See [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
+For a world with a past, use `gen drift`: it starts from one continent, moves the plates for 50 million years and tells why each range stands (1.41.0). See [Run the plates forward](Geologic-Maps#run-the-plates-forward). To go from a finished map back to one continent, use `gen drift --back` (1.42.0); on a map of the whole world it works on the globe (1.44.0), and on a map of a region it completes the lands beyond the edge (1.45.0). See [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
 
 ## gen region and zoom
 

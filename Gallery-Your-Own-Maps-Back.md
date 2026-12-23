@@ -1,6 +1,6 @@
 [Back to your own maps](Gallery-Your-Own-Maps)
 
-The lands of a map laid together as the one continent they may have come from (1.42.0). On a map of the whole world they move on the globe, so every continent comes back in full (1.44.0). How it works: [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
+The lands of a map laid together as the one continent they may have come from (1.42.0). On a map of the whole world they move on the globe, so every continent comes back in full (1.44.0). On a map of a region a land that runs off the map is completed beyond its edge (1.45.0). How it works: [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
 
 ## The whole Earth
 
@@ -68,6 +68,61 @@ Without the pairs and lines the coasts alone put only South America right, 520 k
 python scripts/mpw.py gen planet --seed 14 --kind ocean --out globe
 python scripts/mpw.py import globe/texture.png --lat-top 90 --lat-bottom -90 --land-colour "#877d28" --tol 97 --min-px 300 --title "The Ocean World" --out ocean
 python scripts/mpw.py gen drift --back --parent ocean --out first
+```
+
+## The Atlantic
+
+**A map that shows only parts of its continents.** The dashed line is the edge of the map. North America and Eurasia run off it, and so does the land north of Panama. The program lays the lands together by the coasts that the map shows. Then it completes them, and what it made up is drawn paler: 41 percent of the land here. South America comes to lie 236 km from its [published place](https://doi.org/10.1098/rsta.1965.0020) beside Africa. The picture is `plates.svg` in the folder `old-atlantic`.
+
+![The whole continents around the Atlantic laid together, with the parts beyond the edge of the map in paler colours, beside the same lands today](gallery/back-atlantic.jpg)
+
+```sh
+python scripts/mpw.py fetch https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson --out ne
+python scripts/mpw.py project ne/ne_110m_land.geojson --to laea --center=-20,-8 --step 1 -o atlantic.geojson
+python scripts/mpw.py project four.geojson --to laea --center=-20,-8 -o named.geojson
+python scripts/mpw.py import atlantic.geojson named.geojson --units m --bbox=-7300000,-6400000,7300000,6400000 --lat-top 50 --lat-bottom -65 --title "The Atlantic" --out atlantic
+python scripts/mpw.py gen drift --back --parent atlantic --out old-atlantic
+```
+
+The names of the lands are four points in a file `four.geojson`. Without it the lands get invented names:
+
+```json
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"kind": "land", "name": "Africa"}, "geometry": {"type": "Point", "coordinates": [20, 5]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "Eurasia"}, "geometry": {"type": "Point", "coordinates": [15, 48]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "South America"}, "geometry": {"type": "Point", "coordinates": [-58, -12]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "North America"}, "geometry": {"type": "Point", "coordinates": [-78, 39]}}]}
+```
+
+**How the ocean opened.** Six stages, from the old continent to today. The picture is `history.svg` in the same folder. Made with Natural Earth.
+
+![Six stages of the Atlantic opening between whole continents, 136 million years ago to today](gallery/back-atlantic-strip.jpg)
+
+```sh
+python scripts/mpw.py gen drift --back --parent atlantic --out old-atlantic
+```
+
+The real Eurasia and North America go on in another way. For the true outlines use a map of the whole world, as at the top of this page.
+
+## A window on a larger world
+
+**Four lands around a sea.** This map is a region cut out of a larger world, and all four lands run off it. Una and Raewaethhu lay side by side for 2,350 km, and their coasts are 30 km off on average. Beyond the edge the program does not know the larger world, so it makes up the rest: 27 percent of the land here.
+
+![Four lands of an invented region laid together, with the parts beyond the edge of the map in paler colours, beside the same lands today](gallery/back-region.jpg)
+
+```sh
+python scripts/mpw.py gen drift --seed 3 --out past
+python scripts/mpw.py gen region --parent past --window 135,75,855,645 --raster 900 --out part
+python scripts/mpw.py import part/heights.png --sea-value 10000 --high-m 4000 --km 4800 --lat-top 55 --lat-bottom 21 --title "The Middle Sea" --out sea
+python scripts/mpw.py gen drift --back --parent sea --out before
+```
+
+**The old continent as a map.** One land, 33 million years ago, with the northern range that goes on past the edge of the first map. Another `--seed` for `gen drift --back` gives other coasts beyond the edge.
+
+![The old continent of the region in the fantasy style, with mountains, rivers and lakes](gallery/back-region-map.jpg)
+
+```sh
+python scripts/mpw.py render before --style fantasy --title "Aeluvo" -o before.png
 ```
 
 ## A past that was hidden

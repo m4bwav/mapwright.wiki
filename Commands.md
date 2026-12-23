@@ -17,7 +17,7 @@ The verbs are documented on three sub-pages: [Files and measuring](Commands-File
 | `gen nodemap`, `roomgrid`, `platformer`, `wfc`, `skirmish`, `metro`, `maze`, `realms`, `metroidvania` | game layouts and diagrams | [Generate game maps](Generate-Game-Maps) |
 | `edit`, `remake` | change the ground, the coast or a river of a world and keep the rest; make the maps cut from it follow | [Edit a world](Edit-A-World) |
 | `gen drift` | a world made by its plates moving, or a map some million years on, with the story of its ranges | [Run the plates forward](Geologic-Maps#run-the-plates-forward) |
-| `gen drift --back` | the lands of a map laid together as the one continent they may have come from, on the globe if the map shows a whole world, and how they came apart | [Put the lands back together](Geologic-Maps#put-the-lands-back-together) |
+| `gen drift --back` | the lands of a map laid together as the one continent they may have come from, on the globe if the map shows a whole world, completed beyond the edge if it shows a region, and how they came apart | [Put the lands back together](Geologic-Maps#put-the-lands-back-together) |
 | `gen geology`, `gen tectonic` | bedrock maps, sections, block diagrams, plate tectonic maps, plates fitted to an imported map or drawn by hand | [Geologic maps](Geologic-Maps) |
 | `check` | the proof bars, plus `--chokepoints`, `--fair` and `--range` | [Proof bars](Proof-Bars), [Paths and travel](Paths-and-Travel) |
 | `export` | engines, Tiled, Universal VTT, mesh, print, sphere, T5 | [Export](Export) |
