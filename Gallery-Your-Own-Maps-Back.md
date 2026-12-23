@@ -1,37 +1,73 @@
 [Back to your own maps](Gallery-Your-Own-Maps)
 
-The lands of a map laid together as the one continent they may have come from (1.42.0). How it works: [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
+The lands of a map laid together as the one continent they may have come from (1.42.0). On a map of the whole world they move on the globe, so every continent comes back in full (1.44.0). How it works: [Put the lands back together](Geologic-Maps#put-the-lands-back-together).
 
-## The real Atlantic
+## The whole Earth
 
-**The lands laid together.** The program gets the coasts of today and nothing else, and closes the ocean. South America comes to lie 236 km from its [published place](https://doi.org/10.1098/rsta.1965.0020) beside Africa, turned by the same 30 degrees. No motion on a flat map gets nearer than 210 km. The red numbers say how many million years ago each sea opened, worked out from its width at 4 cm a year. The picture is `plates.svg` in the folder `pangaea`.
+**The old continent, 200 million years ago.** The program gets three things: the coasts of today, ten pairs of places that once lay side by side (the white dots), and two lines that say where India and Arabia ran into Asia. From these it lays out the continent that atlases call Pangaea. On average the ground lies 430 km from its [published place](https://doi.org/10.1016/j.earscirev.2012.03.002). The red numbers say how many million years ago each sea opened, worked out from its width. The picture is `plates.svg` in the folder `pangaea`.
 
-![The lands around the Atlantic laid together, beside the same lands today](gallery/back-atlantic.jpg)
+![The continents of the Earth laid together as one, beside the globe of today](gallery/back-earth.jpg)
 
 ```sh
 python scripts/mpw.py fetch https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson --out ne
-python scripts/mpw.py project ne/ne_110m_land.geojson --to laea --center=-20,-8 --step 1 -o atlantic.geojson
-python scripts/mpw.py project names.geojson --to laea --center=-20,-8 -o named.geojson
-python scripts/mpw.py import atlantic.geojson named.geojson --units m --bbox=-7300000,-6400000,7300000,6400000 --lat-top 50 --lat-bottom -65 --title "The Atlantic" --out atlantic
-python scripts/mpw.py gen drift --back --parent atlantic --out pangaea
+python scripts/mpw.py import ne/ne_110m_land.geojson names.geojson --title "The Earth" --cells 40000 --out earth
+python scripts/mpw.py gen drift --back --parent earth --out pangaea --myr 200 --cut "684.7,181.9 687.5,172.2 694.4,158.3 705.6,154.2 722.2,166.7 744.4,173.6 761.1,172.8 761.1,183.3 755.6,191.7; 600,148.6 611.1,144.4 625,151.4 638.9,163.9 643,168" --beside "Agadir+Halifax; Dakar+Hatteras; North Cape+Danmarkshavn; Bergen+Tasiilaq; Douala+Recife; Maputo+Neumayer; Nacala+Syowa; Albany+Casey; Colombo+Molodyozhnaya; Chittagong+Mirny"
 ```
 
-The names are four points in a file `names.geojson`. Without it the lands get invented names:
+The names of the lands and places are points in a file `names.geojson`:
 
 ```json
 {"type": "FeatureCollection", "features": [
- {"type": "Feature", "properties": {"kind": "land", "name": "Africa"}, "geometry": {"type": "Point", "coordinates": [20, 5]}},
- {"type": "Feature", "properties": {"kind": "land", "name": "Eurasia"}, "geometry": {"type": "Point", "coordinates": [15, 48]}},
- {"type": "Feature", "properties": {"kind": "land", "name": "South America"}, "geometry": {"type": "Point", "coordinates": [-58, -12]}},
- {"type": "Feature", "properties": {"kind": "land", "name": "North America"}, "geometry": {"type": "Point", "coordinates": [-78, 39]}}]}
+{"type": "Feature", "properties": {"kind": "land", "name": "Africa"}, "geometry": {"type": "Point", "coordinates": [20, 5]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "Eurasia"}, "geometry": {"type": "Point", "coordinates": [90, 55]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "South America"}, "geometry": {"type": "Point", "coordinates": [-58, -12]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "North America"}, "geometry": {"type": "Point", "coordinates": [-100, 45]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "Antarctica"}, "geometry": {"type": "Point", "coordinates": [60, -78]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "Australia"}, "geometry": {"type": "Point", "coordinates": [134, -25]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "India"}, "geometry": {"type": "Point", "coordinates": [78, 22]}},
+{"type": "Feature", "properties": {"kind": "land", "name": "Arabia"}, "geometry": {"type": "Point", "coordinates": [46, 23]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Agadir"}, "geometry": {"type": "Point", "coordinates": [-9.6, 30.4]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Halifax"}, "geometry": {"type": "Point", "coordinates": [-63.6, 44.6]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Dakar"}, "geometry": {"type": "Point", "coordinates": [-17.4, 14.7]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Hatteras"}, "geometry": {"type": "Point", "coordinates": [-75.5, 35.2]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "North Cape"}, "geometry": {"type": "Point", "coordinates": [25.8, 71.0]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Danmarkshavn"}, "geometry": {"type": "Point", "coordinates": [-18.7, 76.8]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Bergen"}, "geometry": {"type": "Point", "coordinates": [5.3, 60.4]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Tasiilaq"}, "geometry": {"type": "Point", "coordinates": [-37.6, 65.6]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Douala"}, "geometry": {"type": "Point", "coordinates": [9.7, 4.0]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Recife"}, "geometry": {"type": "Point", "coordinates": [-34.9, -8.1]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Maputo"}, "geometry": {"type": "Point", "coordinates": [32.6, -26.0]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Neumayer"}, "geometry": {"type": "Point", "coordinates": [-8.3, -70.7]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Casey"}, "geometry": {"type": "Point", "coordinates": [110.5, -66.3]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Albany"}, "geometry": {"type": "Point", "coordinates": [117.9, -35.0]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Colombo"}, "geometry": {"type": "Point", "coordinates": [79.9, 6.9]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Molodyozhnaya"}, "geometry": {"type": "Point", "coordinates": [45.9, -67.7]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Nacala"}, "geometry": {"type": "Point", "coordinates": [40.7, -14.5]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Syowa"}, "geometry": {"type": "Point", "coordinates": [39.6, -69.0]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Chittagong"}, "geometry": {"type": "Point", "coordinates": [91.8, 22.3]}},
+{"type": "Feature", "properties": {"kind": "town", "name": "Mirny"}, "geometry": {"type": "Point", "coordinates": [93.0, -66.5]}}]}
 ```
 
-**How the ocean opened.** Six stages, from the old continent to today. The widest sea opens first. The picture is `history.svg` in the same folder. Made with Natural Earth.
+**How it came apart.** Six stages, from the old continent to today. The picture is `history.svg` in the same folder. Made with Natural Earth.
 
-![Six stages of the Atlantic opening between Africa, Eurasia and the Americas](gallery/back-atlantic-strip.jpg)
+![Six stages of the continents of the Earth coming apart, 200 million years ago to today](gallery/back-earth-strip.jpg)
 
 ```sh
-python scripts/mpw.py gen drift --back --parent atlantic --out pangaea
+python scripts/mpw.py gen drift --back --parent earth --out pangaea --myr 200 --cut "684.7,181.9 687.5,172.2 694.4,158.3 705.6,154.2 722.2,166.7 744.4,173.6 761.1,172.8 761.1,183.3 755.6,191.7; 600,148.6 611.1,144.4 625,151.4 638.9,163.9 643,168" --beside "Agadir+Halifax; Dakar+Hatteras; North Cape+Danmarkshavn; Bergen+Tasiilaq; Douala+Recife; Maputo+Neumayer; Nacala+Syowa; Albany+Casey; Colombo+Molodyozhnaya; Chittagong+Mirny"
+```
+
+Without the pairs and lines the coasts alone put only South America right, 520 km from its published place. The other lands go where their coasts happen to fit. So name what you know.
+
+## An invented planet
+
+**Four lands of an ocean world.** Nothing is known here but the coasts. They were made of noise and have no common past, so they fit less well than real ones. The island in the north-east lies far from any land and is left out.
+
+![The four lands of an invented planet laid together, beside the globe of today](gallery/back-planet.jpg)
+
+```sh
+python scripts/mpw.py gen planet --seed 14 --kind ocean --out globe
+python scripts/mpw.py import globe/texture.png --lat-top 90 --lat-bottom -90 --land-colour "#877d28" --tol 97 --min-px 300 --title "The Ocean World" --out ocean
+python scripts/mpw.py gen drift --back --parent ocean --out first
 ```
 
 ## A past that was hidden

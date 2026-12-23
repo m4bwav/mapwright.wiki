@@ -121,6 +121,8 @@ What it is not:
 
 `gen drift --back` goes the other way. It closes the seas of a map and shows the one continent its lands may have come from (1.42.0). A made-up map has no past, so this is a guess.
 
+Give it a map of the whole world when you have one: 360 by 180 degrees, a picture twice as wide as high. The lands then move on the globe, and every continent comes back in full (1.44.0). On a map of a region a land that runs off the map ends where the map ends.
+
 ```sh
 python scripts/mpw.py gen world --seed 6 --out six
 python scripts/mpw.py gen drift --back --parent six --out first
@@ -130,12 +132,16 @@ python scripts/mpw.py gen drift --back --parent six --out first
 |---|---|
 | `--parent` | a world, generated, imported or drifted, or a plate map of one |
 | `--guess 2` to `--guess 5` | another arrangement, in which at least one pair of neighbours lies clearly otherwise |
+| `--beside "A+B"` | two places that lay side by side, each the name of a town on the map or `x,y` in map units. One pair says where a land lay, a second one how it was turned (1.44.0) |
+| `--cut "X,Y X,Y ..."` | a line along which a land comes apart, such as India from Asia, or through a strait to set an island free (1.44.0) |
 | `--speed` | how fast two lands part, in cm a year (4). With the width of the seas it gives the time |
 | `--myr` | the time in million years, instead of the speed |
 
+`--beside` and `--cut` can be given more than once, or once with `;` between several.
+
 The new folder is an ordinary world without towns and roads, so `render`, `zoom`, `edit` and `export` run on it. The map it came from stays as it is. The folder also holds:
 
-- `plates.svg`: the lands of today laid together, each in its colour, beside the map of today.
+- `plates.svg`: the lands of today laid together, each in its colour, beside the map of today. For a whole world both are views of the globe that keep areas true.
 - `history.svg`: six stages from the old continent to the map.
 - `history.txt`: which sea opened when, which coasts lay side by side and how well they fit, and how far each land came and turned. The command prints it too.
 - `drift.json`: the motion of every land.
@@ -148,9 +154,9 @@ How it works:
 
 What it is not:
 
-- It is one guess among many. The coasts of an invented map fit by chance, unless you drew them to fit.
+- It is one guess among many. The coasts of an invented map fit by chance, unless you drew them to fit. Even the real Earth needs a few pairs of places before all its lands go right.
 - Coasts do not tell which lands came from elsewhere and ran into the others later. They are laid in with the rest.
-- The map is flat. If yours shows a whole globe, move it to a projection that keeps the shapes of the lands first ([project](Commands-Files-and-measuring#project)).
+- A map of a region is flat, so give it a projection that keeps the shapes of the lands. A map of the whole world has to be the plain one, with even steps of latitude and longitude ([project](Commands-Files-and-measuring#project) makes it from others).
 
 [See examples](Gallery-Your-Own-Maps-Back). The numbers and their sources: [references/geologic-maps.md](https://github.com/m4bwav/mapwright/blob/main/references/geologic-maps.md).
 

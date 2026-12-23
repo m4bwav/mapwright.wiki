@@ -8,8 +8,8 @@ Maps that began as a finished picture or as the export of another tool. How it w
 <a href="Gallery-Your-Own-Maps-Drift"><img src="gallery/drift-strip.jpg" alt="Plates in motion" width="240"></a>  
 **[Plates in motion](Gallery-Your-Own-Maps-Drift)**: a world with a past, an imported map fifty million years on, and plates drawn by hand set moving, 7 pictures.
 
-<a href="Gallery-Your-Own-Maps-Back"><img src="gallery/back-atlantic.jpg" alt="Back to one continent" width="240"></a>
-**[Back to one continent](Gallery-Your-Own-Maps-Back)**: the lands of the real Atlantic, of a world with a hidden past and of an imported map laid together again, 8 pictures.
+<a href="Gallery-Your-Own-Maps-Back"><img src="gallery/back-earth.jpg" alt="Back to one continent" width="240"></a>
+**[Back to one continent](Gallery-Your-Own-Maps-Back)**: the lands of the whole Earth, of an invented planet, of a world with a hidden past and of an imported map laid together again, 9 pictures.
 
 <a href="Gallery-Your-Own-Maps-Drawing"><img src="gallery/picture-symbols.jpg" alt="Drawn on your map" width="240"></a>  
 **[Drawn on your map](Gallery-Your-Own-Maps-Drawing)**: mountains, forests, numbered hexes and one hex opened into small ones, 8 maps.

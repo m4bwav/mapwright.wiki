@@ -71,7 +71,7 @@ From the runs on [Generate places](Generate-Places) and [Generate space](Generat
 
 A world made with `gen drift` (1.41.0) is a world folder that also holds `drift.json` (the start, the end, the events and the balance of the crust), `history.svg`, `plates.svg` and `history.txt`. The key `drift` in its `recipe.json` says how many years it ran and from what.
 
-With `gen drift --back` (1.42.0) the same files tell the way back. `drift.json` holds the motion of every land, and `history.svg` runs from the old continent to the map. In `recipe.json` the key `drift` has `back`, the million years it went back, and `before`, the date of the world, which is below 0 in the past. `max_places` is -1: nobody lives there yet.
+With `gen drift --back` (1.42.0) the same files tell the way back. `drift.json` holds the motion of every land: a turn and a shift on a flat map (`back-1`), a turn about a pole on a map of the whole world (`back-2`, 1.44.0). `history.svg` runs from the old continent to the map. In `recipe.json` the key `drift` has `back`, the million years it went back, and `before`, the date of the world, which is below 0 in the past. `max_places` is -1: nobody lives there yet.
 
 `grid.json` holds the grid and, since 0.9.0, the entrance and goal; `deck.json` holds each deck as rows of characters (`#` wall, `.` floor, `+` door, `L` lift, `A` airlock, blank for outside). `path`, `travel`, `check --chokepoints` and `check --fair` add their own files to the folder (`path.json`, `path.geojson`, `path.svg`, `field.json`, `travel.json`, `chokepoints.json`, `fair.json`); `check --range` writes to a new folder such as `range-bsp`.
 
