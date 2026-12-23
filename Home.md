@@ -21,6 +21,7 @@ It is one skill for AI coding agents plus one script, `scripts/mpw.py`, that nee
 - [Geologic maps](Geologic-Maps): bedrock maps, cross-sections, block diagrams and plate tectonic maps (1.5.0); plates fitted to an imported map (1.14.0) or drawn by hand (1.40.0); plates run forward in time (1.41.0).
 - [Getting started](Getting-Started): install, the first world, the first render.
 - [Commands](Commands): every `mpw.py` verb, with real output for the ones not covered below.
+- [Command list](Command-List): every command of `mpw.py` 1.44.1 with its options, from the tool's own help.
 - [Generate worlds](Generate-Worlds), [Generate places](Generate-Places), [Generate space](Generate-Space), [Generate game maps](Generate-Game-Maps): the `gen` kinds.
 - [Site maps](Site-Maps): aerial, topo and contour sheets of a piece of land from your own lot outlines.
 - [Export](Export): every export target with its read-back bars.

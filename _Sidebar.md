@@ -33,6 +33,7 @@ Using it
   - [Files and measuring](Commands-Files-and-measuring)
   - [Reading and sources](Commands-Reading-and-sources)
   - [Drawing](Commands-Drawing)
+  - [Command list](Command-List)
 - [Import a map](Import-Maps)
 - [Draw on your map](Draw-On-Your-Map)
 - [Edit a world](Edit-A-World)
